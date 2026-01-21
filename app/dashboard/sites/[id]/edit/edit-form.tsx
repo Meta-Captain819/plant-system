@@ -3,7 +3,7 @@
 import { useActionState } from 'react';
 import { updateSite, type SiteFormState } from '@/app/actions/sites';
 import Link from 'next/link';
-import type { Site } from '@prisma/client';
+import type { Site } from '@/generated/prisma/client';
 
 export function EditSiteForm({ site }: { site: Site }) {
   const updateSiteWithId = updateSite.bind(null, site.id);

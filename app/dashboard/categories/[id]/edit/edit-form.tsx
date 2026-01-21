@@ -3,7 +3,7 @@
 import { useActionState } from 'react';
 import { updateCategory, type CategoryFormState } from '@/app/actions/categories';
 import Link from 'next/link';
-import type { Category } from '@prisma/client';
+import type { Category } from '@/generated/prisma/client';
 
 export function EditCategoryForm({ category }: { category: Category }) {
   const updateCategoryWithId = updateCategory.bind(null, category.id);
