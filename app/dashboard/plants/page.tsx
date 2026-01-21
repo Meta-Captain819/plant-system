@@ -5,6 +5,7 @@ import { DeletePlantButton } from '../../components/delete-button';
 import { PlantFilters } from '../../components/plant-filters';
 import { Suspense } from 'react';
 import Image from 'next/image';
+import type { Prisma } from '@/generated/prisma/client';
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
@@ -15,15 +16,14 @@ export default async function PlantsPage(props: { searchParams: SearchParams }) 
   const search = typeof searchParams.search === 'string' ? searchParams.search : '';
   const siteId = typeof searchParams.site === 'string' ? searchParams.site : '';
   const categoryId = typeof searchParams.category === 'string' ? searchParams.category : '';
-  const healthStatus = typeof searchParams.health === 'string' ? searchParams.health : '';
+  const vigor = typeof searchParams.vigor === 'string' ? searchParams.vigor : '';
 
-  const where: any = {};
+  const where: Prisma.PlantWhereInput = {};
   
   if (search) {
     where.OR = [
       { plantId: { contains: search, mode: 'insensitive' } },
       { species: { contains: search, mode: 'insensitive' } },
-      { commonName: { contains: search, mode: 'insensitive' } },
     ];
   }
   
@@ -35,8 +35,8 @@ export default async function PlantsPage(props: { searchParams: SearchParams }) 
     where.categoryId = categoryId;
   }
   
-  if (healthStatus) {
-    where.healthStatus = healthStatus;
+  if (vigor) {
+    where.vigor = { contains: vigor, mode: 'insensitive' };
   }
 
   const [plants, sites, categories] = await Promise.all([
@@ -87,7 +87,7 @@ export default async function PlantsPage(props: { searchParams: SearchParams }) 
         {plants.length === 0 ? (
           <div className="rounded-lg border border-zinc-200 bg-white p-8 text-center dark:border-zinc-800 dark:bg-zinc-900">
             <p className="text-zinc-600 dark:text-zinc-400">
-              {search || siteId || categoryId || healthStatus
+              {search || siteId || categoryId || vigor
                 ? 'No plants found matching your filters.'
                 : 'No plants found. Register your first plant to get started.'}
             </p>
