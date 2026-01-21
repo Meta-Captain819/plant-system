@@ -1,0 +1,136 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  role      Role
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sites      Site[]
+  categories Category[]
+  plants     Plant[]
+
+  invitationsSent     InvitationAuditLog[] @relation("InvitationInvitedBy")
+  invitationsReceived InvitationAuditLog[] @relation("InvitationInvitedUser")
+
+  @@index([email])
+}
+
+model InvitationAuditLog {
+  id           String   @id @default(cuid())
+  invitedEmail String
+  createdAt    DateTime @default(now())
+
+  invitedByUserId String
+  invitedBy       User   @relation("InvitationInvitedBy", fields: [invitedByUserId], references: [id], onDelete: Cascade)
+
+  invitedUserId String
+  invitedUser   User   @relation("InvitationInvitedUser", fields: [invitedUserId], references: [id], onDelete: Cascade)
+
+  @@index([invitedEmail])
+  @@index([invitedByUserId])
+  @@index([invitedUserId])
+}
+
+model Site {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  createdByUserId String
+  createdBy       User   @relation(fields: [createdByUserId], references: [id], onDelete: Cascade)
+
+  plants Plant[]
+
+  @@index([createdByUserId])
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  createdByUserId String
+  createdBy       User   @relation(fields: [createdByUserId], references: [id], onDelete: Cascade)
+
+  plants Plant[]
+
+  @@index([createdByUserId])
+}
+
+model Plant {
+  id        String   @id @default(cuid())
+  plantId   String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  species          String
+  gps              String
+  totalHeight      Float
+  clearTrunkHeight Float
+  trunkDiameter    Float
+  canopyDiameter   Float
+  healthScore      Int
+  vigor            String
+  crownCondition   String
+  pestDisease      String
+  mechanicalDamage String
+  waterStress      String
+  soilCondition    String
+  riskRating       String
+  hazards          String
+  targets          String
+  immediateAction  Boolean
+  recommendedActions String
+  lastInspection   DateTime
+  nextInspectionDue DateTime
+
+  siteId String
+  site   Site   @relation(fields: [siteId], references: [id], onDelete: Restrict)
+
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  createdByUserId String
+  createdBy       User   @relation(fields: [createdByUserId], references: [id], onDelete: Cascade)
+
+  media PlantMedia[]
+
+  @@index([plantId])
+  @@index([siteId])
+  @@index([categoryId])
+  @@index([createdByUserId])
+}
+
+model PlantMedia {
+  id                 String   @id @default(cuid())
+  cloudinaryPublicId String
+  cloudinaryUrl      String
+  caption            String?
+  order              Int      @default(0)
+  createdAt          DateTime @default(now())
+
+  plantId String
+  plant   Plant  @relation(fields: [plantId], references: [id], onDelete: Cascade)
+
+  @@index([plantId])
+  @@index([order])
+}

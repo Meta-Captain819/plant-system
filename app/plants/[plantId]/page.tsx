@@ -1,0 +1,391 @@
+import { notFound } from 'next/navigation';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
+import { prisma } from '@/lib/prisma';
+import Image from 'next/image';
+import { ImageGallery } from '../../components/image-gallery';
+import type { Metadata } from 'next';
+
+export const revalidate = 3600;
+export const dynamicParams = true;
+
+type Props = {
+  params: Promise<{ plantId: string }>;
+};
+
+export async function generateStaticParams() {
+  const plants = await prisma.plant.findMany({
+    select: { plantId: true },
+    orderBy: { createdAt: 'desc' },
+  });
+
+  return plants.map((plant) => ({
+    plantId: plant.plantId,
+  }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { plantId } = await params;
+
+  const plant = await prisma.plant.findUnique({
+    where: { plantId },
+    select: {
+      species: true,
+      healthScore: true,
+      riskRating: true,
+    },
+  });
+
+  if (!plant) {
+    return {
+      title: 'Plant Not Found',
+    };
+  }
+
+  return {
+    title: `${plant.species} - ${plantId}`,
+    description: `Plant profile for ${plant.species}. Health Score: ${plant.healthScore}/100, Risk Rating: ${plant.riskRating}`,
+  };
+}
+
+export default async function PublicPlantPage({ params }: Props) {
+  const { plantId } = await params;
+  const session = await getServerSession(authOptions);
+
+  const plant = await prisma.plant.findUnique({
+    where: { plantId },
+    include: {
+      site: { select: { name: true } },
+      category: { select: { name: true } },
+      media: {
+        orderBy: { order: 'asc' },
+      },
+    },
+  });
+
+  if (!plant) {
+    notFound();
+  }
+
+  const isOwnerOrAdmin =
+    session?.user &&
+    (session.user.role === 'ADMIN' || plant.createdByUserId === session.user.id);
+
+  return (
+    <div className="relative min-h-screen bg-linear-to-br from-emerald-50 via-white to-teal-50 py-12 dark:from-zinc-950 dark:via-black dark:to-emerald-950">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* QR Code in Top Right Corner */}
+        <div className="absolute right-8 top-8 rounded-xl border-2 border-emerald-200 bg-white p-3 shadow-lg dark:border-emerald-900 dark:bg-zinc-900">
+          <div className="h-32 w-32 relative">
+            <Image src={`/api/plants/${plant.plantId}/qr`} alt={`QR code for ${plant.plantId}`} fill sizes="128px" className="object-contain" />
+          </div>
+        </div>
+
+        {/* Header */}
+        <div className="mb-8">
+          <div className="mb-2 flex items-center gap-2">
+            <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">
+              Plant Registry
+            </span>
+            <span className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
+              {plant.category.name}
+            </span>
+          </div>
+          <h1 className="mb-2 font-mono text-5xl font-bold text-zinc-900 dark:text-zinc-50">
+            {plant.plantId}
+          </h1>
+          <p className="text-2xl font-medium text-emerald-700 dark:text-emerald-400">
+            {plant.species}
+          </p>
+          {isOwnerOrAdmin && (
+            <div className="mt-4 flex gap-3">
+              <a
+                href={`/api/plants/${plant.plantId}/qr`}
+                download={`plant-${plant.plantId}-qr.png`}
+                className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 dark:bg-emerald-700 dark:hover:bg-emerald-600"
+              >
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                Download QR
+              </a>
+              <a
+                href={`/api/plants/${plant.plantId}/pdf`}
+                className="inline-flex items-center gap-2 rounded-lg border-2 border-emerald-600 bg-white px-4 py-2 text-sm font-medium text-emerald-600 hover:bg-emerald-50 dark:border-emerald-700 dark:bg-zinc-900 dark:text-emerald-400 dark:hover:bg-zinc-800"
+              >
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                Download PDF
+              </a>
+            </div>
+          )}
+        </div>
+
+        {/* Image Gallery */}
+        {plant.media.length > 0 && (
+          <div className="mb-8">
+            <ImageGallery images={plant.media} species={plant.species} />
+          </div>
+        )}
+
+        {/* Info Cards Grid */}
+        <div className="grid gap-6 lg:grid-cols-2">
+
+          {/* Basic Information Card */}
+          <div className="overflow-hidden rounded-xl border border-emerald-100 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="border-b border-emerald-100 bg-linear-to-r from-emerald-50 to-teal-50 px-6 py-4 dark:border-zinc-800 dark:from-emerald-950/50 dark:to-teal-950/50">
+              <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+                Basic Information
+              </h2>
+            </div>
+            <div className="p-6">
+              <dl className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Species
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {plant.species}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Site
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {plant.site.name}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Category
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {plant.category.name}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    GPS Coordinates
+                  </dt>
+                  <dd className="mt-1 font-mono text-sm text-zinc-900 dark:text-zinc-50">
+                    {plant.gps}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          {/* Measurements Card */}
+          <div className="overflow-hidden rounded-xl border border-emerald-100 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="border-b border-emerald-100 bg-linear-to-r from-emerald-50 to-teal-50 px-6 py-4 dark:border-zinc-800 dark:from-emerald-950/50 dark:to-teal-950/50">
+              <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+                Measurements
+              </h2>
+            </div>
+            <div className="p-6">
+              <dl className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Total Height
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {plant.totalHeight}m
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Clear Trunk Height
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {plant.clearTrunkHeight}m
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Trunk Diameter
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {plant.trunkDiameter}cm
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Canopy Diameter
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {plant.canopyDiameter}m
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          {/* Health Assessment Card */}
+          <div className="overflow-hidden rounded-xl border border-emerald-100 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="border-b border-emerald-100 bg-linear-to-r from-emerald-50 to-teal-50 px-6 py-4 dark:border-zinc-800 dark:from-emerald-950/50 dark:to-teal-950/50">
+              <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+                Health Assessment
+              </h2>
+            </div>
+            <div className="p-6">
+              <dl className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Health Score
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {plant.healthScore}/100
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Vigor
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {plant.vigor}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Crown Condition
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {plant.crownCondition}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Pest/Disease
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {plant.pestDisease}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Mechanical Damage
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {plant.mechanicalDamage}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Water Stress
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {plant.waterStress}
+                  </dd>
+                </div>
+                <div className="sm:col-span-2">
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Soil Condition
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {plant.soilCondition}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          {/* Risk Assessment Card */}
+          <div className="overflow-hidden rounded-xl border border-emerald-100 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="border-b border-emerald-100 bg-linear-to-r from-emerald-50 to-teal-50 px-6 py-4 dark:border-zinc-800 dark:from-emerald-950/50 dark:to-teal-950/50">
+              <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+                Risk Assessment
+              </h2>
+            </div>
+            <div className="p-6">
+              <dl className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Risk Rating
+                  </dt>
+                  <dd className="mt-1">
+                    <span
+                      className={`inline-flex rounded-full px-2 py-1 text-xs font-semibold ${
+                        plant.riskRating === 'Low'
+                          ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400'
+                          : plant.riskRating === 'Medium'
+                          ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400'
+                          : plant.riskRating === 'High'
+                          ? 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400'
+                          : 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400'
+                      }`}
+                    >
+                      {plant.riskRating}
+                    </span>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Immediate Action Required
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {plant.immediateAction ? 'Yes' : 'No'}
+                  </dd>
+                </div>
+                <div className="sm:col-span-2">
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Hazards
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {plant.hazards}
+                  </dd>
+                </div>
+                <div className="sm:col-span-2">
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Targets
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {plant.targets}
+                  </dd>
+                </div>
+                <div className="sm:col-span-2">
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Recommended Actions
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {plant.recommendedActions}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          {/* Inspection Schedule Card */}
+          <div className="overflow-hidden rounded-xl border border-emerald-100 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900 lg:col-span-2">
+            <div className="border-b border-emerald-100 bg-linear-to-r from-emerald-50 to-teal-50 px-6 py-4 dark:border-zinc-800 dark:from-emerald-950/50 dark:to-teal-950/50">
+              <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+                Inspection Schedule
+              </h2>
+            </div>
+            <div className="p-6">
+              <dl className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Last Inspection
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {new Date(plant.lastInspection).toLocaleDateString()}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                    Next Inspection Due
+                  </dt>
+                  <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                    {new Date(plant.nextInspectionDue).toLocaleDateString()}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
