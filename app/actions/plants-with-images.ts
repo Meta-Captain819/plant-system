@@ -35,6 +35,8 @@ export async function createPlantWithImages(
 
   const rawData = {
     species: formData.get('species'),
+    zoneNumber: formData.get('zoneNumber'),
+    pitNumber: formData.get('pitNumber'),
     siteId: formData.get('siteId'),
     categoryId: formData.get('categoryId'),
     gps: formData.get('gps'),
@@ -99,6 +101,8 @@ export async function createPlantWithImages(
         data: {
           plantId,
           species: parsed.data.species,
+          zoneNumber: parsed.data.zoneNumber,
+          pitNumber: parsed.data.pitNumber,
           siteId: parsed.data.siteId,
           categoryId: parsed.data.categoryId,
           gps: parsed.data.gps,

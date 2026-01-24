@@ -945,6 +945,8 @@ export const PlantScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   species: 'species',
+  zoneNumber: 'zoneNumber',
+  pitNumber: 'pitNumber',
   gps: 'gps',
   totalHeight: 'totalHeight',
   clearTrunkHeight: 'clearTrunkHeight',

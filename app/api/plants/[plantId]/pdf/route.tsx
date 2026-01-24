@@ -108,6 +108,25 @@ export async function GET(
         <View style={styles.header}>
           <Text style={styles.title}>{plant.species}</Text>
           <Text style={styles.plantId}>Plant ID: {plant.plantId}</Text>
+          <View style={{ 
+            marginTop: 12, 
+            padding: 12, 
+            backgroundColor: '#d1fae5',
+            borderRadius: 8,
+            borderWidth: 2,
+            borderColor: '#10b981',
+            flexDirection: 'row',
+            justifyContent: 'space-around'
+          }}>
+            <View>
+              <Text style={{ fontSize: 11, color: '#059669', fontWeight: 'bold' }}>Zone Number</Text>
+              <Text style={{ fontSize: 16, color: '#047857', fontWeight: 'bold', marginTop: 4 }}>{plant.zoneNumber}</Text>
+            </View>
+            <View>
+              <Text style={{ fontSize: 11, color: '#059669', fontWeight: 'bold' }}>Pit Number</Text>
+              <Text style={{ fontSize: 16, color: '#047857', fontWeight: 'bold', marginTop: 4 }}>{plant.pitNumber}</Text>
+            </View>
+          </View>
         </View>
 
         {plant.media[0] && (

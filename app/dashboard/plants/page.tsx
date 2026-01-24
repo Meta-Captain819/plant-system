@@ -104,6 +104,12 @@ export default async function PlantsPage(props: { searchParams: SearchParams }) 
                     <th className="px-4 py-3 text-left text-sm font-medium text-zinc-600 dark:text-zinc-400">
                       Plant ID
                     </th>
+                    <th className="px-4 py-3 text-left text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                      Zone Number
+                    </th>
+                    <th className="px-4 py-3 text-left text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                      Pit Number
+                    </th>
                     <th className="px-4 py-3 text-left text-sm font-medium text-zinc-600 dark:text-zinc-400">
                       Species
                     </th>
@@ -162,6 +168,12 @@ export default async function PlantsPage(props: { searchParams: SearchParams }) 
                         </td>
                         <td className="px-4 py-3 text-sm font-mono text-zinc-900 dark:text-zinc-50">
                           {plant.plantId}
+                        </td>
+                        <td className="px-4 py-3 text-sm font-bold text-emerald-700 dark:text-emerald-400">
+                          {plant.zoneNumber}
+                        </td>
+                        <td className="px-4 py-3 text-sm font-bold text-emerald-700 dark:text-emerald-400">
+                          {plant.pitNumber}
                         </td>
                         <td className="px-4 py-3 text-sm text-zinc-900 dark:text-zinc-50">
                           {plant.species}

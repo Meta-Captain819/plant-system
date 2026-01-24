@@ -83,6 +83,8 @@ model Plant {
   updatedAt DateTime @updatedAt
 
   species          String
+  zoneNumber       String   @default("N/A")
+  pitNumber        String   @default("N/A")
   gps              String
   totalHeight      Float
   clearTrunkHeight Float

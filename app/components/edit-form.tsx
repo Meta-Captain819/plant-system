@@ -59,6 +59,50 @@ export function EditPlantForm({ plant, sites, categories }: Props) {
 
           <div>
             <label
+              htmlFor="zoneNumber"
+              className="block text-sm font-semibold text-emerald-700 dark:text-emerald-400"
+            >
+              Zone Number *
+            </label>
+            <input
+              type="text"
+              id="zoneNumber"
+              name="zoneNumber"
+              required
+              defaultValue={plant.zoneNumber}
+              className="mt-1 block w-full rounded-md border-2 border-emerald-300 bg-white px-3 py-2 text-zinc-900 placeholder-zinc-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-emerald-700 dark:bg-zinc-800 dark:text-zinc-50 dark:placeholder-zinc-500"
+            />
+            {state?.errors?.zoneNumber && (
+              <p className="mt-1 text-sm text-red-600 dark:text-red-400">
+                {state.errors.zoneNumber[0]}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="pitNumber"
+              className="block text-sm font-semibold text-emerald-700 dark:text-emerald-400"
+            >
+              Pit Number *
+            </label>
+            <input
+              type="text"
+              id="pitNumber"
+              name="pitNumber"
+              required
+              defaultValue={plant.pitNumber}
+              className="mt-1 block w-full rounded-md border-2 border-emerald-300 bg-white px-3 py-2 text-zinc-900 placeholder-zinc-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-emerald-700 dark:bg-zinc-800 dark:text-zinc-50 dark:placeholder-zinc-500"
+            />
+            {state?.errors?.pitNumber && (
+              <p className="mt-1 text-sm text-red-600 dark:text-red-400">
+                {state.errors.pitNumber[0]}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
               htmlFor="siteId"
               className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
             >

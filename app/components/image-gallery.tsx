@@ -34,7 +34,7 @@ export function ImageGallery({ images, species }: Props) {
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 80vw, 640px"
             priority={selectedIndex === 0}
             className={`object-contain transition-opacity duration-300 ease-in-out ${loaded ? 'opacity-100' : 'opacity-0'}`}
-            onLoadingComplete={() => setLoaded(true)}
+            onLoad={() => setLoaded(true)}
           />
         </div>
         {selectedImage.caption && (

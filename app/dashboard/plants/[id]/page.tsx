@@ -32,12 +32,12 @@ export default async function PlantDetailPage({ params }: Props) {
   const canEdit = isAdmin(user.role) || plant.createdByUserId === user.id;
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-emerald-50 via-white to-teal-50 py-12 dark:from-zinc-950 dark:via-black dark:to-emerald-950">
+    <div className="relative min-h-screen bg-linear-to-br from-emerald-50 via-white to-teal-50 py-12 dark:from-zinc-950 dark:via-black dark:to-emerald-950">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* QR Code in Top Right Corner */}
-        <div className="absolute right-8 top-8 rounded-xl border-2 border-emerald-200 bg-white p-3 shadow-lg dark:border-emerald-900 dark:bg-zinc-900">
-          <div className="h-32 w-32 relative">
-            <Image src={`/api/plants/${plant.plantId}/qr`} alt={`QR code for ${plant.plantId}`} fill sizes="128px" className="object-contain" />
+        <div className="absolute right-4 top-4 rounded-xl border-2 border-emerald-200 bg-white p-3 shadow-lg dark:border-emerald-900 dark:bg-zinc-900 sm:right-8 sm:top-8">
+          <div className="h-20 w-20 relative sm:h-32 sm:w-32">
+            <Image src={`/api/plants/${plant.plantId}/qr`} alt={`QR code for ${plant.plantId}`} fill sizes="(max-width: 640px) 80px, 128px" className="object-contain" />
           </div>
         </div>
 
@@ -62,7 +62,7 @@ export default async function PlantDetailPage({ params }: Props) {
           <p className="text-2xl font-medium text-emerald-700 dark:text-emerald-400">
             {plant.species}
           </p>
-          <div className="mt-4 flex gap-3">
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row">
             {canEdit && (
               <Link
                 href={`/dashboard/plants/${plant.id}/edit`}
@@ -114,15 +114,35 @@ export default async function PlantDetailPage({ params }: Props) {
         )}
 
         {/* Info Cards Grid */}
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2">
           {/* Basic Information Card */}
           <div className="overflow-hidden rounded-xl border border-emerald-100 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-            <div className="border-b border-emerald-100 bg-gradient-to-r from-emerald-50 to-teal-50 px-6 py-4 dark:border-zinc-800 dark:from-emerald-950/50 dark:to-teal-950/50">
+            <div className="border-b border-emerald-100 bg-linear-to-r from-emerald-50 to-teal-50 px-6 py-4 dark:border-zinc-800 dark:from-emerald-950/50 dark:to-teal-950/50">
               <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
                 Basic Information
               </h2>
             </div>
             <div className="p-6">
+              <div className="mb-4 border-2 border-emerald-200 rounded-lg p-4 bg-emerald-50/50 dark:border-emerald-800 dark:bg-emerald-950/30">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <dl>
+                    <dt className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                      Zone Number
+                    </dt>
+                    <dd className="mt-1 text-lg font-bold text-emerald-900 dark:text-emerald-300">
+                      {plant.zoneNumber}
+                    </dd>
+                  </dl>
+                  <dl>
+                    <dt className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                      Pit Number
+                    </dt>
+                    <dd className="mt-1 text-lg font-bold text-emerald-900 dark:text-emerald-300">
+                      {plant.pitNumber}
+                    </dd>
+                  </dl>
+                </div>
+              </div>
               <dl className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
@@ -178,7 +198,7 @@ export default async function PlantDetailPage({ params }: Props) {
 
           {/* Measurements Card */}
           <div className="overflow-hidden rounded-xl border border-emerald-100 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-            <div className="border-b border-emerald-100 bg-gradient-to-r from-emerald-50 to-teal-50 px-6 py-4 dark:border-zinc-800 dark:from-emerald-950/50 dark:to-teal-950/50">
+            <div className="border-b border-emerald-100 bg-linear-to-r from-emerald-50 to-teal-50 px-6 py-4 dark:border-zinc-800 dark:from-emerald-950/50 dark:to-teal-950/50">
               <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
                 Measurements
               </h2>
@@ -223,7 +243,7 @@ export default async function PlantDetailPage({ params }: Props) {
 
           {/* Health Assessment Card */}
           <div className="overflow-hidden rounded-xl border border-emerald-100 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-            <div className="border-b border-emerald-100 bg-gradient-to-r from-emerald-50 to-teal-50 px-6 py-4 dark:border-zinc-800 dark:from-emerald-950/50 dark:to-teal-950/50">
+            <div className="border-b border-emerald-100 bg-linear-to-r from-emerald-50 to-teal-50 px-6 py-4 dark:border-zinc-800 dark:from-emerald-950/50 dark:to-teal-950/50">
               <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
                 Health Assessment
               </h2>
@@ -292,7 +312,7 @@ export default async function PlantDetailPage({ params }: Props) {
 
           {/* Risk Assessment Card */}
           <div className="overflow-hidden rounded-xl border border-emerald-100 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-            <div className="border-b border-emerald-100 bg-gradient-to-r from-emerald-50 to-teal-50 px-6 py-4 dark:border-zinc-800 dark:from-emerald-950/50 dark:to-teal-950/50">
+            <div className="border-b border-emerald-100 bg-linear-to-r from-emerald-50 to-teal-50 px-6 py-4 dark:border-zinc-800 dark:from-emerald-950/50 dark:to-teal-950/50">
               <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
                 Risk Assessment
               </h2>
@@ -357,7 +377,7 @@ export default async function PlantDetailPage({ params }: Props) {
 
           {/* Inspection Schedule Card */}
           <div className="overflow-hidden rounded-xl border border-emerald-100 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900 lg:col-span-2">
-            <div className="border-b border-emerald-100 bg-gradient-to-r from-emerald-50 to-teal-50 px-6 py-4 dark:border-zinc-800 dark:from-emerald-950/50 dark:to-teal-950/50">
+            <div className="border-b border-emerald-100 bg-linear-to-r from-emerald-50 to-teal-50 px-6 py-4 dark:border-zinc-800 dark:from-emerald-950/50 dark:to-teal-950/50">
               <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
                 Inspection Schedule
               </h2>
