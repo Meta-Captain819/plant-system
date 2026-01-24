@@ -160,7 +160,7 @@ export async function GET(
           <View style={styles.row}>
             <Text style={styles.label}>GPS Coordinates:</Text>
             <Text style={styles.value}>
-              {plant.gps}
+              {plant.gps || 'Not provided'}
             </Text>
           </View>
         </View>
@@ -189,7 +189,7 @@ export async function GET(
           <Text style={styles.sectionTitle}>Health Assessment</Text>
           <View style={styles.row}>
             <Text style={styles.label}>Health Score:</Text>
-            <Text style={styles.value}>{plant.healthScore}/100</Text>
+            <Text style={styles.value}>{plant.healthScore}/5</Text>
           </View>
           <View style={styles.row}>
             <Text style={styles.label}>Vigor:</Text>

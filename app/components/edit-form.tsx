@@ -169,14 +169,14 @@ export function EditPlantForm({ plant, sites, categories }: Props) {
               htmlFor="gps"
               className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
             >
-              GPS *
+              GPS
             </label>
             <input
               type="text"
               id="gps"
               name="gps"
-              required
-              defaultValue={plant.gps}
+              defaultValue={plant.gps || ''}
+              placeholder="e.g., 25.12345, 55.12345 (optional)"
               className="mt-1 block w-full rounded-md border border-zinc-300 bg-white px-3 py-2 font-mono text-zinc-900 placeholder-zinc-400 focus:border-zinc-500 focus:outline-none focus:ring-1 focus:ring-zinc-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-50 dark:placeholder-zinc-500"
             />
             {state?.errors?.gps && (

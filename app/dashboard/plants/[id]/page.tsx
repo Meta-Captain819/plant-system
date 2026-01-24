@@ -173,7 +173,7 @@ export default async function PlantDetailPage({ params }: Props) {
                     GPS Coordinates
                   </dt>
                   <dd className="mt-1 font-mono text-sm text-zinc-900 dark:text-zinc-50">
-                    {plant.gps}
+                    {plant.gps || 'Not provided'}
                   </dd>
                 </div>
                 <div>
@@ -255,7 +255,7 @@ export default async function PlantDetailPage({ params }: Props) {
                     Health Score
                   </dt>
                   <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
-                    {plant.healthScore}/100
+                    {plant.healthScore}/5
                   </dd>
                 </div>
                 <div>

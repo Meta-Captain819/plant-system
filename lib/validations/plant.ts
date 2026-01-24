@@ -8,9 +8,10 @@ export const plantSchema = z.object({
   categoryId: z.string().min(1, 'Category is required'),
   gps: z
     .string()
-    .min(1, 'GPS is required')
+    .optional()
     .refine(
       (value) => {
+        if (!value || value.trim() === '') return true; // Allow empty/optional
         const parts = value.split(',');
         if (parts.length !== 2) {
           return false;
@@ -22,7 +23,7 @@ export const plantSchema = z.object({
         }
         return lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
       },
-      'GPS must be in "latitude, longitude" format'
+      'GPS must be in "latitude, longitude" format or left empty'
     ),
   totalHeight: z.coerce.number().min(0, 'Total height must be positive'),
   clearTrunkHeight: z.coerce.number().min(0, 'Clear trunk height must be positive'),

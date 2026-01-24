@@ -347,7 +347,7 @@ export type PlantGroupByOutputType = {
   species: string
   zoneNumber: string
   pitNumber: string
-  gps: string
+  gps: string | null
   totalHeight: number
   clearTrunkHeight: number
   trunkDiameter: number
@@ -402,7 +402,7 @@ export type PlantWhereInput = {
   species?: Prisma.StringFilter<"Plant"> | string
   zoneNumber?: Prisma.StringFilter<"Plant"> | string
   pitNumber?: Prisma.StringFilter<"Plant"> | string
-  gps?: Prisma.StringFilter<"Plant"> | string
+  gps?: Prisma.StringNullableFilter<"Plant"> | string | null
   totalHeight?: Prisma.FloatFilter<"Plant"> | number
   clearTrunkHeight?: Prisma.FloatFilter<"Plant"> | number
   trunkDiameter?: Prisma.FloatFilter<"Plant"> | number
@@ -438,7 +438,7 @@ export type PlantOrderByWithRelationInput = {
   species?: Prisma.SortOrder
   zoneNumber?: Prisma.SortOrder
   pitNumber?: Prisma.SortOrder
-  gps?: Prisma.SortOrder
+  gps?: Prisma.SortOrderInput | Prisma.SortOrder
   totalHeight?: Prisma.SortOrder
   clearTrunkHeight?: Prisma.SortOrder
   trunkDiameter?: Prisma.SortOrder
@@ -477,7 +477,7 @@ export type PlantWhereUniqueInput = Prisma.AtLeast<{
   species?: Prisma.StringFilter<"Plant"> | string
   zoneNumber?: Prisma.StringFilter<"Plant"> | string
   pitNumber?: Prisma.StringFilter<"Plant"> | string
-  gps?: Prisma.StringFilter<"Plant"> | string
+  gps?: Prisma.StringNullableFilter<"Plant"> | string | null
   totalHeight?: Prisma.FloatFilter<"Plant"> | number
   clearTrunkHeight?: Prisma.FloatFilter<"Plant"> | number
   trunkDiameter?: Prisma.FloatFilter<"Plant"> | number
@@ -513,7 +513,7 @@ export type PlantOrderByWithAggregationInput = {
   species?: Prisma.SortOrder
   zoneNumber?: Prisma.SortOrder
   pitNumber?: Prisma.SortOrder
-  gps?: Prisma.SortOrder
+  gps?: Prisma.SortOrderInput | Prisma.SortOrder
   totalHeight?: Prisma.SortOrder
   clearTrunkHeight?: Prisma.SortOrder
   trunkDiameter?: Prisma.SortOrder
@@ -553,7 +553,7 @@ export type PlantScalarWhereWithAggregatesInput = {
   species?: Prisma.StringWithAggregatesFilter<"Plant"> | string
   zoneNumber?: Prisma.StringWithAggregatesFilter<"Plant"> | string
   pitNumber?: Prisma.StringWithAggregatesFilter<"Plant"> | string
-  gps?: Prisma.StringWithAggregatesFilter<"Plant"> | string
+  gps?: Prisma.StringNullableWithAggregatesFilter<"Plant"> | string | null
   totalHeight?: Prisma.FloatWithAggregatesFilter<"Plant"> | number
   clearTrunkHeight?: Prisma.FloatWithAggregatesFilter<"Plant"> | number
   trunkDiameter?: Prisma.FloatWithAggregatesFilter<"Plant"> | number
@@ -585,7 +585,7 @@ export type PlantCreateInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
-  gps: string
+  gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
   trunkDiameter: number
@@ -618,7 +618,7 @@ export type PlantUncheckedCreateInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
-  gps: string
+  gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
   trunkDiameter: number
@@ -651,7 +651,7 @@ export type PlantUpdateInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  gps?: Prisma.StringFieldUpdateOperationsInput | string
+  gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   trunkDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -684,7 +684,7 @@ export type PlantUncheckedUpdateInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  gps?: Prisma.StringFieldUpdateOperationsInput | string
+  gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   trunkDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -717,7 +717,7 @@ export type PlantCreateManyInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
-  gps: string
+  gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
   trunkDiameter: number
@@ -749,7 +749,7 @@ export type PlantUpdateManyMutationInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  gps?: Prisma.StringFieldUpdateOperationsInput | string
+  gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   trunkDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -778,7 +778,7 @@ export type PlantUncheckedUpdateManyInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  gps?: Prisma.StringFieldUpdateOperationsInput | string
+  gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   trunkDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1097,7 +1097,7 @@ export type PlantCreateWithoutCreatedByInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
-  gps: string
+  gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
   trunkDiameter: number
@@ -1129,7 +1129,7 @@ export type PlantUncheckedCreateWithoutCreatedByInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
-  gps: string
+  gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
   trunkDiameter: number
@@ -1190,7 +1190,7 @@ export type PlantScalarWhereInput = {
   species?: Prisma.StringFilter<"Plant"> | string
   zoneNumber?: Prisma.StringFilter<"Plant"> | string
   pitNumber?: Prisma.StringFilter<"Plant"> | string
-  gps?: Prisma.StringFilter<"Plant"> | string
+  gps?: Prisma.StringNullableFilter<"Plant"> | string | null
   totalHeight?: Prisma.FloatFilter<"Plant"> | number
   clearTrunkHeight?: Prisma.FloatFilter<"Plant"> | number
   trunkDiameter?: Prisma.FloatFilter<"Plant"> | number
@@ -1222,7 +1222,7 @@ export type PlantCreateWithoutSiteInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
-  gps: string
+  gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
   trunkDiameter: number
@@ -1254,7 +1254,7 @@ export type PlantUncheckedCreateWithoutSiteInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
-  gps: string
+  gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
   trunkDiameter: number
@@ -1312,7 +1312,7 @@ export type PlantCreateWithoutCategoryInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
-  gps: string
+  gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
   trunkDiameter: number
@@ -1344,7 +1344,7 @@ export type PlantUncheckedCreateWithoutCategoryInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
-  gps: string
+  gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
   trunkDiameter: number
@@ -1402,7 +1402,7 @@ export type PlantCreateWithoutMediaInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
-  gps: string
+  gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
   trunkDiameter: number
@@ -1434,7 +1434,7 @@ export type PlantUncheckedCreateWithoutMediaInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
-  gps: string
+  gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
   trunkDiameter: number
@@ -1482,7 +1482,7 @@ export type PlantUpdateWithoutMediaInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  gps?: Prisma.StringFieldUpdateOperationsInput | string
+  gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   trunkDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1514,7 +1514,7 @@ export type PlantUncheckedUpdateWithoutMediaInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  gps?: Prisma.StringFieldUpdateOperationsInput | string
+  gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   trunkDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1546,7 +1546,7 @@ export type PlantCreateManyCreatedByInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
-  gps: string
+  gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
   trunkDiameter: number
@@ -1577,7 +1577,7 @@ export type PlantUpdateWithoutCreatedByInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  gps?: Prisma.StringFieldUpdateOperationsInput | string
+  gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   trunkDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1609,7 +1609,7 @@ export type PlantUncheckedUpdateWithoutCreatedByInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  gps?: Prisma.StringFieldUpdateOperationsInput | string
+  gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   trunkDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1641,7 +1641,7 @@ export type PlantUncheckedUpdateManyWithoutCreatedByInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  gps?: Prisma.StringFieldUpdateOperationsInput | string
+  gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   trunkDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1672,7 +1672,7 @@ export type PlantCreateManySiteInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
-  gps: string
+  gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
   trunkDiameter: number
@@ -1703,7 +1703,7 @@ export type PlantUpdateWithoutSiteInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  gps?: Prisma.StringFieldUpdateOperationsInput | string
+  gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   trunkDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1735,7 +1735,7 @@ export type PlantUncheckedUpdateWithoutSiteInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  gps?: Prisma.StringFieldUpdateOperationsInput | string
+  gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   trunkDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1767,7 +1767,7 @@ export type PlantUncheckedUpdateManyWithoutSiteInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  gps?: Prisma.StringFieldUpdateOperationsInput | string
+  gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   trunkDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1798,7 +1798,7 @@ export type PlantCreateManyCategoryInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
-  gps: string
+  gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
   trunkDiameter: number
@@ -1829,7 +1829,7 @@ export type PlantUpdateWithoutCategoryInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  gps?: Prisma.StringFieldUpdateOperationsInput | string
+  gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   trunkDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1861,7 +1861,7 @@ export type PlantUncheckedUpdateWithoutCategoryInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  gps?: Prisma.StringFieldUpdateOperationsInput | string
+  gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   trunkDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1893,7 +1893,7 @@ export type PlantUncheckedUpdateManyWithoutCategoryInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  gps?: Prisma.StringFieldUpdateOperationsInput | string
+  gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   trunkDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -2121,7 +2121,7 @@ export type $PlantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     species: string
     zoneNumber: string
     pitNumber: string
-    gps: string
+    gps: string | null
     totalHeight: number
     clearTrunkHeight: number
     trunkDiameter: number

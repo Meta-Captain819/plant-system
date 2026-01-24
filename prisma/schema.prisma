@@ -85,7 +85,7 @@ model Plant {
   species          String
   zoneNumber       String   @default("N/A")
   pitNumber        String   @default("N/A")
-  gps              String
+  gps              String?
   totalHeight      Float
   clearTrunkHeight Float
   trunkDiameter    Float

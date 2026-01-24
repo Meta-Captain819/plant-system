@@ -101,8 +101,8 @@ export function PlantFormFields({
       <section className="space-y-4">
         <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">GPS Coordinates</h2>
         <div>
-          <label htmlFor="gps" className={labelClass}>GPS *</label>
-          <input type="text" id="gps" name="gps" required placeholder="e.g., 25.12345, 55.12345" className={inputClass + ' font-mono'} />
+          <label htmlFor="gps" className={labelClass}>GPS</label>
+          <input type="text" id="gps" name="gps" placeholder="e.g., 25.12345, 55.12345 (optional)" className={inputClass + ' font-mono'} />
           <FieldError errors={fieldErrors} field="gps" />
         </div>
       </section>
