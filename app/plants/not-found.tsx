@@ -35,7 +35,7 @@ export default function PlantNotFound() {
             </h1>
             <p className="mx-auto max-w-lg text-lg text-zinc-600 dark:text-zinc-400">
               We couldn't find a plant with that ID in our system. Please check
-              the Plant ID and try again.
+              the Plant ID and try again!
             </p>
           </div>
 
