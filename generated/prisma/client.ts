@@ -60,6 +60,11 @@ export type Site = Prisma.SiteModel
  */
 export type Category = Prisma.CategoryModel
 /**
+ * Model SerialPrefix
+ * 
+ */
+export type SerialPrefix = Prisma.SerialPrefixModel
+/**
  * Model Plant
  * 
  */

@@ -157,6 +157,18 @@ export async function GET(
             <Text style={styles.label}>Category:</Text>
             <Text style={styles.value}>{plant.category.name}</Text>
           </View>
+          {plant.newSerialNumber && (
+            <View style={styles.row}>
+              <Text style={styles.label}>New Serial Number:</Text>
+              <Text style={styles.value}>{plant.newSerialNumber}</Text>
+            </View>
+          )}
+          {plant.oldSerialNumber && (
+            <View style={styles.row}>
+              <Text style={styles.label}>Old Serial Number:</Text>
+              <Text style={styles.value}>{plant.oldSerialNumber}</Text>
+            </View>
+          )}
           <View style={styles.row}>
             <Text style={styles.label}>GPS Coordinates:</Text>
             <Text style={styles.value}>

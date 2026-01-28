@@ -388,6 +388,7 @@ export const ModelName = {
   InvitationAuditLog: 'InvitationAuditLog',
   Site: 'Site',
   Category: 'Category',
+  SerialPrefix: 'SerialPrefix',
   Plant: 'Plant',
   PlantMedia: 'PlantMedia'
 } as const
@@ -405,7 +406,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "invitationAuditLog" | "site" | "category" | "plant" | "plantMedia"
+    modelProps: "user" | "invitationAuditLog" | "site" | "category" | "serialPrefix" | "plant" | "plantMedia"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -705,6 +706,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SerialPrefix: {
+      payload: Prisma.$SerialPrefixPayload<ExtArgs>
+      fields: Prisma.SerialPrefixFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SerialPrefixFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SerialPrefixPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SerialPrefixFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SerialPrefixPayload>
+        }
+        findFirst: {
+          args: Prisma.SerialPrefixFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SerialPrefixPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SerialPrefixFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SerialPrefixPayload>
+        }
+        findMany: {
+          args: Prisma.SerialPrefixFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SerialPrefixPayload>[]
+        }
+        create: {
+          args: Prisma.SerialPrefixCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SerialPrefixPayload>
+        }
+        createMany: {
+          args: Prisma.SerialPrefixCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SerialPrefixCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SerialPrefixPayload>[]
+        }
+        delete: {
+          args: Prisma.SerialPrefixDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SerialPrefixPayload>
+        }
+        update: {
+          args: Prisma.SerialPrefixUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SerialPrefixPayload>
+        }
+        deleteMany: {
+          args: Prisma.SerialPrefixDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SerialPrefixUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SerialPrefixUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SerialPrefixPayload>[]
+        }
+        upsert: {
+          args: Prisma.SerialPrefixUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SerialPrefixPayload>
+        }
+        aggregate: {
+          args: Prisma.SerialPrefixAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSerialPrefix>
+        }
+        groupBy: {
+          args: Prisma.SerialPrefixGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SerialPrefixGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SerialPrefixCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SerialPrefixCountAggregateOutputType> | number
+        }
+      }
+    }
     Plant: {
       payload: Prisma.$PlantPayload<ExtArgs>
       fields: Prisma.PlantFieldRefs
@@ -939,6 +1014,19 @@ export const CategoryScalarFieldEnum = {
 export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
 
 
+export const SerialPrefixScalarFieldEnum = {
+  id: 'id',
+  prefix: 'prefix',
+  description: 'description',
+  lastNumber: 'lastNumber',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  createdByUserId: 'createdByUserId'
+} as const
+
+export type SerialPrefixScalarFieldEnum = (typeof SerialPrefixScalarFieldEnum)[keyof typeof SerialPrefixScalarFieldEnum]
+
+
 export const PlantScalarFieldEnum = {
   id: 'id',
   plantId: 'plantId',
@@ -947,6 +1035,8 @@ export const PlantScalarFieldEnum = {
   species: 'species',
   zoneNumber: 'zoneNumber',
   pitNumber: 'pitNumber',
+  newSerialNumber: 'newSerialNumber',
+  oldSerialNumber: 'oldSerialNumber',
   gps: 'gps',
   totalHeight: 'totalHeight',
   clearTrunkHeight: 'clearTrunkHeight',
@@ -968,6 +1058,7 @@ export const PlantScalarFieldEnum = {
   nextInspectionDue: 'nextInspectionDue',
   siteId: 'siteId',
   categoryId: 'categoryId',
+  serialPrefixId: 'serialPrefixId',
   createdByUserId: 'createdByUserId'
 } as const
 
@@ -1060,20 +1151,6 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
- * Reference to a field of type 'Float'
- */
-export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-/**
- * Reference to a field of type 'Float[]'
- */
-export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-    
-
-
-/**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -1084,6 +1161,20 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Float'
+ */
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'Float[]'
+ */
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 
@@ -1192,6 +1283,7 @@ export type GlobalOmitConfig = {
   invitationAuditLog?: Prisma.InvitationAuditLogOmit
   site?: Prisma.SiteOmit
   category?: Prisma.CategoryOmit
+  serialPrefix?: Prisma.SerialPrefixOmit
   plant?: Prisma.PlantOmit
   plantMedia?: Prisma.PlantMediaOmit
 }

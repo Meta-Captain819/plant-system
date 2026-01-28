@@ -38,6 +38,9 @@ export async function createPlant(
     species: formData.get('species'),
     siteId: formData.get('siteId'),
     categoryId: formData.get('categoryId'),
+    serialPrefixId: formData.get('serialPrefixId') || undefined,
+    customSerialNumber: formData.get('customSerialNumber') || undefined,
+    oldSerialNumber: formData.get('oldSerialNumber') || undefined,
     gps: formData.get('gps'),
     totalHeight: formData.get('totalHeight'),
     clearTrunkHeight: formData.get('clearTrunkHeight'),
@@ -91,6 +94,33 @@ export async function createPlant(
     return { errors: { categoryId: ['Selected category does not exist'] } };
   }
 
+  let serialPrefixId: string | null = null;
+  let newSerialNumber: string | null = null;
+
+  if (parsed.data.serialPrefixId) {
+    const serialPrefix = await prisma.serialPrefix.findUnique({
+      where: { id: parsed.data.serialPrefixId },
+    });
+
+    if (!serialPrefix) {
+      return { errors: { serialPrefixId: ['Selected serial prefix does not exist'] } };
+    }
+
+    serialPrefixId = serialPrefix.id;
+
+    if (parsed.data.customSerialNumber?.trim()) {
+      newSerialNumber = `${serialPrefix.prefix}-${parsed.data.customSerialNumber.trim()}`;
+    } else {
+      const nextNumber = serialPrefix.lastNumber + 1;
+      newSerialNumber = `${serialPrefix.prefix}-${nextNumber.toString().padStart(5, '0')}`;
+      
+      await prisma.serialPrefix.update({
+        where: { id: serialPrefix.id },
+        data: { lastNumber: nextNumber },
+      });
+    }
+  }
+
   try {
     const plantId = await generateUniquePlantId();
 
@@ -100,6 +130,9 @@ export async function createPlant(
         species: parsed.data.species,
         zoneNumber: parsed.data.zoneNumber,
         pitNumber: parsed.data.pitNumber,
+        newSerialNumber,
+        oldSerialNumber: parsed.data.oldSerialNumber?.trim() || null,
+        serialPrefixId,
         siteId: parsed.data.siteId,
         categoryId: parsed.data.categoryId,
         gps: parsed.data.gps,
@@ -145,6 +178,9 @@ export async function updatePlant(
     species: formData.get('species'),
     zoneNumber: formData.get('zoneNumber'),
     pitNumber: formData.get('pitNumber'),
+    serialPrefixId: formData.get('serialPrefixId') || undefined,
+    customSerialNumber: formData.get('customSerialNumber') || undefined,
+    oldSerialNumber: formData.get('oldSerialNumber') || undefined,
     siteId: formData.get('siteId'),
     categoryId: formData.get('categoryId'),
     gps: formData.get('gps'),
@@ -214,15 +250,54 @@ export async function updatePlant(
       return { errors: { categoryId: ['Selected category does not exist'] } };
     }
 
+    let serialPrefixIdToUpdate: string | null = null;
+    let newSerialNumberToUpdate: string | null = null;
+
+    if (parsed.data.serialPrefixId) {
+      const serialPrefix = await prisma.serialPrefix.findUnique({
+        where: { id: parsed.data.serialPrefixId },
+      });
+
+      if (!serialPrefix) {
+        return { errors: { serialPrefixId: ['Selected serial prefix does not exist'] } };
+      }
+
+      serialPrefixIdToUpdate = serialPrefix.id;
+
+      if (parsed.data.customSerialNumber?.trim()) {
+        newSerialNumberToUpdate = `${serialPrefix.prefix}-${parsed.data.customSerialNumber.trim()}`;
+      } else {
+        const existingPlant = await prisma.plant.findUnique({
+          where: { id: plantId },
+          select: { newSerialNumber: true, serialPrefixId: true },
+        });
+
+        if (existingPlant?.newSerialNumber && existingPlant.serialPrefixId === parsed.data.serialPrefixId) {
+          newSerialNumberToUpdate = existingPlant.newSerialNumber;
+        } else {
+          const nextNumber = serialPrefix.lastNumber + 1;
+          newSerialNumberToUpdate = `${serialPrefix.prefix}-${nextNumber.toString().padStart(5, '0')}`;
+          
+          await prisma.serialPrefix.update({
+            where: { id: serialPrefix.id },
+            data: { lastNumber: nextNumber },
+          });
+        }
+      }
+    }
+
     await prisma.plant.update({
       where: { id: plantId },
       data: {
         species: parsed.data.species,
         zoneNumber: parsed.data.zoneNumber,
         pitNumber: parsed.data.pitNumber,
+        newSerialNumber: newSerialNumberToUpdate,
+        oldSerialNumber: parsed.data.oldSerialNumber?.trim() || null,
+        serialPrefixId: serialPrefixIdToUpdate,
         siteId: parsed.data.siteId,
         categoryId: parsed.data.categoryId,
-        gps:parsed.data.gps,
+        gps: parsed.data.gps,
         totalHeight: parsed.data.totalHeight,
         clearTrunkHeight: parsed.data.clearTrunkHeight,
         trunkDiameter: parsed.data.trunkDiameter,

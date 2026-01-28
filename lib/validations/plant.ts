@@ -4,6 +4,9 @@ export const plantSchema = z.object({
   species: z.string().min(2, 'Species must be at least 2 characters'),
   zoneNumber: z.string().min(1, 'Zone Number is required'),
   pitNumber: z.string().min(1, 'Pit Number is required'),
+  serialPrefixId: z.string().optional(),
+  customSerialNumber: z.string().optional(),
+  oldSerialNumber: z.string().optional(),
   siteId: z.string().min(1, 'Site is required'),
   categoryId: z.string().min(1, 'Category is required'),
   gps: z

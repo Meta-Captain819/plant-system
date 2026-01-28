@@ -9,12 +9,13 @@ import { generateUploadSignature } from '@/app/actions/cloudinary';
 import { useAIPopulatedFields } from '@/app/hooks/useAIPopulatedFields';
 import { PlantImageSection } from './plant-image-section';
 import { PlantFormFields } from './plant-form-fields';
-import type { Site, Category } from '@/generated/prisma/client';
+import type { Site, Category, SerialPrefix } from '@/generated/prisma/client';
 import type { AIResponse } from '@/lib/ai/ai-validation';
 
 type Props = {
   sites: Site[];
   categories: Category[];
+  serialPrefixes: SerialPrefix[];
 };
 
 const AI_FIELD_NAMES: Array<keyof AIResponse> = [
@@ -23,7 +24,7 @@ const AI_FIELD_NAMES: Array<keyof AIResponse> = [
   'waterStress', 'soilCondition', 'riskRating', 'hazards', 'targets', 'recommendedActions',
 ];
 
-export function PlantFormWithImages({ sites, categories }: Props) {
+export function PlantFormWithImages({ sites, categories, serialPrefixes }: Props) {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
@@ -154,6 +155,7 @@ export function PlantFormWithImages({ sites, categories }: Props) {
       <PlantFormFields
         sites={sites}
         categories={categories}
+        serialPrefixes={serialPrefixes}
         fieldErrors={fieldErrors}
         isAIPopulated={isAIPopulated}
         clearAIIndicator={clearAIIndicator}

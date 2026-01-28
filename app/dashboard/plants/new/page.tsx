@@ -6,7 +6,7 @@ import { PlantFormWithImages } from './plant-form-with-images';
 export default async function NewPlantPage() {
   await requireAuth();
 
-  const [sites, categories] = await Promise.all([
+  const [sites, categories, serialPrefixes] = await Promise.all([
     prisma.site.findMany({
       orderBy: { name: 'asc' },
       select: { id: true, name: true, description: true, createdAt: true, updatedAt: true, createdByUserId: true },
@@ -14,6 +14,10 @@ export default async function NewPlantPage() {
     prisma.category.findMany({
       orderBy: { name: 'asc' },
       select: { id: true, name: true, description: true, createdAt: true, updatedAt: true, createdByUserId: true },
+    }),
+    prisma.serialPrefix.findMany({
+      orderBy: { prefix: 'asc' },
+      select: { id: true, prefix: true, description: true, lastNumber: true, createdAt: true, updatedAt: true, createdByUserId: true },
     }),
   ]);
 
@@ -59,7 +63,7 @@ export default async function NewPlantPage() {
           Register Plant
         </h1>
         <div className="rounded-lg border border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
-          <PlantFormWithImages sites={sites} categories={categories} />
+          <PlantFormWithImages sites={sites} categories={categories} serialPrefixes={serialPrefixes} />
         </div>
       </div>
     </div>

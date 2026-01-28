@@ -168,6 +168,26 @@ export default async function PlantDetailPage({ params }: Props) {
                     {plant.category.name}
                   </dd>
                 </div>
+                {plant.newSerialNumber && (
+                  <div>
+                    <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                      New Serial Number
+                    </dt>
+                    <dd className="mt-1 font-mono text-zinc-900 dark:text-zinc-50">
+                      {plant.newSerialNumber}
+                    </dd>
+                  </div>
+                )}
+                {plant.oldSerialNumber && (
+                  <div>
+                    <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                      Old Serial Number
+                    </dt>
+                    <dd className="mt-1 font-mono text-zinc-900 dark:text-zinc-50">
+                      {plant.oldSerialNumber}
+                    </dd>
+                  </div>
+                )}
                 <div>
                   <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
                     GPS Coordinates

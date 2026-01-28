@@ -1,24 +1,20 @@
 import "dotenv/config";
-import { Pool } from 'pg';
-import { PrismaPg } from '@prisma/adapter-pg';
+import { neonConfig } from '@neondatabase/serverless';
+import { PrismaNeon } from '@prisma/adapter-neon';
 import { PrismaClient } from '../generated/prisma/client';
 import bcrypt from 'bcryptjs';
+import ws from 'ws';
 
-const connectionString = `${process.env.DATABASE_URL}`;
+neonConfig.webSocketConstructor = ws;
 
-const pool = new Pool({
-  connectionString,
-  max: 10,
-  idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 2000,
-});
+const connectionString = process.env.DATABASE_URL!;
 
-const adapter = new PrismaPg(pool);
+const adapter = new PrismaNeon({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
-  const adminEmail = 'admin@example.com';
-  const adminPassword = 'admin123'; 
+  const adminEmail = 'admin@planttracking.com';
+  const adminPassword = 'Admin@tracking@123'; 
   const hashedPassword = await bcrypt.hash(adminPassword, 12);
 
   const admin = await prisma.user.upsert({

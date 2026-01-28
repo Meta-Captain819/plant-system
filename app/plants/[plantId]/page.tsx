@@ -6,23 +6,11 @@ import Image from 'next/image';
 import { ImageGallery } from '../../components/image-gallery';
 import type { Metadata } from 'next';
 
-export const revalidate = 3600;
-export const dynamicParams = true;
+export const dynamic = 'force-dynamic';
 
 type Props = {
   params: Promise<{ plantId: string }>;
 };
-
-export async function generateStaticParams() {
-  const plants = await prisma.plant.findMany({
-    select: { plantId: true },
-    orderBy: { createdAt: 'desc' },
-  });
-
-  return plants.map((plant) => ({
-    plantId: plant.plantId,
-  }));
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { plantId } = await params;
@@ -185,6 +173,26 @@ export default async function PublicPlantPage({ params }: Props) {
                     {plant.category.name}
                   </dd>
                 </div>
+                {plant.newSerialNumber && (
+                  <div>
+                    <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                      New Serial Number
+                    </dt>
+                    <dd className="mt-1 font-mono text-zinc-900 dark:text-zinc-50">
+                      {plant.newSerialNumber}
+                    </dd>
+                  </div>
+                )}
+                {plant.oldSerialNumber && (
+                  <div>
+                    <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                      Old Serial Number
+                    </dt>
+                    <dd className="mt-1 font-mono text-zinc-900 dark:text-zinc-50">
+                      {plant.oldSerialNumber}
+                    </dd>
+                  </div>
+                )}
                 <div>
                   <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
                     GPS Coordinates

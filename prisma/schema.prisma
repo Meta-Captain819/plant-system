@@ -4,7 +4,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider  = "postgresql"
 }
 
 enum Role {
@@ -20,9 +20,10 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  sites      Site[]
-  categories Category[]
-  plants     Plant[]
+  sites          Site[]
+  categories     Category[]
+  serialPrefixes SerialPrefix[]
+  plants         Plant[]
 
   invitationsSent     InvitationAuditLog[] @relation("InvitationInvitedBy")
   invitationsReceived InvitationAuditLog[] @relation("InvitationInvitedUser")
@@ -76,6 +77,23 @@ model Category {
   @@index([createdByUserId])
 }
 
+model SerialPrefix {
+  id          String   @id @default(cuid())
+  prefix      String   @unique
+  description String?
+  lastNumber  Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  createdByUserId String
+  createdBy       User   @relation(fields: [createdByUserId], references: [id], onDelete: Cascade)
+
+  plants Plant[]
+
+  @@index([createdByUserId])
+  @@index([prefix])
+}
+
 model Plant {
   id        String   @id @default(cuid())
   plantId   String   @unique
@@ -85,6 +103,8 @@ model Plant {
   species          String
   zoneNumber       String   @default("N/A")
   pitNumber        String   @default("N/A")
+  newSerialNumber  String?
+  oldSerialNumber  String?
   gps              String?
   totalHeight      Float
   clearTrunkHeight Float
@@ -111,6 +131,9 @@ model Plant {
   categoryId String
   category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
 
+  serialPrefixId String?
+  serialPrefix   SerialPrefix? @relation(fields: [serialPrefixId], references: [id], onDelete: SetNull)
+
   createdByUserId String
   createdBy       User   @relation(fields: [createdByUserId], references: [id], onDelete: Cascade)
 
@@ -119,7 +142,9 @@ model Plant {
   @@index([plantId])
   @@index([siteId])
   @@index([categoryId])
+  @@index([serialPrefixId])
   @@index([createdByUserId])
+  @@index([newSerialNumber])
 }
 
 model PlantMedia {

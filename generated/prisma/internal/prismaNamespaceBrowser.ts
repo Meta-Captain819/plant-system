@@ -55,6 +55,7 @@ export const ModelName = {
   InvitationAuditLog: 'InvitationAuditLog',
   Site: 'Site',
   Category: 'Category',
+  SerialPrefix: 'SerialPrefix',
   Plant: 'Plant',
   PlantMedia: 'PlantMedia'
 } as const
@@ -122,6 +123,19 @@ export const CategoryScalarFieldEnum = {
 export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
 
 
+export const SerialPrefixScalarFieldEnum = {
+  id: 'id',
+  prefix: 'prefix',
+  description: 'description',
+  lastNumber: 'lastNumber',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  createdByUserId: 'createdByUserId'
+} as const
+
+export type SerialPrefixScalarFieldEnum = (typeof SerialPrefixScalarFieldEnum)[keyof typeof SerialPrefixScalarFieldEnum]
+
+
 export const PlantScalarFieldEnum = {
   id: 'id',
   plantId: 'plantId',
@@ -130,6 +144,8 @@ export const PlantScalarFieldEnum = {
   species: 'species',
   zoneNumber: 'zoneNumber',
   pitNumber: 'pitNumber',
+  newSerialNumber: 'newSerialNumber',
+  oldSerialNumber: 'oldSerialNumber',
   gps: 'gps',
   totalHeight: 'totalHeight',
   clearTrunkHeight: 'clearTrunkHeight',
@@ -151,6 +167,7 @@ export const PlantScalarFieldEnum = {
   nextInspectionDue: 'nextInspectionDue',
   siteId: 'siteId',
   categoryId: 'categoryId',
+  serialPrefixId: 'serialPrefixId',
   createdByUserId: 'createdByUserId'
 } as const
 

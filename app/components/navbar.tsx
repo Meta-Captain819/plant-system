@@ -15,6 +15,7 @@ export function DashboardNavbar() {
     { href: '/dashboard/plants', label: 'Plants' },
     { href: '/dashboard/sites', label: 'Sites' },
     { href: '/dashboard/categories', label: 'Categories' },
+    { href: '/dashboard/serial-prefixes', label: 'Serial Prefixes' },
     ...(session?.user?.role === 'ADMIN' ? [{ href: '/dashboard/invitations', label: 'Invitations' }] : []),
   ];
 

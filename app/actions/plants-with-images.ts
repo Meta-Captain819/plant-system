@@ -37,6 +37,9 @@ export async function createPlantWithImages(
     species: formData.get('species'),
     zoneNumber: formData.get('zoneNumber'),
     pitNumber: formData.get('pitNumber'),
+    serialPrefixId: formData.get('serialPrefixId') || undefined,
+    customSerialNumber: formData.get('customSerialNumber') || undefined,
+    oldSerialNumber: formData.get('oldSerialNumber') || undefined,
     siteId: formData.get('siteId'),
     categoryId: formData.get('categoryId'),
     gps: formData.get('gps'),
@@ -92,6 +95,33 @@ export async function createPlantWithImages(
     return { errors: { categoryId: ['Selected category does not exist'] } };
   }
 
+  let serialPrefixId: string | null = null;
+  let newSerialNumber: string | null = null;
+
+  if (parsed.data.serialPrefixId) {
+    const serialPrefix = await prisma.serialPrefix.findUnique({
+      where: { id: parsed.data.serialPrefixId },
+    });
+
+    if (!serialPrefix) {
+      return { errors: { serialPrefixId: ['Selected serial prefix does not exist'] } };
+    }
+
+    serialPrefixId = serialPrefix.id;
+
+    if (parsed.data.customSerialNumber?.trim()) {
+      newSerialNumber = `${serialPrefix.prefix}-${parsed.data.customSerialNumber.trim()}`;
+    } else {
+      const nextNumber = serialPrefix.lastNumber + 1;
+      newSerialNumber = `${serialPrefix.prefix}-${nextNumber.toString().padStart(5, '0')}`;
+      
+      await prisma.serialPrefix.update({
+        where: { id: serialPrefix.id },
+        data: { lastNumber: nextNumber },
+      });
+    }
+  }
+
   try {
     const plantId = await generateUniquePlantId();
 
@@ -103,6 +133,9 @@ export async function createPlantWithImages(
           species: parsed.data.species,
           zoneNumber: parsed.data.zoneNumber,
           pitNumber: parsed.data.pitNumber,
+          newSerialNumber,
+          oldSerialNumber: parsed.data.oldSerialNumber?.trim() || null,
+          serialPrefixId,
           siteId: parsed.data.siteId,
           categoryId: parsed.data.categoryId,
           gps: parsed.data.gps,

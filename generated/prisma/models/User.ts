@@ -192,6 +192,7 @@ export type UserWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   sites?: Prisma.SiteListRelationFilter
   categories?: Prisma.CategoryListRelationFilter
+  serialPrefixes?: Prisma.SerialPrefixListRelationFilter
   plants?: Prisma.PlantListRelationFilter
   invitationsSent?: Prisma.InvitationAuditLogListRelationFilter
   invitationsReceived?: Prisma.InvitationAuditLogListRelationFilter
@@ -206,6 +207,7 @@ export type UserOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   sites?: Prisma.SiteOrderByRelationAggregateInput
   categories?: Prisma.CategoryOrderByRelationAggregateInput
+  serialPrefixes?: Prisma.SerialPrefixOrderByRelationAggregateInput
   plants?: Prisma.PlantOrderByRelationAggregateInput
   invitationsSent?: Prisma.InvitationAuditLogOrderByRelationAggregateInput
   invitationsReceived?: Prisma.InvitationAuditLogOrderByRelationAggregateInput
@@ -223,6 +225,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   sites?: Prisma.SiteListRelationFilter
   categories?: Prisma.CategoryListRelationFilter
+  serialPrefixes?: Prisma.SerialPrefixListRelationFilter
   plants?: Prisma.PlantListRelationFilter
   invitationsSent?: Prisma.InvitationAuditLogListRelationFilter
   invitationsReceived?: Prisma.InvitationAuditLogListRelationFilter
@@ -261,6 +264,7 @@ export type UserCreateInput = {
   updatedAt?: Date | string
   sites?: Prisma.SiteCreateNestedManyWithoutCreatedByInput
   categories?: Prisma.CategoryCreateNestedManyWithoutCreatedByInput
+  serialPrefixes?: Prisma.SerialPrefixCreateNestedManyWithoutCreatedByInput
   plants?: Prisma.PlantCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedByInput
   invitationsReceived?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedUserInput
@@ -275,6 +279,7 @@ export type UserUncheckedCreateInput = {
   updatedAt?: Date | string
   sites?: Prisma.SiteUncheckedCreateNestedManyWithoutCreatedByInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutCreatedByInput
+  serialPrefixes?: Prisma.SerialPrefixUncheckedCreateNestedManyWithoutCreatedByInput
   plants?: Prisma.PlantUncheckedCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedByInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedUserInput
@@ -289,6 +294,7 @@ export type UserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sites?: Prisma.SiteUpdateManyWithoutCreatedByNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutCreatedByNestedInput
+  serialPrefixes?: Prisma.SerialPrefixUpdateManyWithoutCreatedByNestedInput
   plants?: Prisma.PlantUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedUserNestedInput
@@ -303,6 +309,7 @@ export type UserUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sites?: Prisma.SiteUncheckedUpdateManyWithoutCreatedByNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutCreatedByNestedInput
+  serialPrefixes?: Prisma.SerialPrefixUncheckedUpdateManyWithoutCreatedByNestedInput
   plants?: Prisma.PlantUncheckedUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedUserNestedInput
@@ -435,6 +442,20 @@ export type UserUpdateOneRequiredWithoutCategoriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCategoriesInput, Prisma.UserUpdateWithoutCategoriesInput>, Prisma.UserUncheckedUpdateWithoutCategoriesInput>
 }
 
+export type UserCreateNestedOneWithoutSerialPrefixesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSerialPrefixesInput, Prisma.UserUncheckedCreateWithoutSerialPrefixesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSerialPrefixesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSerialPrefixesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSerialPrefixesInput, Prisma.UserUncheckedCreateWithoutSerialPrefixesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSerialPrefixesInput
+  upsert?: Prisma.UserUpsertWithoutSerialPrefixesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSerialPrefixesInput, Prisma.UserUpdateWithoutSerialPrefixesInput>, Prisma.UserUncheckedUpdateWithoutSerialPrefixesInput>
+}
+
 export type UserCreateNestedOneWithoutPlantsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutPlantsInput, Prisma.UserUncheckedCreateWithoutPlantsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutPlantsInput
@@ -458,6 +479,7 @@ export type UserCreateWithoutInvitationsSentInput = {
   updatedAt?: Date | string
   sites?: Prisma.SiteCreateNestedManyWithoutCreatedByInput
   categories?: Prisma.CategoryCreateNestedManyWithoutCreatedByInput
+  serialPrefixes?: Prisma.SerialPrefixCreateNestedManyWithoutCreatedByInput
   plants?: Prisma.PlantCreateNestedManyWithoutCreatedByInput
   invitationsReceived?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedUserInput
 }
@@ -471,6 +493,7 @@ export type UserUncheckedCreateWithoutInvitationsSentInput = {
   updatedAt?: Date | string
   sites?: Prisma.SiteUncheckedCreateNestedManyWithoutCreatedByInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutCreatedByInput
+  serialPrefixes?: Prisma.SerialPrefixUncheckedCreateNestedManyWithoutCreatedByInput
   plants?: Prisma.PlantUncheckedCreateNestedManyWithoutCreatedByInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedUserInput
 }
@@ -489,6 +512,7 @@ export type UserCreateWithoutInvitationsReceivedInput = {
   updatedAt?: Date | string
   sites?: Prisma.SiteCreateNestedManyWithoutCreatedByInput
   categories?: Prisma.CategoryCreateNestedManyWithoutCreatedByInput
+  serialPrefixes?: Prisma.SerialPrefixCreateNestedManyWithoutCreatedByInput
   plants?: Prisma.PlantCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedByInput
 }
@@ -502,6 +526,7 @@ export type UserUncheckedCreateWithoutInvitationsReceivedInput = {
   updatedAt?: Date | string
   sites?: Prisma.SiteUncheckedCreateNestedManyWithoutCreatedByInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutCreatedByInput
+  serialPrefixes?: Prisma.SerialPrefixUncheckedCreateNestedManyWithoutCreatedByInput
   plants?: Prisma.PlantUncheckedCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedByInput
 }
@@ -531,6 +556,7 @@ export type UserUpdateWithoutInvitationsSentInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sites?: Prisma.SiteUpdateManyWithoutCreatedByNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutCreatedByNestedInput
+  serialPrefixes?: Prisma.SerialPrefixUpdateManyWithoutCreatedByNestedInput
   plants?: Prisma.PlantUpdateManyWithoutCreatedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedUserNestedInput
 }
@@ -544,6 +570,7 @@ export type UserUncheckedUpdateWithoutInvitationsSentInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sites?: Prisma.SiteUncheckedUpdateManyWithoutCreatedByNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutCreatedByNestedInput
+  serialPrefixes?: Prisma.SerialPrefixUncheckedUpdateManyWithoutCreatedByNestedInput
   plants?: Prisma.PlantUncheckedUpdateManyWithoutCreatedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedUserNestedInput
 }
@@ -568,6 +595,7 @@ export type UserUpdateWithoutInvitationsReceivedInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sites?: Prisma.SiteUpdateManyWithoutCreatedByNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutCreatedByNestedInput
+  serialPrefixes?: Prisma.SerialPrefixUpdateManyWithoutCreatedByNestedInput
   plants?: Prisma.PlantUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedByNestedInput
 }
@@ -581,6 +609,7 @@ export type UserUncheckedUpdateWithoutInvitationsReceivedInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sites?: Prisma.SiteUncheckedUpdateManyWithoutCreatedByNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutCreatedByNestedInput
+  serialPrefixes?: Prisma.SerialPrefixUncheckedUpdateManyWithoutCreatedByNestedInput
   plants?: Prisma.PlantUncheckedUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedByNestedInput
 }
@@ -593,6 +622,7 @@ export type UserCreateWithoutSitesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.CategoryCreateNestedManyWithoutCreatedByInput
+  serialPrefixes?: Prisma.SerialPrefixCreateNestedManyWithoutCreatedByInput
   plants?: Prisma.PlantCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedByInput
   invitationsReceived?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedUserInput
@@ -606,6 +636,7 @@ export type UserUncheckedCreateWithoutSitesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutCreatedByInput
+  serialPrefixes?: Prisma.SerialPrefixUncheckedCreateNestedManyWithoutCreatedByInput
   plants?: Prisma.PlantUncheckedCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedByInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedUserInput
@@ -635,6 +666,7 @@ export type UserUpdateWithoutSitesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.CategoryUpdateManyWithoutCreatedByNestedInput
+  serialPrefixes?: Prisma.SerialPrefixUpdateManyWithoutCreatedByNestedInput
   plants?: Prisma.PlantUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedUserNestedInput
@@ -648,6 +680,7 @@ export type UserUncheckedUpdateWithoutSitesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutCreatedByNestedInput
+  serialPrefixes?: Prisma.SerialPrefixUncheckedUpdateManyWithoutCreatedByNestedInput
   plants?: Prisma.PlantUncheckedUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedUserNestedInput
@@ -661,6 +694,7 @@ export type UserCreateWithoutCategoriesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sites?: Prisma.SiteCreateNestedManyWithoutCreatedByInput
+  serialPrefixes?: Prisma.SerialPrefixCreateNestedManyWithoutCreatedByInput
   plants?: Prisma.PlantCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedByInput
   invitationsReceived?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedUserInput
@@ -674,6 +708,7 @@ export type UserUncheckedCreateWithoutCategoriesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sites?: Prisma.SiteUncheckedCreateNestedManyWithoutCreatedByInput
+  serialPrefixes?: Prisma.SerialPrefixUncheckedCreateNestedManyWithoutCreatedByInput
   plants?: Prisma.PlantUncheckedCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedByInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedUserInput
@@ -703,6 +738,7 @@ export type UserUpdateWithoutCategoriesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sites?: Prisma.SiteUpdateManyWithoutCreatedByNestedInput
+  serialPrefixes?: Prisma.SerialPrefixUpdateManyWithoutCreatedByNestedInput
   plants?: Prisma.PlantUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedUserNestedInput
@@ -716,6 +752,79 @@ export type UserUncheckedUpdateWithoutCategoriesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sites?: Prisma.SiteUncheckedUpdateManyWithoutCreatedByNestedInput
+  serialPrefixes?: Prisma.SerialPrefixUncheckedUpdateManyWithoutCreatedByNestedInput
+  plants?: Prisma.PlantUncheckedUpdateManyWithoutCreatedByNestedInput
+  invitationsSent?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedByNestedInput
+  invitationsReceived?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedUserNestedInput
+}
+
+export type UserCreateWithoutSerialPrefixesInput = {
+  id?: string
+  email: string
+  password: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sites?: Prisma.SiteCreateNestedManyWithoutCreatedByInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutCreatedByInput
+  plants?: Prisma.PlantCreateNestedManyWithoutCreatedByInput
+  invitationsSent?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedByInput
+  invitationsReceived?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedUserInput
+}
+
+export type UserUncheckedCreateWithoutSerialPrefixesInput = {
+  id?: string
+  email: string
+  password: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sites?: Prisma.SiteUncheckedCreateNestedManyWithoutCreatedByInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutCreatedByInput
+  plants?: Prisma.PlantUncheckedCreateNestedManyWithoutCreatedByInput
+  invitationsSent?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedByInput
+  invitationsReceived?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedUserInput
+}
+
+export type UserCreateOrConnectWithoutSerialPrefixesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSerialPrefixesInput, Prisma.UserUncheckedCreateWithoutSerialPrefixesInput>
+}
+
+export type UserUpsertWithoutSerialPrefixesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSerialPrefixesInput, Prisma.UserUncheckedUpdateWithoutSerialPrefixesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSerialPrefixesInput, Prisma.UserUncheckedCreateWithoutSerialPrefixesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSerialPrefixesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSerialPrefixesInput, Prisma.UserUncheckedUpdateWithoutSerialPrefixesInput>
+}
+
+export type UserUpdateWithoutSerialPrefixesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sites?: Prisma.SiteUpdateManyWithoutCreatedByNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutCreatedByNestedInput
+  plants?: Prisma.PlantUpdateManyWithoutCreatedByNestedInput
+  invitationsSent?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedByNestedInput
+  invitationsReceived?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSerialPrefixesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sites?: Prisma.SiteUncheckedUpdateManyWithoutCreatedByNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutCreatedByNestedInput
   plants?: Prisma.PlantUncheckedUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedUserNestedInput
@@ -730,6 +839,7 @@ export type UserCreateWithoutPlantsInput = {
   updatedAt?: Date | string
   sites?: Prisma.SiteCreateNestedManyWithoutCreatedByInput
   categories?: Prisma.CategoryCreateNestedManyWithoutCreatedByInput
+  serialPrefixes?: Prisma.SerialPrefixCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedByInput
   invitationsReceived?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedUserInput
 }
@@ -743,6 +853,7 @@ export type UserUncheckedCreateWithoutPlantsInput = {
   updatedAt?: Date | string
   sites?: Prisma.SiteUncheckedCreateNestedManyWithoutCreatedByInput
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutCreatedByInput
+  serialPrefixes?: Prisma.SerialPrefixUncheckedCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedByInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedUserInput
 }
@@ -772,6 +883,7 @@ export type UserUpdateWithoutPlantsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sites?: Prisma.SiteUpdateManyWithoutCreatedByNestedInput
   categories?: Prisma.CategoryUpdateManyWithoutCreatedByNestedInput
+  serialPrefixes?: Prisma.SerialPrefixUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedUserNestedInput
 }
@@ -785,6 +897,7 @@ export type UserUncheckedUpdateWithoutPlantsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sites?: Prisma.SiteUncheckedUpdateManyWithoutCreatedByNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutCreatedByNestedInput
+  serialPrefixes?: Prisma.SerialPrefixUncheckedUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedUserNestedInput
 }
@@ -797,6 +910,7 @@ export type UserUncheckedUpdateWithoutPlantsInput = {
 export type UserCountOutputType = {
   sites: number
   categories: number
+  serialPrefixes: number
   plants: number
   invitationsSent: number
   invitationsReceived: number
@@ -805,6 +919,7 @@ export type UserCountOutputType = {
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sites?: boolean | UserCountOutputTypeCountSitesArgs
   categories?: boolean | UserCountOutputTypeCountCategoriesArgs
+  serialPrefixes?: boolean | UserCountOutputTypeCountSerialPrefixesArgs
   plants?: boolean | UserCountOutputTypeCountPlantsArgs
   invitationsSent?: boolean | UserCountOutputTypeCountInvitationsSentArgs
   invitationsReceived?: boolean | UserCountOutputTypeCountInvitationsReceivedArgs
@@ -832,6 +947,13 @@ export type UserCountOutputTypeCountSitesArgs<ExtArgs extends runtime.Types.Exte
  */
 export type UserCountOutputTypeCountCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.CategoryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSerialPrefixesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SerialPrefixWhereInput
 }
 
 /**
@@ -865,6 +987,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedAt?: boolean
   sites?: boolean | Prisma.User$sitesArgs<ExtArgs>
   categories?: boolean | Prisma.User$categoriesArgs<ExtArgs>
+  serialPrefixes?: boolean | Prisma.User$serialPrefixesArgs<ExtArgs>
   plants?: boolean | Prisma.User$plantsArgs<ExtArgs>
   invitationsSent?: boolean | Prisma.User$invitationsSentArgs<ExtArgs>
   invitationsReceived?: boolean | Prisma.User$invitationsReceivedArgs<ExtArgs>
@@ -902,6 +1025,7 @@ export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sites?: boolean | Prisma.User$sitesArgs<ExtArgs>
   categories?: boolean | Prisma.User$categoriesArgs<ExtArgs>
+  serialPrefixes?: boolean | Prisma.User$serialPrefixesArgs<ExtArgs>
   plants?: boolean | Prisma.User$plantsArgs<ExtArgs>
   invitationsSent?: boolean | Prisma.User$invitationsSentArgs<ExtArgs>
   invitationsReceived?: boolean | Prisma.User$invitationsReceivedArgs<ExtArgs>
@@ -915,6 +1039,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     sites: Prisma.$SitePayload<ExtArgs>[]
     categories: Prisma.$CategoryPayload<ExtArgs>[]
+    serialPrefixes: Prisma.$SerialPrefixPayload<ExtArgs>[]
     plants: Prisma.$PlantPayload<ExtArgs>[]
     invitationsSent: Prisma.$InvitationAuditLogPayload<ExtArgs>[]
     invitationsReceived: Prisma.$InvitationAuditLogPayload<ExtArgs>[]
@@ -1322,6 +1447,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   sites<T extends Prisma.User$sitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   categories<T extends Prisma.User$categoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  serialPrefixes<T extends Prisma.User$serialPrefixesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$serialPrefixesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SerialPrefixPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   plants<T extends Prisma.User$plantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$plantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invitationsSent<T extends Prisma.User$invitationsSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$invitationsSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvitationAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invitationsReceived<T extends Prisma.User$invitationsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$invitationsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvitationAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1793,6 +1919,30 @@ export type User$categoriesArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.CategoryScalarFieldEnum | Prisma.CategoryScalarFieldEnum[]
+}
+
+/**
+ * User.serialPrefixes
+ */
+export type User$serialPrefixesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SerialPrefix
+   */
+  select?: Prisma.SerialPrefixSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SerialPrefix
+   */
+  omit?: Prisma.SerialPrefixOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SerialPrefixInclude<ExtArgs> | null
+  where?: Prisma.SerialPrefixWhereInput
+  orderBy?: Prisma.SerialPrefixOrderByWithRelationInput | Prisma.SerialPrefixOrderByWithRelationInput[]
+  cursor?: Prisma.SerialPrefixWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SerialPrefixScalarFieldEnum | Prisma.SerialPrefixScalarFieldEnum[]
 }
 
 /**

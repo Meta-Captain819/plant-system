@@ -13,7 +13,7 @@ export default async function EditPlantPage({ params }: Props) {
   const user = await requireAuth();
   const { id } = await params;
 
-  const [plant, sites, categories, media] = await Promise.all([
+  const [plant, sites, categories, serialPrefixes, media] = await Promise.all([
     prisma.plant.findUnique({
       where: { id },
     }),
@@ -24,6 +24,10 @@ export default async function EditPlantPage({ params }: Props) {
     prisma.category.findMany({
       orderBy: { name: 'asc' },
       select: { id: true, name: true, description: true, createdAt: true, updatedAt: true, createdByUserId: true },
+    }),
+    prisma.serialPrefix.findMany({
+      orderBy: { prefix: 'asc' },
+      select: { id: true, prefix: true, description: true, lastNumber: true, createdAt: true, updatedAt: true, createdByUserId: true },
     }),
     prisma.plantMedia.findMany({
       where: { plantId: id },
@@ -53,7 +57,7 @@ export default async function EditPlantPage({ params }: Props) {
           </h1>
         </div>
         <div className="rounded-lg border border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
-          <EditPlantForm plant={plant} sites={sites} categories={categories} />
+          <EditPlantForm plant={plant} sites={sites} categories={categories} serialPrefixes={serialPrefixes} />
         </div>
         <div className="rounded-lg border border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
           <h2 className="mb-4 text-xl font-semibold text-zinc-900 dark:text-zinc-50">

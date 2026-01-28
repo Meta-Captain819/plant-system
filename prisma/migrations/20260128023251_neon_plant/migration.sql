@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "Plant" ADD COLUMN     "pitNumber" TEXT NOT NULL DEFAULT 'N/A',
+ADD COLUMN     "zoneNumber" TEXT NOT NULL DEFAULT 'N/A',
+ALTER COLUMN "gps" DROP NOT NULL;

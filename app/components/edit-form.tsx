@@ -3,16 +3,17 @@
 import { useActionState } from 'react';
 import { updatePlant } from '@/app/actions/plants';
 import type { PlantFormState } from '@/types/plants';
-import type { Plant, Site, Category } from '@/generated/prisma/client';
+import type { Plant, Site, Category, SerialPrefix } from '@/generated/prisma/client';
 import Link from 'next/dist/client/link';
 
 type Props = {
   plant: Plant;
   sites: Site[];
   categories: Category[];
+  serialPrefixes: SerialPrefix[];
 };
 
-export function EditPlantForm({ plant, sites, categories }: Props) {
+export function EditPlantForm({ plant, sites, categories, serialPrefixes }: Props) {
   const updatePlantWithId = updatePlant.bind(null, plant.id);
   const [state, action, pending] = useActionState<PlantFormState, FormData>(
     updatePlantWithId,
@@ -21,6 +22,9 @@ export function EditPlantForm({ plant, sites, categories }: Props) {
 
   const lastInspection = new Date(plant.lastInspection).toISOString().split('T')[0];
   const nextInspectionDue = new Date(plant.nextInspectionDue).toISOString().split('T')[0];
+
+  // Extract the suffix from the full serial number (e.g., "00001" from "AD12-00001")
+  const currentSerialSuffix = plant.newSerialNumber?.split('-').slice(1).join('-') || '';
 
   return (
     <form action={action} className="space-y-8">
@@ -153,6 +157,85 @@ export function EditPlantForm({ plant, sites, categories }: Props) {
             {state?.errors?.categoryId && (
               <p className="mt-1 text-sm text-red-600 dark:text-red-400">
                 {state.errors.categoryId[0]}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="serialPrefixId"
+              className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
+            >
+              New Serial Number Prefix
+            </label>
+            <select
+              id="serialPrefixId"
+              name="serialPrefixId"
+              defaultValue={plant.serialPrefixId || ''}
+              className="mt-1 block w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-zinc-900 focus:border-zinc-500 focus:outline-none focus:ring-1 focus:ring-zinc-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-50"
+            >
+              <option value="">None (optional)</option>
+              {serialPrefixes.map((sp) => (
+                <option key={sp.id} value={sp.id}>
+                  {sp.prefix}
+                </option>
+              ))}
+            </select>
+            {plant.newSerialNumber && (
+              <p className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">
+                Current: {plant.newSerialNumber}
+              </p>
+            )}
+            {state?.errors?.serialPrefixId && (
+              <p className="mt-1 text-sm text-red-600 dark:text-red-400">
+                {state.errors.serialPrefixId[0]}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="customSerialNumber"
+              className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
+            >
+              Custom Serial Number Suffix
+            </label>
+            <input
+              type="text"
+              id="customSerialNumber"
+              name="customSerialNumber"
+              defaultValue={currentSerialSuffix}
+              placeholder="e.g., 00123 (optional)"
+              className="mt-1 block w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-zinc-900 placeholder-zinc-400 focus:border-zinc-500 focus:outline-none focus:ring-1 focus:ring-zinc-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-50 dark:placeholder-zinc-500"
+            />
+            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+              Enter suffix only (e.g., 00123). Leave empty to auto-generate new number.
+            </p>
+            {state?.errors?.customSerialNumber && (
+              <p className="mt-1 text-sm text-red-600 dark:text-red-400">
+                {state.errors.customSerialNumber[0]}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="oldSerialNumber"
+              className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
+            >
+              Old Serial Number
+            </label>
+            <input
+              type="text"
+              id="oldSerialNumber"
+              name="oldSerialNumber"
+              defaultValue={plant.oldSerialNumber || ''}
+              placeholder="e.g., OLD-12345 (optional)"
+              className="mt-1 block w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-zinc-900 placeholder-zinc-400 focus:border-zinc-500 focus:outline-none focus:ring-1 focus:ring-zinc-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-50 dark:placeholder-zinc-500"
+            />
+            {state?.errors?.oldSerialNumber && (
+              <p className="mt-1 text-sm text-red-600 dark:text-red-400">
+                {state.errors.oldSerialNumber[0]}
               </p>
             )}
           </div>

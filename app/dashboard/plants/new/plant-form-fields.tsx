@@ -1,7 +1,7 @@
 'use client';
 
 import { getAIFieldClasses, AIFieldIndicator } from '@/app/hooks/useAIPopulatedFields';
-import type { Site, Category } from '@/generated/prisma/client';
+import type { Site, Category, SerialPrefix } from '@/generated/prisma/client';
 
 type AIFieldName = 'species' | 'totalHeight' | 'clearTrunkHeight' | 'trunkDiameter' | 'canopyDiameter' |
   'healthScore' | 'vigor' | 'crownCondition' | 'pestDisease' | 'mechanicalDamage' |
@@ -10,6 +10,7 @@ type AIFieldName = 'species' | 'totalHeight' | 'clearTrunkHeight' | 'trunkDiamet
 type Props = {
   sites: Site[];
   categories: Category[];
+  serialPrefixes: SerialPrefix[];
   fieldErrors: Record<string, string[]>;
   isAIPopulated: (field: AIFieldName) => boolean;
   clearAIIndicator: (field: AIFieldName) => void;
@@ -36,6 +37,7 @@ function AIBadge({ show }: { show: boolean }) {
 export function PlantFormFields({
   sites,
   categories,
+  serialPrefixes,
   fieldErrors,
   isAIPopulated,
   clearAIIndicator,
@@ -93,6 +95,29 @@ export function PlantFormFields({
               {categories.map((cat) => <option key={cat.id} value={cat.id}>{cat.name}</option>)}
             </select>
             <FieldError errors={fieldErrors} field="categoryId" />
+          </div>
+
+          <div>
+            <label htmlFor="serialPrefixId" className={labelClass}>New Serial Number Prefix</label>
+            <select id="serialPrefixId" name="serialPrefixId" className={selectClass}>
+              <option value="">None (optional)</option>
+              {serialPrefixes.map((sp) => <option key={sp.id} value={sp.id}>{sp.prefix}</option>)}
+            </select>
+            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">Select a prefix to auto-generate a serial number</p>
+            <FieldError errors={fieldErrors} field="serialPrefixId" />
+          </div>
+
+          <div>
+            <label htmlFor="customSerialNumber" className={labelClass}>Custom Serial Number</label>
+            <input type="text" id="customSerialNumber" name="customSerialNumber" placeholder="e.g., 00123 (optional)" className={inputClass} />
+            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">Leave empty to auto-generate, or enter custom suffix</p>
+            <FieldError errors={fieldErrors} field="customSerialNumber" />
+          </div>
+
+          <div>
+            <label htmlFor="oldSerialNumber" className={labelClass}>Old Serial Number</label>
+            <input type="text" id="oldSerialNumber" name="oldSerialNumber" placeholder="e.g., OLD-12345 (optional)" className={inputClass} />
+            <FieldError errors={fieldErrors} field="oldSerialNumber" />
           </div>
         </div>
       </section>

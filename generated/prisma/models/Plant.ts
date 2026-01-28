@@ -50,6 +50,8 @@ export type PlantMinAggregateOutputType = {
   species: string | null
   zoneNumber: string | null
   pitNumber: string | null
+  newSerialNumber: string | null
+  oldSerialNumber: string | null
   gps: string | null
   totalHeight: number | null
   clearTrunkHeight: number | null
@@ -71,6 +73,7 @@ export type PlantMinAggregateOutputType = {
   nextInspectionDue: Date | null
   siteId: string | null
   categoryId: string | null
+  serialPrefixId: string | null
   createdByUserId: string | null
 }
 
@@ -82,6 +85,8 @@ export type PlantMaxAggregateOutputType = {
   species: string | null
   zoneNumber: string | null
   pitNumber: string | null
+  newSerialNumber: string | null
+  oldSerialNumber: string | null
   gps: string | null
   totalHeight: number | null
   clearTrunkHeight: number | null
@@ -103,6 +108,7 @@ export type PlantMaxAggregateOutputType = {
   nextInspectionDue: Date | null
   siteId: string | null
   categoryId: string | null
+  serialPrefixId: string | null
   createdByUserId: string | null
 }
 
@@ -114,6 +120,8 @@ export type PlantCountAggregateOutputType = {
   species: number
   zoneNumber: number
   pitNumber: number
+  newSerialNumber: number
+  oldSerialNumber: number
   gps: number
   totalHeight: number
   clearTrunkHeight: number
@@ -135,6 +143,7 @@ export type PlantCountAggregateOutputType = {
   nextInspectionDue: number
   siteId: number
   categoryId: number
+  serialPrefixId: number
   createdByUserId: number
   _all: number
 }
@@ -164,6 +173,8 @@ export type PlantMinAggregateInputType = {
   species?: true
   zoneNumber?: true
   pitNumber?: true
+  newSerialNumber?: true
+  oldSerialNumber?: true
   gps?: true
   totalHeight?: true
   clearTrunkHeight?: true
@@ -185,6 +196,7 @@ export type PlantMinAggregateInputType = {
   nextInspectionDue?: true
   siteId?: true
   categoryId?: true
+  serialPrefixId?: true
   createdByUserId?: true
 }
 
@@ -196,6 +208,8 @@ export type PlantMaxAggregateInputType = {
   species?: true
   zoneNumber?: true
   pitNumber?: true
+  newSerialNumber?: true
+  oldSerialNumber?: true
   gps?: true
   totalHeight?: true
   clearTrunkHeight?: true
@@ -217,6 +231,7 @@ export type PlantMaxAggregateInputType = {
   nextInspectionDue?: true
   siteId?: true
   categoryId?: true
+  serialPrefixId?: true
   createdByUserId?: true
 }
 
@@ -228,6 +243,8 @@ export type PlantCountAggregateInputType = {
   species?: true
   zoneNumber?: true
   pitNumber?: true
+  newSerialNumber?: true
+  oldSerialNumber?: true
   gps?: true
   totalHeight?: true
   clearTrunkHeight?: true
@@ -249,6 +266,7 @@ export type PlantCountAggregateInputType = {
   nextInspectionDue?: true
   siteId?: true
   categoryId?: true
+  serialPrefixId?: true
   createdByUserId?: true
   _all?: true
 }
@@ -347,6 +365,8 @@ export type PlantGroupByOutputType = {
   species: string
   zoneNumber: string
   pitNumber: string
+  newSerialNumber: string | null
+  oldSerialNumber: string | null
   gps: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -368,6 +388,7 @@ export type PlantGroupByOutputType = {
   nextInspectionDue: Date
   siteId: string
   categoryId: string
+  serialPrefixId: string | null
   createdByUserId: string
   _count: PlantCountAggregateOutputType | null
   _avg: PlantAvgAggregateOutputType | null
@@ -402,6 +423,8 @@ export type PlantWhereInput = {
   species?: Prisma.StringFilter<"Plant"> | string
   zoneNumber?: Prisma.StringFilter<"Plant"> | string
   pitNumber?: Prisma.StringFilter<"Plant"> | string
+  newSerialNumber?: Prisma.StringNullableFilter<"Plant"> | string | null
+  oldSerialNumber?: Prisma.StringNullableFilter<"Plant"> | string | null
   gps?: Prisma.StringNullableFilter<"Plant"> | string | null
   totalHeight?: Prisma.FloatFilter<"Plant"> | number
   clearTrunkHeight?: Prisma.FloatFilter<"Plant"> | number
@@ -423,9 +446,11 @@ export type PlantWhereInput = {
   nextInspectionDue?: Prisma.DateTimeFilter<"Plant"> | Date | string
   siteId?: Prisma.StringFilter<"Plant"> | string
   categoryId?: Prisma.StringFilter<"Plant"> | string
+  serialPrefixId?: Prisma.StringNullableFilter<"Plant"> | string | null
   createdByUserId?: Prisma.StringFilter<"Plant"> | string
   site?: Prisma.XOR<Prisma.SiteScalarRelationFilter, Prisma.SiteWhereInput>
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
+  serialPrefix?: Prisma.XOR<Prisma.SerialPrefixNullableScalarRelationFilter, Prisma.SerialPrefixWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   media?: Prisma.PlantMediaListRelationFilter
 }
@@ -438,6 +463,8 @@ export type PlantOrderByWithRelationInput = {
   species?: Prisma.SortOrder
   zoneNumber?: Prisma.SortOrder
   pitNumber?: Prisma.SortOrder
+  newSerialNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  oldSerialNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   gps?: Prisma.SortOrderInput | Prisma.SortOrder
   totalHeight?: Prisma.SortOrder
   clearTrunkHeight?: Prisma.SortOrder
@@ -459,9 +486,11 @@ export type PlantOrderByWithRelationInput = {
   nextInspectionDue?: Prisma.SortOrder
   siteId?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  serialPrefixId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdByUserId?: Prisma.SortOrder
   site?: Prisma.SiteOrderByWithRelationInput
   category?: Prisma.CategoryOrderByWithRelationInput
+  serialPrefix?: Prisma.SerialPrefixOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
   media?: Prisma.PlantMediaOrderByRelationAggregateInput
 }
@@ -477,6 +506,8 @@ export type PlantWhereUniqueInput = Prisma.AtLeast<{
   species?: Prisma.StringFilter<"Plant"> | string
   zoneNumber?: Prisma.StringFilter<"Plant"> | string
   pitNumber?: Prisma.StringFilter<"Plant"> | string
+  newSerialNumber?: Prisma.StringNullableFilter<"Plant"> | string | null
+  oldSerialNumber?: Prisma.StringNullableFilter<"Plant"> | string | null
   gps?: Prisma.StringNullableFilter<"Plant"> | string | null
   totalHeight?: Prisma.FloatFilter<"Plant"> | number
   clearTrunkHeight?: Prisma.FloatFilter<"Plant"> | number
@@ -498,9 +529,11 @@ export type PlantWhereUniqueInput = Prisma.AtLeast<{
   nextInspectionDue?: Prisma.DateTimeFilter<"Plant"> | Date | string
   siteId?: Prisma.StringFilter<"Plant"> | string
   categoryId?: Prisma.StringFilter<"Plant"> | string
+  serialPrefixId?: Prisma.StringNullableFilter<"Plant"> | string | null
   createdByUserId?: Prisma.StringFilter<"Plant"> | string
   site?: Prisma.XOR<Prisma.SiteScalarRelationFilter, Prisma.SiteWhereInput>
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
+  serialPrefix?: Prisma.XOR<Prisma.SerialPrefixNullableScalarRelationFilter, Prisma.SerialPrefixWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   media?: Prisma.PlantMediaListRelationFilter
 }, "id" | "plantId">
@@ -513,6 +546,8 @@ export type PlantOrderByWithAggregationInput = {
   species?: Prisma.SortOrder
   zoneNumber?: Prisma.SortOrder
   pitNumber?: Prisma.SortOrder
+  newSerialNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  oldSerialNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   gps?: Prisma.SortOrderInput | Prisma.SortOrder
   totalHeight?: Prisma.SortOrder
   clearTrunkHeight?: Prisma.SortOrder
@@ -534,6 +569,7 @@ export type PlantOrderByWithAggregationInput = {
   nextInspectionDue?: Prisma.SortOrder
   siteId?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  serialPrefixId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdByUserId?: Prisma.SortOrder
   _count?: Prisma.PlantCountOrderByAggregateInput
   _avg?: Prisma.PlantAvgOrderByAggregateInput
@@ -553,6 +589,8 @@ export type PlantScalarWhereWithAggregatesInput = {
   species?: Prisma.StringWithAggregatesFilter<"Plant"> | string
   zoneNumber?: Prisma.StringWithAggregatesFilter<"Plant"> | string
   pitNumber?: Prisma.StringWithAggregatesFilter<"Plant"> | string
+  newSerialNumber?: Prisma.StringNullableWithAggregatesFilter<"Plant"> | string | null
+  oldSerialNumber?: Prisma.StringNullableWithAggregatesFilter<"Plant"> | string | null
   gps?: Prisma.StringNullableWithAggregatesFilter<"Plant"> | string | null
   totalHeight?: Prisma.FloatWithAggregatesFilter<"Plant"> | number
   clearTrunkHeight?: Prisma.FloatWithAggregatesFilter<"Plant"> | number
@@ -574,6 +612,7 @@ export type PlantScalarWhereWithAggregatesInput = {
   nextInspectionDue?: Prisma.DateTimeWithAggregatesFilter<"Plant"> | Date | string
   siteId?: Prisma.StringWithAggregatesFilter<"Plant"> | string
   categoryId?: Prisma.StringWithAggregatesFilter<"Plant"> | string
+  serialPrefixId?: Prisma.StringNullableWithAggregatesFilter<"Plant"> | string | null
   createdByUserId?: Prisma.StringWithAggregatesFilter<"Plant"> | string
 }
 
@@ -585,6 +624,8 @@ export type PlantCreateInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
+  newSerialNumber?: string | null
+  oldSerialNumber?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -606,6 +647,7 @@ export type PlantCreateInput = {
   nextInspectionDue: Date | string
   site: Prisma.SiteCreateNestedOneWithoutPlantsInput
   category: Prisma.CategoryCreateNestedOneWithoutPlantsInput
+  serialPrefix?: Prisma.SerialPrefixCreateNestedOneWithoutPlantsInput
   createdBy: Prisma.UserCreateNestedOneWithoutPlantsInput
   media?: Prisma.PlantMediaCreateNestedManyWithoutPlantInput
 }
@@ -618,6 +660,8 @@ export type PlantUncheckedCreateInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
+  newSerialNumber?: string | null
+  oldSerialNumber?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -639,6 +683,7 @@ export type PlantUncheckedCreateInput = {
   nextInspectionDue: Date | string
   siteId: string
   categoryId: string
+  serialPrefixId?: string | null
   createdByUserId: string
   media?: Prisma.PlantMediaUncheckedCreateNestedManyWithoutPlantInput
 }
@@ -651,6 +696,8 @@ export type PlantUpdateInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -672,6 +719,7 @@ export type PlantUpdateInput = {
   nextInspectionDue?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   site?: Prisma.SiteUpdateOneRequiredWithoutPlantsNestedInput
   category?: Prisma.CategoryUpdateOneRequiredWithoutPlantsNestedInput
+  serialPrefix?: Prisma.SerialPrefixUpdateOneWithoutPlantsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutPlantsNestedInput
   media?: Prisma.PlantMediaUpdateManyWithoutPlantNestedInput
 }
@@ -684,6 +732,8 @@ export type PlantUncheckedUpdateInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -705,6 +755,7 @@ export type PlantUncheckedUpdateInput = {
   nextInspectionDue?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   siteId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  serialPrefixId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   media?: Prisma.PlantMediaUncheckedUpdateManyWithoutPlantNestedInput
 }
@@ -717,6 +768,8 @@ export type PlantCreateManyInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
+  newSerialNumber?: string | null
+  oldSerialNumber?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -738,6 +791,7 @@ export type PlantCreateManyInput = {
   nextInspectionDue: Date | string
   siteId: string
   categoryId: string
+  serialPrefixId?: string | null
   createdByUserId: string
 }
 
@@ -749,6 +803,8 @@ export type PlantUpdateManyMutationInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -778,6 +834,8 @@ export type PlantUncheckedUpdateManyInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -799,6 +857,7 @@ export type PlantUncheckedUpdateManyInput = {
   nextInspectionDue?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   siteId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  serialPrefixId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -820,6 +879,8 @@ export type PlantCountOrderByAggregateInput = {
   species?: Prisma.SortOrder
   zoneNumber?: Prisma.SortOrder
   pitNumber?: Prisma.SortOrder
+  newSerialNumber?: Prisma.SortOrder
+  oldSerialNumber?: Prisma.SortOrder
   gps?: Prisma.SortOrder
   totalHeight?: Prisma.SortOrder
   clearTrunkHeight?: Prisma.SortOrder
@@ -841,6 +902,7 @@ export type PlantCountOrderByAggregateInput = {
   nextInspectionDue?: Prisma.SortOrder
   siteId?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  serialPrefixId?: Prisma.SortOrder
   createdByUserId?: Prisma.SortOrder
 }
 
@@ -860,6 +922,8 @@ export type PlantMaxOrderByAggregateInput = {
   species?: Prisma.SortOrder
   zoneNumber?: Prisma.SortOrder
   pitNumber?: Prisma.SortOrder
+  newSerialNumber?: Prisma.SortOrder
+  oldSerialNumber?: Prisma.SortOrder
   gps?: Prisma.SortOrder
   totalHeight?: Prisma.SortOrder
   clearTrunkHeight?: Prisma.SortOrder
@@ -881,6 +945,7 @@ export type PlantMaxOrderByAggregateInput = {
   nextInspectionDue?: Prisma.SortOrder
   siteId?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  serialPrefixId?: Prisma.SortOrder
   createdByUserId?: Prisma.SortOrder
 }
 
@@ -892,6 +957,8 @@ export type PlantMinOrderByAggregateInput = {
   species?: Prisma.SortOrder
   zoneNumber?: Prisma.SortOrder
   pitNumber?: Prisma.SortOrder
+  newSerialNumber?: Prisma.SortOrder
+  oldSerialNumber?: Prisma.SortOrder
   gps?: Prisma.SortOrder
   totalHeight?: Prisma.SortOrder
   clearTrunkHeight?: Prisma.SortOrder
@@ -913,6 +980,7 @@ export type PlantMinOrderByAggregateInput = {
   nextInspectionDue?: Prisma.SortOrder
   siteId?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  serialPrefixId?: Prisma.SortOrder
   createdByUserId?: Prisma.SortOrder
 }
 
@@ -1055,15 +1123,49 @@ export type PlantUncheckedUpdateManyWithoutCategoryNestedInput = {
   deleteMany?: Prisma.PlantScalarWhereInput | Prisma.PlantScalarWhereInput[]
 }
 
-export type FloatFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type PlantCreateNestedManyWithoutSerialPrefixInput = {
+  create?: Prisma.XOR<Prisma.PlantCreateWithoutSerialPrefixInput, Prisma.PlantUncheckedCreateWithoutSerialPrefixInput> | Prisma.PlantCreateWithoutSerialPrefixInput[] | Prisma.PlantUncheckedCreateWithoutSerialPrefixInput[]
+  connectOrCreate?: Prisma.PlantCreateOrConnectWithoutSerialPrefixInput | Prisma.PlantCreateOrConnectWithoutSerialPrefixInput[]
+  createMany?: Prisma.PlantCreateManySerialPrefixInputEnvelope
+  connect?: Prisma.PlantWhereUniqueInput | Prisma.PlantWhereUniqueInput[]
 }
 
-export type IntFieldUpdateOperationsInput = {
+export type PlantUncheckedCreateNestedManyWithoutSerialPrefixInput = {
+  create?: Prisma.XOR<Prisma.PlantCreateWithoutSerialPrefixInput, Prisma.PlantUncheckedCreateWithoutSerialPrefixInput> | Prisma.PlantCreateWithoutSerialPrefixInput[] | Prisma.PlantUncheckedCreateWithoutSerialPrefixInput[]
+  connectOrCreate?: Prisma.PlantCreateOrConnectWithoutSerialPrefixInput | Prisma.PlantCreateOrConnectWithoutSerialPrefixInput[]
+  createMany?: Prisma.PlantCreateManySerialPrefixInputEnvelope
+  connect?: Prisma.PlantWhereUniqueInput | Prisma.PlantWhereUniqueInput[]
+}
+
+export type PlantUpdateManyWithoutSerialPrefixNestedInput = {
+  create?: Prisma.XOR<Prisma.PlantCreateWithoutSerialPrefixInput, Prisma.PlantUncheckedCreateWithoutSerialPrefixInput> | Prisma.PlantCreateWithoutSerialPrefixInput[] | Prisma.PlantUncheckedCreateWithoutSerialPrefixInput[]
+  connectOrCreate?: Prisma.PlantCreateOrConnectWithoutSerialPrefixInput | Prisma.PlantCreateOrConnectWithoutSerialPrefixInput[]
+  upsert?: Prisma.PlantUpsertWithWhereUniqueWithoutSerialPrefixInput | Prisma.PlantUpsertWithWhereUniqueWithoutSerialPrefixInput[]
+  createMany?: Prisma.PlantCreateManySerialPrefixInputEnvelope
+  set?: Prisma.PlantWhereUniqueInput | Prisma.PlantWhereUniqueInput[]
+  disconnect?: Prisma.PlantWhereUniqueInput | Prisma.PlantWhereUniqueInput[]
+  delete?: Prisma.PlantWhereUniqueInput | Prisma.PlantWhereUniqueInput[]
+  connect?: Prisma.PlantWhereUniqueInput | Prisma.PlantWhereUniqueInput[]
+  update?: Prisma.PlantUpdateWithWhereUniqueWithoutSerialPrefixInput | Prisma.PlantUpdateWithWhereUniqueWithoutSerialPrefixInput[]
+  updateMany?: Prisma.PlantUpdateManyWithWhereWithoutSerialPrefixInput | Prisma.PlantUpdateManyWithWhereWithoutSerialPrefixInput[]
+  deleteMany?: Prisma.PlantScalarWhereInput | Prisma.PlantScalarWhereInput[]
+}
+
+export type PlantUncheckedUpdateManyWithoutSerialPrefixNestedInput = {
+  create?: Prisma.XOR<Prisma.PlantCreateWithoutSerialPrefixInput, Prisma.PlantUncheckedCreateWithoutSerialPrefixInput> | Prisma.PlantCreateWithoutSerialPrefixInput[] | Prisma.PlantUncheckedCreateWithoutSerialPrefixInput[]
+  connectOrCreate?: Prisma.PlantCreateOrConnectWithoutSerialPrefixInput | Prisma.PlantCreateOrConnectWithoutSerialPrefixInput[]
+  upsert?: Prisma.PlantUpsertWithWhereUniqueWithoutSerialPrefixInput | Prisma.PlantUpsertWithWhereUniqueWithoutSerialPrefixInput[]
+  createMany?: Prisma.PlantCreateManySerialPrefixInputEnvelope
+  set?: Prisma.PlantWhereUniqueInput | Prisma.PlantWhereUniqueInput[]
+  disconnect?: Prisma.PlantWhereUniqueInput | Prisma.PlantWhereUniqueInput[]
+  delete?: Prisma.PlantWhereUniqueInput | Prisma.PlantWhereUniqueInput[]
+  connect?: Prisma.PlantWhereUniqueInput | Prisma.PlantWhereUniqueInput[]
+  update?: Prisma.PlantUpdateWithWhereUniqueWithoutSerialPrefixInput | Prisma.PlantUpdateWithWhereUniqueWithoutSerialPrefixInput[]
+  updateMany?: Prisma.PlantUpdateManyWithWhereWithoutSerialPrefixInput | Prisma.PlantUpdateManyWithWhereWithoutSerialPrefixInput[]
+  deleteMany?: Prisma.PlantScalarWhereInput | Prisma.PlantScalarWhereInput[]
+}
+
+export type FloatFieldUpdateOperationsInput = {
   set?: number
   increment?: number
   decrement?: number
@@ -1097,6 +1199,8 @@ export type PlantCreateWithoutCreatedByInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
+  newSerialNumber?: string | null
+  oldSerialNumber?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1118,6 +1222,7 @@ export type PlantCreateWithoutCreatedByInput = {
   nextInspectionDue: Date | string
   site: Prisma.SiteCreateNestedOneWithoutPlantsInput
   category: Prisma.CategoryCreateNestedOneWithoutPlantsInput
+  serialPrefix?: Prisma.SerialPrefixCreateNestedOneWithoutPlantsInput
   media?: Prisma.PlantMediaCreateNestedManyWithoutPlantInput
 }
 
@@ -1129,6 +1234,8 @@ export type PlantUncheckedCreateWithoutCreatedByInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
+  newSerialNumber?: string | null
+  oldSerialNumber?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1150,6 +1257,7 @@ export type PlantUncheckedCreateWithoutCreatedByInput = {
   nextInspectionDue: Date | string
   siteId: string
   categoryId: string
+  serialPrefixId?: string | null
   media?: Prisma.PlantMediaUncheckedCreateNestedManyWithoutPlantInput
 }
 
@@ -1190,6 +1298,8 @@ export type PlantScalarWhereInput = {
   species?: Prisma.StringFilter<"Plant"> | string
   zoneNumber?: Prisma.StringFilter<"Plant"> | string
   pitNumber?: Prisma.StringFilter<"Plant"> | string
+  newSerialNumber?: Prisma.StringNullableFilter<"Plant"> | string | null
+  oldSerialNumber?: Prisma.StringNullableFilter<"Plant"> | string | null
   gps?: Prisma.StringNullableFilter<"Plant"> | string | null
   totalHeight?: Prisma.FloatFilter<"Plant"> | number
   clearTrunkHeight?: Prisma.FloatFilter<"Plant"> | number
@@ -1211,6 +1321,7 @@ export type PlantScalarWhereInput = {
   nextInspectionDue?: Prisma.DateTimeFilter<"Plant"> | Date | string
   siteId?: Prisma.StringFilter<"Plant"> | string
   categoryId?: Prisma.StringFilter<"Plant"> | string
+  serialPrefixId?: Prisma.StringNullableFilter<"Plant"> | string | null
   createdByUserId?: Prisma.StringFilter<"Plant"> | string
 }
 
@@ -1222,6 +1333,8 @@ export type PlantCreateWithoutSiteInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
+  newSerialNumber?: string | null
+  oldSerialNumber?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1242,6 +1355,7 @@ export type PlantCreateWithoutSiteInput = {
   lastInspection: Date | string
   nextInspectionDue: Date | string
   category: Prisma.CategoryCreateNestedOneWithoutPlantsInput
+  serialPrefix?: Prisma.SerialPrefixCreateNestedOneWithoutPlantsInput
   createdBy: Prisma.UserCreateNestedOneWithoutPlantsInput
   media?: Prisma.PlantMediaCreateNestedManyWithoutPlantInput
 }
@@ -1254,6 +1368,8 @@ export type PlantUncheckedCreateWithoutSiteInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
+  newSerialNumber?: string | null
+  oldSerialNumber?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1274,6 +1390,7 @@ export type PlantUncheckedCreateWithoutSiteInput = {
   lastInspection: Date | string
   nextInspectionDue: Date | string
   categoryId: string
+  serialPrefixId?: string | null
   createdByUserId: string
   media?: Prisma.PlantMediaUncheckedCreateNestedManyWithoutPlantInput
 }
@@ -1312,6 +1429,8 @@ export type PlantCreateWithoutCategoryInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
+  newSerialNumber?: string | null
+  oldSerialNumber?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1332,6 +1451,7 @@ export type PlantCreateWithoutCategoryInput = {
   lastInspection: Date | string
   nextInspectionDue: Date | string
   site: Prisma.SiteCreateNestedOneWithoutPlantsInput
+  serialPrefix?: Prisma.SerialPrefixCreateNestedOneWithoutPlantsInput
   createdBy: Prisma.UserCreateNestedOneWithoutPlantsInput
   media?: Prisma.PlantMediaCreateNestedManyWithoutPlantInput
 }
@@ -1344,6 +1464,8 @@ export type PlantUncheckedCreateWithoutCategoryInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
+  newSerialNumber?: string | null
+  oldSerialNumber?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1364,6 +1486,7 @@ export type PlantUncheckedCreateWithoutCategoryInput = {
   lastInspection: Date | string
   nextInspectionDue: Date | string
   siteId: string
+  serialPrefixId?: string | null
   createdByUserId: string
   media?: Prisma.PlantMediaUncheckedCreateNestedManyWithoutPlantInput
 }
@@ -1394,7 +1517,7 @@ export type PlantUpdateManyWithWhereWithoutCategoryInput = {
   data: Prisma.XOR<Prisma.PlantUpdateManyMutationInput, Prisma.PlantUncheckedUpdateManyWithoutCategoryInput>
 }
 
-export type PlantCreateWithoutMediaInput = {
+export type PlantCreateWithoutSerialPrefixInput = {
   id?: string
   plantId: string
   createdAt?: Date | string
@@ -1402,6 +1525,8 @@ export type PlantCreateWithoutMediaInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
+  newSerialNumber?: string | null
+  oldSerialNumber?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1424,9 +1549,10 @@ export type PlantCreateWithoutMediaInput = {
   site: Prisma.SiteCreateNestedOneWithoutPlantsInput
   category: Prisma.CategoryCreateNestedOneWithoutPlantsInput
   createdBy: Prisma.UserCreateNestedOneWithoutPlantsInput
+  media?: Prisma.PlantMediaCreateNestedManyWithoutPlantInput
 }
 
-export type PlantUncheckedCreateWithoutMediaInput = {
+export type PlantUncheckedCreateWithoutSerialPrefixInput = {
   id?: string
   plantId: string
   createdAt?: Date | string
@@ -1434,6 +1560,8 @@ export type PlantUncheckedCreateWithoutMediaInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
+  newSerialNumber?: string | null
+  oldSerialNumber?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1455,6 +1583,103 @@ export type PlantUncheckedCreateWithoutMediaInput = {
   nextInspectionDue: Date | string
   siteId: string
   categoryId: string
+  createdByUserId: string
+  media?: Prisma.PlantMediaUncheckedCreateNestedManyWithoutPlantInput
+}
+
+export type PlantCreateOrConnectWithoutSerialPrefixInput = {
+  where: Prisma.PlantWhereUniqueInput
+  create: Prisma.XOR<Prisma.PlantCreateWithoutSerialPrefixInput, Prisma.PlantUncheckedCreateWithoutSerialPrefixInput>
+}
+
+export type PlantCreateManySerialPrefixInputEnvelope = {
+  data: Prisma.PlantCreateManySerialPrefixInput | Prisma.PlantCreateManySerialPrefixInput[]
+  skipDuplicates?: boolean
+}
+
+export type PlantUpsertWithWhereUniqueWithoutSerialPrefixInput = {
+  where: Prisma.PlantWhereUniqueInput
+  update: Prisma.XOR<Prisma.PlantUpdateWithoutSerialPrefixInput, Prisma.PlantUncheckedUpdateWithoutSerialPrefixInput>
+  create: Prisma.XOR<Prisma.PlantCreateWithoutSerialPrefixInput, Prisma.PlantUncheckedCreateWithoutSerialPrefixInput>
+}
+
+export type PlantUpdateWithWhereUniqueWithoutSerialPrefixInput = {
+  where: Prisma.PlantWhereUniqueInput
+  data: Prisma.XOR<Prisma.PlantUpdateWithoutSerialPrefixInput, Prisma.PlantUncheckedUpdateWithoutSerialPrefixInput>
+}
+
+export type PlantUpdateManyWithWhereWithoutSerialPrefixInput = {
+  where: Prisma.PlantScalarWhereInput
+  data: Prisma.XOR<Prisma.PlantUpdateManyMutationInput, Prisma.PlantUncheckedUpdateManyWithoutSerialPrefixInput>
+}
+
+export type PlantCreateWithoutMediaInput = {
+  id?: string
+  plantId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  species: string
+  zoneNumber?: string
+  pitNumber?: string
+  newSerialNumber?: string | null
+  oldSerialNumber?: string | null
+  gps?: string | null
+  totalHeight: number
+  clearTrunkHeight: number
+  trunkDiameter: number
+  canopyDiameter: number
+  healthScore: number
+  vigor: string
+  crownCondition: string
+  pestDisease: string
+  mechanicalDamage: string
+  waterStress: string
+  soilCondition: string
+  riskRating: string
+  hazards: string
+  targets: string
+  immediateAction: boolean
+  recommendedActions: string
+  lastInspection: Date | string
+  nextInspectionDue: Date | string
+  site: Prisma.SiteCreateNestedOneWithoutPlantsInput
+  category: Prisma.CategoryCreateNestedOneWithoutPlantsInput
+  serialPrefix?: Prisma.SerialPrefixCreateNestedOneWithoutPlantsInput
+  createdBy: Prisma.UserCreateNestedOneWithoutPlantsInput
+}
+
+export type PlantUncheckedCreateWithoutMediaInput = {
+  id?: string
+  plantId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  species: string
+  zoneNumber?: string
+  pitNumber?: string
+  newSerialNumber?: string | null
+  oldSerialNumber?: string | null
+  gps?: string | null
+  totalHeight: number
+  clearTrunkHeight: number
+  trunkDiameter: number
+  canopyDiameter: number
+  healthScore: number
+  vigor: string
+  crownCondition: string
+  pestDisease: string
+  mechanicalDamage: string
+  waterStress: string
+  soilCondition: string
+  riskRating: string
+  hazards: string
+  targets: string
+  immediateAction: boolean
+  recommendedActions: string
+  lastInspection: Date | string
+  nextInspectionDue: Date | string
+  siteId: string
+  categoryId: string
+  serialPrefixId?: string | null
   createdByUserId: string
 }
 
@@ -1482,6 +1707,8 @@ export type PlantUpdateWithoutMediaInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1503,6 +1730,7 @@ export type PlantUpdateWithoutMediaInput = {
   nextInspectionDue?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   site?: Prisma.SiteUpdateOneRequiredWithoutPlantsNestedInput
   category?: Prisma.CategoryUpdateOneRequiredWithoutPlantsNestedInput
+  serialPrefix?: Prisma.SerialPrefixUpdateOneWithoutPlantsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutPlantsNestedInput
 }
 
@@ -1514,6 +1742,8 @@ export type PlantUncheckedUpdateWithoutMediaInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1535,6 +1765,7 @@ export type PlantUncheckedUpdateWithoutMediaInput = {
   nextInspectionDue?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   siteId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  serialPrefixId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -1546,6 +1777,8 @@ export type PlantCreateManyCreatedByInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
+  newSerialNumber?: string | null
+  oldSerialNumber?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1567,6 +1800,7 @@ export type PlantCreateManyCreatedByInput = {
   nextInspectionDue: Date | string
   siteId: string
   categoryId: string
+  serialPrefixId?: string | null
 }
 
 export type PlantUpdateWithoutCreatedByInput = {
@@ -1577,6 +1811,8 @@ export type PlantUpdateWithoutCreatedByInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1598,6 +1834,7 @@ export type PlantUpdateWithoutCreatedByInput = {
   nextInspectionDue?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   site?: Prisma.SiteUpdateOneRequiredWithoutPlantsNestedInput
   category?: Prisma.CategoryUpdateOneRequiredWithoutPlantsNestedInput
+  serialPrefix?: Prisma.SerialPrefixUpdateOneWithoutPlantsNestedInput
   media?: Prisma.PlantMediaUpdateManyWithoutPlantNestedInput
 }
 
@@ -1609,6 +1846,8 @@ export type PlantUncheckedUpdateWithoutCreatedByInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1630,6 +1869,7 @@ export type PlantUncheckedUpdateWithoutCreatedByInput = {
   nextInspectionDue?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   siteId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  serialPrefixId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   media?: Prisma.PlantMediaUncheckedUpdateManyWithoutPlantNestedInput
 }
 
@@ -1641,6 +1881,8 @@ export type PlantUncheckedUpdateManyWithoutCreatedByInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1662,6 +1904,7 @@ export type PlantUncheckedUpdateManyWithoutCreatedByInput = {
   nextInspectionDue?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   siteId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  serialPrefixId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PlantCreateManySiteInput = {
@@ -1672,6 +1915,8 @@ export type PlantCreateManySiteInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
+  newSerialNumber?: string | null
+  oldSerialNumber?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1692,6 +1937,7 @@ export type PlantCreateManySiteInput = {
   lastInspection: Date | string
   nextInspectionDue: Date | string
   categoryId: string
+  serialPrefixId?: string | null
   createdByUserId: string
 }
 
@@ -1703,6 +1949,8 @@ export type PlantUpdateWithoutSiteInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1723,6 +1971,7 @@ export type PlantUpdateWithoutSiteInput = {
   lastInspection?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   nextInspectionDue?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneRequiredWithoutPlantsNestedInput
+  serialPrefix?: Prisma.SerialPrefixUpdateOneWithoutPlantsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutPlantsNestedInput
   media?: Prisma.PlantMediaUpdateManyWithoutPlantNestedInput
 }
@@ -1735,6 +1984,8 @@ export type PlantUncheckedUpdateWithoutSiteInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1755,6 +2006,7 @@ export type PlantUncheckedUpdateWithoutSiteInput = {
   lastInspection?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   nextInspectionDue?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  serialPrefixId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   media?: Prisma.PlantMediaUncheckedUpdateManyWithoutPlantNestedInput
 }
@@ -1767,6 +2019,8 @@ export type PlantUncheckedUpdateManyWithoutSiteInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1787,6 +2041,7 @@ export type PlantUncheckedUpdateManyWithoutSiteInput = {
   lastInspection?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   nextInspectionDue?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  serialPrefixId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -1798,6 +2053,8 @@ export type PlantCreateManyCategoryInput = {
   species: string
   zoneNumber?: string
   pitNumber?: string
+  newSerialNumber?: string | null
+  oldSerialNumber?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1818,6 +2075,7 @@ export type PlantCreateManyCategoryInput = {
   lastInspection: Date | string
   nextInspectionDue: Date | string
   siteId: string
+  serialPrefixId?: string | null
   createdByUserId: string
 }
 
@@ -1829,6 +2087,8 @@ export type PlantUpdateWithoutCategoryInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1849,6 +2109,7 @@ export type PlantUpdateWithoutCategoryInput = {
   lastInspection?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   nextInspectionDue?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   site?: Prisma.SiteUpdateOneRequiredWithoutPlantsNestedInput
+  serialPrefix?: Prisma.SerialPrefixUpdateOneWithoutPlantsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutPlantsNestedInput
   media?: Prisma.PlantMediaUpdateManyWithoutPlantNestedInput
 }
@@ -1861,6 +2122,8 @@ export type PlantUncheckedUpdateWithoutCategoryInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1881,6 +2144,7 @@ export type PlantUncheckedUpdateWithoutCategoryInput = {
   lastInspection?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   nextInspectionDue?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   siteId?: Prisma.StringFieldUpdateOperationsInput | string
+  serialPrefixId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   media?: Prisma.PlantMediaUncheckedUpdateManyWithoutPlantNestedInput
 }
@@ -1893,6 +2157,8 @@ export type PlantUncheckedUpdateManyWithoutCategoryInput = {
   species?: Prisma.StringFieldUpdateOperationsInput | string
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1913,6 +2179,145 @@ export type PlantUncheckedUpdateManyWithoutCategoryInput = {
   lastInspection?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   nextInspectionDue?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   siteId?: Prisma.StringFieldUpdateOperationsInput | string
+  serialPrefixId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type PlantCreateManySerialPrefixInput = {
+  id?: string
+  plantId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  species: string
+  zoneNumber?: string
+  pitNumber?: string
+  newSerialNumber?: string | null
+  oldSerialNumber?: string | null
+  gps?: string | null
+  totalHeight: number
+  clearTrunkHeight: number
+  trunkDiameter: number
+  canopyDiameter: number
+  healthScore: number
+  vigor: string
+  crownCondition: string
+  pestDisease: string
+  mechanicalDamage: string
+  waterStress: string
+  soilCondition: string
+  riskRating: string
+  hazards: string
+  targets: string
+  immediateAction: boolean
+  recommendedActions: string
+  lastInspection: Date | string
+  nextInspectionDue: Date | string
+  siteId: string
+  categoryId: string
+  createdByUserId: string
+}
+
+export type PlantUpdateWithoutSerialPrefixInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  plantId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  species?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
+  clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
+  trunkDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
+  canopyDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
+  healthScore?: Prisma.IntFieldUpdateOperationsInput | number
+  vigor?: Prisma.StringFieldUpdateOperationsInput | string
+  crownCondition?: Prisma.StringFieldUpdateOperationsInput | string
+  pestDisease?: Prisma.StringFieldUpdateOperationsInput | string
+  mechanicalDamage?: Prisma.StringFieldUpdateOperationsInput | string
+  waterStress?: Prisma.StringFieldUpdateOperationsInput | string
+  soilCondition?: Prisma.StringFieldUpdateOperationsInput | string
+  riskRating?: Prisma.StringFieldUpdateOperationsInput | string
+  hazards?: Prisma.StringFieldUpdateOperationsInput | string
+  targets?: Prisma.StringFieldUpdateOperationsInput | string
+  immediateAction?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  recommendedActions?: Prisma.StringFieldUpdateOperationsInput | string
+  lastInspection?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  nextInspectionDue?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  site?: Prisma.SiteUpdateOneRequiredWithoutPlantsNestedInput
+  category?: Prisma.CategoryUpdateOneRequiredWithoutPlantsNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutPlantsNestedInput
+  media?: Prisma.PlantMediaUpdateManyWithoutPlantNestedInput
+}
+
+export type PlantUncheckedUpdateWithoutSerialPrefixInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  plantId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  species?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
+  clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
+  trunkDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
+  canopyDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
+  healthScore?: Prisma.IntFieldUpdateOperationsInput | number
+  vigor?: Prisma.StringFieldUpdateOperationsInput | string
+  crownCondition?: Prisma.StringFieldUpdateOperationsInput | string
+  pestDisease?: Prisma.StringFieldUpdateOperationsInput | string
+  mechanicalDamage?: Prisma.StringFieldUpdateOperationsInput | string
+  waterStress?: Prisma.StringFieldUpdateOperationsInput | string
+  soilCondition?: Prisma.StringFieldUpdateOperationsInput | string
+  riskRating?: Prisma.StringFieldUpdateOperationsInput | string
+  hazards?: Prisma.StringFieldUpdateOperationsInput | string
+  targets?: Prisma.StringFieldUpdateOperationsInput | string
+  immediateAction?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  recommendedActions?: Prisma.StringFieldUpdateOperationsInput | string
+  lastInspection?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  nextInspectionDue?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  siteId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  media?: Prisma.PlantMediaUncheckedUpdateManyWithoutPlantNestedInput
+}
+
+export type PlantUncheckedUpdateManyWithoutSerialPrefixInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  plantId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  species?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
+  clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
+  trunkDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
+  canopyDiameter?: Prisma.FloatFieldUpdateOperationsInput | number
+  healthScore?: Prisma.IntFieldUpdateOperationsInput | number
+  vigor?: Prisma.StringFieldUpdateOperationsInput | string
+  crownCondition?: Prisma.StringFieldUpdateOperationsInput | string
+  pestDisease?: Prisma.StringFieldUpdateOperationsInput | string
+  mechanicalDamage?: Prisma.StringFieldUpdateOperationsInput | string
+  waterStress?: Prisma.StringFieldUpdateOperationsInput | string
+  soilCondition?: Prisma.StringFieldUpdateOperationsInput | string
+  riskRating?: Prisma.StringFieldUpdateOperationsInput | string
+  hazards?: Prisma.StringFieldUpdateOperationsInput | string
+  targets?: Prisma.StringFieldUpdateOperationsInput | string
+  immediateAction?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  recommendedActions?: Prisma.StringFieldUpdateOperationsInput | string
+  lastInspection?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  nextInspectionDue?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  siteId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -1955,6 +2360,8 @@ export type PlantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   species?: boolean
   zoneNumber?: boolean
   pitNumber?: boolean
+  newSerialNumber?: boolean
+  oldSerialNumber?: boolean
   gps?: boolean
   totalHeight?: boolean
   clearTrunkHeight?: boolean
@@ -1976,9 +2383,11 @@ export type PlantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   nextInspectionDue?: boolean
   siteId?: boolean
   categoryId?: boolean
+  serialPrefixId?: boolean
   createdByUserId?: boolean
   site?: boolean | Prisma.SiteDefaultArgs<ExtArgs>
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  serialPrefix?: boolean | Prisma.Plant$serialPrefixArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   media?: boolean | Prisma.Plant$mediaArgs<ExtArgs>
   _count?: boolean | Prisma.PlantCountOutputTypeDefaultArgs<ExtArgs>
@@ -1992,6 +2401,8 @@ export type PlantSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   species?: boolean
   zoneNumber?: boolean
   pitNumber?: boolean
+  newSerialNumber?: boolean
+  oldSerialNumber?: boolean
   gps?: boolean
   totalHeight?: boolean
   clearTrunkHeight?: boolean
@@ -2013,9 +2424,11 @@ export type PlantSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   nextInspectionDue?: boolean
   siteId?: boolean
   categoryId?: boolean
+  serialPrefixId?: boolean
   createdByUserId?: boolean
   site?: boolean | Prisma.SiteDefaultArgs<ExtArgs>
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  serialPrefix?: boolean | Prisma.Plant$serialPrefixArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["plant"]>
 
@@ -2027,6 +2440,8 @@ export type PlantSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   species?: boolean
   zoneNumber?: boolean
   pitNumber?: boolean
+  newSerialNumber?: boolean
+  oldSerialNumber?: boolean
   gps?: boolean
   totalHeight?: boolean
   clearTrunkHeight?: boolean
@@ -2048,9 +2463,11 @@ export type PlantSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   nextInspectionDue?: boolean
   siteId?: boolean
   categoryId?: boolean
+  serialPrefixId?: boolean
   createdByUserId?: boolean
   site?: boolean | Prisma.SiteDefaultArgs<ExtArgs>
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  serialPrefix?: boolean | Prisma.Plant$serialPrefixArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["plant"]>
 
@@ -2062,6 +2479,8 @@ export type PlantSelectScalar = {
   species?: boolean
   zoneNumber?: boolean
   pitNumber?: boolean
+  newSerialNumber?: boolean
+  oldSerialNumber?: boolean
   gps?: boolean
   totalHeight?: boolean
   clearTrunkHeight?: boolean
@@ -2083,13 +2502,15 @@ export type PlantSelectScalar = {
   nextInspectionDue?: boolean
   siteId?: boolean
   categoryId?: boolean
+  serialPrefixId?: boolean
   createdByUserId?: boolean
 }
 
-export type PlantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "plantId" | "createdAt" | "updatedAt" | "species" | "zoneNumber" | "pitNumber" | "gps" | "totalHeight" | "clearTrunkHeight" | "trunkDiameter" | "canopyDiameter" | "healthScore" | "vigor" | "crownCondition" | "pestDisease" | "mechanicalDamage" | "waterStress" | "soilCondition" | "riskRating" | "hazards" | "targets" | "immediateAction" | "recommendedActions" | "lastInspection" | "nextInspectionDue" | "siteId" | "categoryId" | "createdByUserId", ExtArgs["result"]["plant"]>
+export type PlantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "plantId" | "createdAt" | "updatedAt" | "species" | "zoneNumber" | "pitNumber" | "newSerialNumber" | "oldSerialNumber" | "gps" | "totalHeight" | "clearTrunkHeight" | "trunkDiameter" | "canopyDiameter" | "healthScore" | "vigor" | "crownCondition" | "pestDisease" | "mechanicalDamage" | "waterStress" | "soilCondition" | "riskRating" | "hazards" | "targets" | "immediateAction" | "recommendedActions" | "lastInspection" | "nextInspectionDue" | "siteId" | "categoryId" | "serialPrefixId" | "createdByUserId", ExtArgs["result"]["plant"]>
 export type PlantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   site?: boolean | Prisma.SiteDefaultArgs<ExtArgs>
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  serialPrefix?: boolean | Prisma.Plant$serialPrefixArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   media?: boolean | Prisma.Plant$mediaArgs<ExtArgs>
   _count?: boolean | Prisma.PlantCountOutputTypeDefaultArgs<ExtArgs>
@@ -2097,11 +2518,13 @@ export type PlantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type PlantIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   site?: boolean | Prisma.SiteDefaultArgs<ExtArgs>
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  serialPrefix?: boolean | Prisma.Plant$serialPrefixArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type PlantIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   site?: boolean | Prisma.SiteDefaultArgs<ExtArgs>
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  serialPrefix?: boolean | Prisma.Plant$serialPrefixArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
@@ -2110,6 +2533,7 @@ export type $PlantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     site: Prisma.$SitePayload<ExtArgs>
     category: Prisma.$CategoryPayload<ExtArgs>
+    serialPrefix: Prisma.$SerialPrefixPayload<ExtArgs> | null
     createdBy: Prisma.$UserPayload<ExtArgs>
     media: Prisma.$PlantMediaPayload<ExtArgs>[]
   }
@@ -2121,6 +2545,8 @@ export type $PlantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     species: string
     zoneNumber: string
     pitNumber: string
+    newSerialNumber: string | null
+    oldSerialNumber: string | null
     gps: string | null
     totalHeight: number
     clearTrunkHeight: number
@@ -2142,6 +2568,7 @@ export type $PlantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     nextInspectionDue: Date
     siteId: string
     categoryId: string
+    serialPrefixId: string | null
     createdByUserId: string
   }, ExtArgs["result"]["plant"]>
   composites: {}
@@ -2539,6 +2966,7 @@ export interface Prisma__PlantClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   site<T extends Prisma.SiteDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SiteDefaultArgs<ExtArgs>>): Prisma.Prisma__SiteClient<runtime.Types.Result.GetResult<Prisma.$SitePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   category<T extends Prisma.CategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  serialPrefix<T extends Prisma.Plant$serialPrefixArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Plant$serialPrefixArgs<ExtArgs>>): Prisma.Prisma__SerialPrefixClient<runtime.Types.Result.GetResult<Prisma.$SerialPrefixPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   media<T extends Prisma.Plant$mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Plant$mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlantMediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -2577,6 +3005,8 @@ export interface PlantFieldRefs {
   readonly species: Prisma.FieldRef<"Plant", 'String'>
   readonly zoneNumber: Prisma.FieldRef<"Plant", 'String'>
   readonly pitNumber: Prisma.FieldRef<"Plant", 'String'>
+  readonly newSerialNumber: Prisma.FieldRef<"Plant", 'String'>
+  readonly oldSerialNumber: Prisma.FieldRef<"Plant", 'String'>
   readonly gps: Prisma.FieldRef<"Plant", 'String'>
   readonly totalHeight: Prisma.FieldRef<"Plant", 'Float'>
   readonly clearTrunkHeight: Prisma.FieldRef<"Plant", 'Float'>
@@ -2598,6 +3028,7 @@ export interface PlantFieldRefs {
   readonly nextInspectionDue: Prisma.FieldRef<"Plant", 'DateTime'>
   readonly siteId: Prisma.FieldRef<"Plant", 'String'>
   readonly categoryId: Prisma.FieldRef<"Plant", 'String'>
+  readonly serialPrefixId: Prisma.FieldRef<"Plant", 'String'>
   readonly createdByUserId: Prisma.FieldRef<"Plant", 'String'>
 }
     
@@ -2992,6 +3423,25 @@ export type PlantDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Plants to delete.
    */
   limit?: number
+}
+
+/**
+ * Plant.serialPrefix
+ */
+export type Plant$serialPrefixArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SerialPrefix
+   */
+  select?: Prisma.SerialPrefixSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SerialPrefix
+   */
+  omit?: Prisma.SerialPrefixOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SerialPrefixInclude<ExtArgs> | null
+  where?: Prisma.SerialPrefixWhereInput
 }
 
 /**
