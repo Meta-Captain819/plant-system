@@ -44,8 +44,7 @@ export default async function SerialPrefixesPage() {
         ) : (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {serialPrefixes.map((prefix) => {
-              const canEdit =
-                isAdmin(user.role) || prefix.createdByUserId === user.id;
+              const canEdit = isAdmin(user.role);
 
               return (
                 <div

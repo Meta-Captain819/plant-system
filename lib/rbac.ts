@@ -3,7 +3,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 
-export type Role = 'ADMIN' | 'EDITOR';
+export type Role = 'ADMIN' | 'EDITOR' | 'VIEWER';
 
 export async function requireAuth() {
   const session = await getServerSession(authOptions);
@@ -33,9 +33,11 @@ export function isEditor(role: Role): boolean {
   return role === 'EDITOR';
 }
 
+export function isViewer(role: Role): boolean {
+  return role === 'VIEWER';
+}
+
 export function canModifyResource(userRole: Role, resourceOwnerId: string, userId: string): boolean {
-  if (isAdmin(userRole)) {
-    return true;
-  }
-  return resourceOwnerId === userId;
+  // Only admins can modify resources, editors cannot modify anything
+  return isAdmin(userRole);
 }

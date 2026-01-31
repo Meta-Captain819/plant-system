@@ -29,7 +29,7 @@ export default async function PlantDetailPage({ params }: Props) {
     notFound();
   }
 
-  const canEdit = isAdmin(user.role) || plant.createdByUserId === user.id;
+  const canEdit = isAdmin(user.role);
 
   return (
     <div className="relative min-h-screen bg-linear-to-br from-emerald-50 via-white to-teal-50 py-12 dark:from-zinc-950 dark:via-black dark:to-emerald-950">

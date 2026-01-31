@@ -39,7 +39,7 @@ export default async function EditPlantPage({ params }: Props) {
     notFound();
   }
 
-  const canEdit = isAdmin(user.role) || plant.createdByUserId === user.id;
+  const canEdit = isAdmin(user.role);
 
   if (!canEdit) {
     notFound();

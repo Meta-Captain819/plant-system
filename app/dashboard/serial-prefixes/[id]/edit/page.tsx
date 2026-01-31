@@ -19,7 +19,7 @@ export default async function EditSerialPrefixPage({ params }: Props) {
     notFound();
   }
 
-  const canEdit = isAdmin(user.role) || serialPrefix.createdByUserId === user.id;
+  const canEdit = isAdmin(user.role);
 
   if (!canEdit) {
     notFound();

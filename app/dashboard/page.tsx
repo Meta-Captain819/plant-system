@@ -13,14 +13,18 @@ export default async function DashboardPage() {
   }
 
   const isAdmin = session.user.role === 'ADMIN';
+  const isViewer = session.user.role === 'VIEWER';
+  const isEditor = session.user.role === 'EDITOR';
   const userId = session.user.id;
 
+  const showAllData = isAdmin || isViewer || isEditor;
+
   const [plantsCount, sitesCount, categoriesCount, recentPlants] = await Promise.all([
-    prisma.plant.count({ where: isAdmin ? {} : { createdByUserId: userId } }),
-    prisma.site.count({ where: isAdmin ? {} : { createdByUserId: userId } }),
-    prisma.category.count({ where: isAdmin ? {} : { createdByUserId: userId } }),
+    prisma.plant.count({ where: showAllData ? {} : { createdByUserId: userId } }),
+    prisma.site.count({ where: showAllData ? {} : { createdByUserId: userId } }),
+    prisma.category.count({ where: showAllData ? {} : { createdByUserId: userId } }),
     prisma.plant.findMany({
-      where: isAdmin ? {} : { createdByUserId: userId },
+      where: showAllData ? {} : { createdByUserId: userId },
       orderBy: { createdAt: 'desc' },
       take: 5,
       include: {
@@ -39,7 +43,7 @@ export default async function DashboardPage() {
             Welcome back, {session.user.email}
           </h1>
           <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-            {isAdmin ? 'Admin Dashboard - Full System Overview' : 'Your Dashboard Overview'}
+            {isAdmin ? 'Admin Dashboard - Full System Overview' : isViewer ? 'Viewer Dashboard - Read-Only System Overview' : 'Editor Dashboard - Full System View'}
           </p>
         </div>
 
@@ -166,33 +170,37 @@ export default async function DashboardPage() {
                 <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">Quick Actions</h2>
               </div>
               <div className="p-6 space-y-3">
-                <Link
-                  href="/dashboard/plants/new"
-                  className="flex items-center gap-3 rounded-lg border border-zinc-200 px-4 py-3 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800"
-                >
-                  <svg className="h-5 w-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                  </svg>
-                  <span className="font-medium text-zinc-900 dark:text-zinc-50">Register Plant</span>
-                </Link>
-                <Link
-                  href="/dashboard/sites/new"
-                  className="flex items-center gap-3 rounded-lg border border-zinc-200 px-4 py-3 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800"
-                >
-                  <svg className="h-5 w-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                  </svg>
-                  <span className="font-medium text-zinc-900 dark:text-zinc-50">Add Site</span>
-                </Link>
-                <Link
-                  href="/dashboard/categories/new"
-                  className="flex items-center gap-3 rounded-lg border border-zinc-200 px-4 py-3 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800"
-                >
-                  <svg className="h-5 w-5 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                  </svg>
-                  <span className="font-medium text-zinc-900 dark:text-zinc-50">Add Category</span>
-                </Link>
+                {!isViewer && (
+                  <>
+                    <Link
+                      href="/dashboard/plants/new"
+                      className="flex items-center gap-3 rounded-lg border border-zinc-200 px-4 py-3 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800"
+                    >
+                      <svg className="h-5 w-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                      </svg>
+                      <span className="font-medium text-zinc-900 dark:text-zinc-50">Register Plant</span>
+                    </Link>
+                    <Link
+                      href="/dashboard/sites/new"
+                      className="flex items-center gap-3 rounded-lg border border-zinc-200 px-4 py-3 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800"
+                    >
+                      <svg className="h-5 w-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                      </svg>
+                      <span className="font-medium text-zinc-900 dark:text-zinc-50">Add Site</span>
+                    </Link>
+                    <Link
+                      href="/dashboard/categories/new"
+                      className="flex items-center gap-3 rounded-lg border border-zinc-200 px-4 py-3 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800"
+                    >
+                      <svg className="h-5 w-5 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                      </svg>
+                      <span className="font-medium text-zinc-900 dark:text-zinc-50">Add Category</span>
+                    </Link>
+                  </>
+                )}
                 {isAdmin && (
                   <Link
                     href="/dashboard/invitations"

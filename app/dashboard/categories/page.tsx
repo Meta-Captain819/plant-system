@@ -41,8 +41,7 @@ export default async function CategoriesPage() {
         ) : (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {categories.map((category) => {
-              const canEdit =
-                isAdmin(user.role) || category.createdByUserId === user.id;
+              const canEdit = isAdmin(user.role);
 
               return (
                 <div

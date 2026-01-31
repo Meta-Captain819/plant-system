@@ -10,6 +10,7 @@ export type InvitationFormState =
   | {
       errors?: {
         email?: string[];
+        role?: string[];
       };
       message?: string;
       invitedUser?: {
@@ -23,7 +24,7 @@ function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-export async function inviteEditor(
+export async function inviteUser(
   _state: InvitationFormState,
   formData: FormData
 ): Promise<InvitationFormState> {
@@ -40,10 +41,20 @@ export async function inviteEditor(
     .trim()
     .toLowerCase();
 
+  const role = String(formData.get('role') ?? '') as 'EDITOR' | 'VIEWER';
+
   if (!email) {
     return {
       errors: {
         email: ['Email is required'],
+      },
+    };
+  }
+
+  if (!role || !['EDITOR', 'VIEWER'].includes(role)) {
+    return {
+      errors: {
+        role: ['Valid role is required'],
       },
     };
   }
@@ -78,7 +89,7 @@ export async function inviteEditor(
         data: {
           email,
           password: passwordHash,
-          role: 'EDITOR',
+          role,
         },
         select: { id: true },
       });
@@ -94,15 +105,16 @@ export async function inviteEditor(
 
     revalidatePath('/dashboard/invitations');
 
+    const roleName = role === 'EDITOR' ? 'editor' : 'viewer';
     return {
-      message: 'Editor credentials generated',
+      message: `${roleName.charAt(0).toUpperCase() + roleName.slice(1)} credentials generated`,
       invitedUser: {
         email,
         temporaryPassword,
       },
     };
   } catch (error) {
-    console.error('Invite editor error:', error);
-    return { message: 'Failed to invite editor' };
+    console.error('Invite user error:', error);
+    return { message: 'Failed to invite user' };
   }
 }

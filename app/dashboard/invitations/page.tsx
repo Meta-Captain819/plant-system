@@ -32,7 +32,7 @@ export default async function InvitationsPage() {
             Invitations
           </h1>
           <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-            Admin-only editor invitations and audit log.
+            Admin-only user invitations and audit log.
           </p>
         </div>
 

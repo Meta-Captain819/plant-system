@@ -132,8 +132,7 @@ export default async function PlantsPage(props: { searchParams: SearchParams }) 
                 </thead>
                 <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
                   {plants.map((plant) => {
-                    const canEdit =
-                      isAdmin(user.role) || plant.createdByUserId === user.id;
+                    const canEdit = isAdmin(user.role);
 
                     return (
                       <tr key={plant.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/50">

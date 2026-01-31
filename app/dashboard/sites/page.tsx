@@ -41,8 +41,7 @@ export default async function SitesPage() {
         ) : (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {sites.map((site) => {
-              const canEdit =
-                isAdmin(user.role) || site.createdByUserId === user.id;
+              const canEdit = isAdmin(user.role);
 
               return (
                 <div
