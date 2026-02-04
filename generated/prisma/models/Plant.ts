@@ -1173,10 +1173,6 @@ export type FloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type PlantCreateNestedOneWithoutMediaInput = {
   create?: Prisma.XOR<Prisma.PlantCreateWithoutMediaInput, Prisma.PlantUncheckedCreateWithoutMediaInput>
   connectOrCreate?: Prisma.PlantCreateOrConnectWithoutMediaInput

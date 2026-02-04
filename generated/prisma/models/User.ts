@@ -196,6 +196,7 @@ export type UserWhereInput = {
   plants?: Prisma.PlantListRelationFilter
   invitationsSent?: Prisma.InvitationAuditLogListRelationFilter
   invitationsReceived?: Prisma.InvitationAuditLogListRelationFilter
+  passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -211,6 +212,7 @@ export type UserOrderByWithRelationInput = {
   plants?: Prisma.PlantOrderByRelationAggregateInput
   invitationsSent?: Prisma.InvitationAuditLogOrderByRelationAggregateInput
   invitationsReceived?: Prisma.InvitationAuditLogOrderByRelationAggregateInput
+  passwordResetTokens?: Prisma.PasswordResetTokenOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -229,6 +231,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   plants?: Prisma.PlantListRelationFilter
   invitationsSent?: Prisma.InvitationAuditLogListRelationFilter
   invitationsReceived?: Prisma.InvitationAuditLogListRelationFilter
+  passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -268,6 +271,7 @@ export type UserCreateInput = {
   plants?: Prisma.PlantCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedByInput
   invitationsReceived?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -283,6 +287,7 @@ export type UserUncheckedCreateInput = {
   plants?: Prisma.PlantUncheckedCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedByInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -298,6 +303,7 @@ export type UserUpdateInput = {
   plants?: Prisma.PlantUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -313,6 +319,7 @@ export type UserUncheckedUpdateInput = {
   plants?: Prisma.PlantUncheckedUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -384,6 +391,20 @@ export type EnumRoleFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type UserCreateNestedOneWithoutPasswordResetTokensInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetTokensInput, Prisma.UserUncheckedCreateWithoutPasswordResetTokensInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPasswordResetTokensInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPasswordResetTokensNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetTokensInput, Prisma.UserUncheckedCreateWithoutPasswordResetTokensInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPasswordResetTokensInput
+  upsert?: Prisma.UserUpsertWithoutPasswordResetTokensInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPasswordResetTokensInput, Prisma.UserUpdateWithoutPasswordResetTokensInput>, Prisma.UserUncheckedUpdateWithoutPasswordResetTokensInput>
 }
 
 export type UserCreateNestedOneWithoutInvitationsSentInput = {
@@ -470,6 +491,82 @@ export type UserUpdateOneRequiredWithoutPlantsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPlantsInput, Prisma.UserUpdateWithoutPlantsInput>, Prisma.UserUncheckedUpdateWithoutPlantsInput>
 }
 
+export type UserCreateWithoutPasswordResetTokensInput = {
+  id?: string
+  email: string
+  password: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sites?: Prisma.SiteCreateNestedManyWithoutCreatedByInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutCreatedByInput
+  serialPrefixes?: Prisma.SerialPrefixCreateNestedManyWithoutCreatedByInput
+  plants?: Prisma.PlantCreateNestedManyWithoutCreatedByInput
+  invitationsSent?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedByInput
+  invitationsReceived?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedUserInput
+}
+
+export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
+  id?: string
+  email: string
+  password: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sites?: Prisma.SiteUncheckedCreateNestedManyWithoutCreatedByInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutCreatedByInput
+  serialPrefixes?: Prisma.SerialPrefixUncheckedCreateNestedManyWithoutCreatedByInput
+  plants?: Prisma.PlantUncheckedCreateNestedManyWithoutCreatedByInput
+  invitationsSent?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedByInput
+  invitationsReceived?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedUserInput
+}
+
+export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetTokensInput, Prisma.UserUncheckedCreateWithoutPasswordResetTokensInput>
+}
+
+export type UserUpsertWithoutPasswordResetTokensInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPasswordResetTokensInput, Prisma.UserUncheckedUpdateWithoutPasswordResetTokensInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetTokensInput, Prisma.UserUncheckedCreateWithoutPasswordResetTokensInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPasswordResetTokensInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPasswordResetTokensInput, Prisma.UserUncheckedUpdateWithoutPasswordResetTokensInput>
+}
+
+export type UserUpdateWithoutPasswordResetTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sites?: Prisma.SiteUpdateManyWithoutCreatedByNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutCreatedByNestedInput
+  serialPrefixes?: Prisma.SerialPrefixUpdateManyWithoutCreatedByNestedInput
+  plants?: Prisma.PlantUpdateManyWithoutCreatedByNestedInput
+  invitationsSent?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedByNestedInput
+  invitationsReceived?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sites?: Prisma.SiteUncheckedUpdateManyWithoutCreatedByNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutCreatedByNestedInput
+  serialPrefixes?: Prisma.SerialPrefixUncheckedUpdateManyWithoutCreatedByNestedInput
+  plants?: Prisma.PlantUncheckedUpdateManyWithoutCreatedByNestedInput
+  invitationsSent?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedByNestedInput
+  invitationsReceived?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedUserNestedInput
+}
+
 export type UserCreateWithoutInvitationsSentInput = {
   id?: string
   email: string
@@ -482,6 +579,7 @@ export type UserCreateWithoutInvitationsSentInput = {
   serialPrefixes?: Prisma.SerialPrefixCreateNestedManyWithoutCreatedByInput
   plants?: Prisma.PlantCreateNestedManyWithoutCreatedByInput
   invitationsReceived?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutInvitationsSentInput = {
@@ -496,6 +594,7 @@ export type UserUncheckedCreateWithoutInvitationsSentInput = {
   serialPrefixes?: Prisma.SerialPrefixUncheckedCreateNestedManyWithoutCreatedByInput
   plants?: Prisma.PlantUncheckedCreateNestedManyWithoutCreatedByInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutInvitationsSentInput = {
@@ -515,6 +614,7 @@ export type UserCreateWithoutInvitationsReceivedInput = {
   serialPrefixes?: Prisma.SerialPrefixCreateNestedManyWithoutCreatedByInput
   plants?: Prisma.PlantCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedByInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutInvitationsReceivedInput = {
@@ -529,6 +629,7 @@ export type UserUncheckedCreateWithoutInvitationsReceivedInput = {
   serialPrefixes?: Prisma.SerialPrefixUncheckedCreateNestedManyWithoutCreatedByInput
   plants?: Prisma.PlantUncheckedCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedByInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutInvitationsReceivedInput = {
@@ -559,6 +660,7 @@ export type UserUpdateWithoutInvitationsSentInput = {
   serialPrefixes?: Prisma.SerialPrefixUpdateManyWithoutCreatedByNestedInput
   plants?: Prisma.PlantUpdateManyWithoutCreatedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInvitationsSentInput = {
@@ -573,6 +675,7 @@ export type UserUncheckedUpdateWithoutInvitationsSentInput = {
   serialPrefixes?: Prisma.SerialPrefixUncheckedUpdateManyWithoutCreatedByNestedInput
   plants?: Prisma.PlantUncheckedUpdateManyWithoutCreatedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutInvitationsReceivedInput = {
@@ -598,6 +701,7 @@ export type UserUpdateWithoutInvitationsReceivedInput = {
   serialPrefixes?: Prisma.SerialPrefixUpdateManyWithoutCreatedByNestedInput
   plants?: Prisma.PlantUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedByNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInvitationsReceivedInput = {
@@ -612,6 +716,7 @@ export type UserUncheckedUpdateWithoutInvitationsReceivedInput = {
   serialPrefixes?: Prisma.SerialPrefixUncheckedUpdateManyWithoutCreatedByNestedInput
   plants?: Prisma.PlantUncheckedUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedByNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSitesInput = {
@@ -626,6 +731,7 @@ export type UserCreateWithoutSitesInput = {
   plants?: Prisma.PlantCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedByInput
   invitationsReceived?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSitesInput = {
@@ -640,6 +746,7 @@ export type UserUncheckedCreateWithoutSitesInput = {
   plants?: Prisma.PlantUncheckedCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedByInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSitesInput = {
@@ -670,6 +777,7 @@ export type UserUpdateWithoutSitesInput = {
   plants?: Prisma.PlantUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSitesInput = {
@@ -684,6 +792,7 @@ export type UserUncheckedUpdateWithoutSitesInput = {
   plants?: Prisma.PlantUncheckedUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCategoriesInput = {
@@ -698,6 +807,7 @@ export type UserCreateWithoutCategoriesInput = {
   plants?: Prisma.PlantCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedByInput
   invitationsReceived?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCategoriesInput = {
@@ -712,6 +822,7 @@ export type UserUncheckedCreateWithoutCategoriesInput = {
   plants?: Prisma.PlantUncheckedCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedByInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCategoriesInput = {
@@ -742,6 +853,7 @@ export type UserUpdateWithoutCategoriesInput = {
   plants?: Prisma.PlantUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCategoriesInput = {
@@ -756,6 +868,7 @@ export type UserUncheckedUpdateWithoutCategoriesInput = {
   plants?: Prisma.PlantUncheckedUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSerialPrefixesInput = {
@@ -770,6 +883,7 @@ export type UserCreateWithoutSerialPrefixesInput = {
   plants?: Prisma.PlantCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedByInput
   invitationsReceived?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSerialPrefixesInput = {
@@ -784,6 +898,7 @@ export type UserUncheckedCreateWithoutSerialPrefixesInput = {
   plants?: Prisma.PlantUncheckedCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedByInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSerialPrefixesInput = {
@@ -814,6 +929,7 @@ export type UserUpdateWithoutSerialPrefixesInput = {
   plants?: Prisma.PlantUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSerialPrefixesInput = {
@@ -828,6 +944,7 @@ export type UserUncheckedUpdateWithoutSerialPrefixesInput = {
   plants?: Prisma.PlantUncheckedUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPlantsInput = {
@@ -842,6 +959,7 @@ export type UserCreateWithoutPlantsInput = {
   serialPrefixes?: Prisma.SerialPrefixCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedByInput
   invitationsReceived?: Prisma.InvitationAuditLogCreateNestedManyWithoutInvitedUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPlantsInput = {
@@ -856,6 +974,7 @@ export type UserUncheckedCreateWithoutPlantsInput = {
   serialPrefixes?: Prisma.SerialPrefixUncheckedCreateNestedManyWithoutCreatedByInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedByInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedCreateNestedManyWithoutInvitedUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPlantsInput = {
@@ -886,6 +1005,7 @@ export type UserUpdateWithoutPlantsInput = {
   serialPrefixes?: Prisma.SerialPrefixUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUpdateManyWithoutInvitedUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPlantsInput = {
@@ -900,6 +1020,7 @@ export type UserUncheckedUpdateWithoutPlantsInput = {
   serialPrefixes?: Prisma.SerialPrefixUncheckedUpdateManyWithoutCreatedByNestedInput
   invitationsSent?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedByNestedInput
   invitationsReceived?: Prisma.InvitationAuditLogUncheckedUpdateManyWithoutInvitedUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -914,6 +1035,7 @@ export type UserCountOutputType = {
   plants: number
   invitationsSent: number
   invitationsReceived: number
+  passwordResetTokens: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -923,6 +1045,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   plants?: boolean | UserCountOutputTypeCountPlantsArgs
   invitationsSent?: boolean | UserCountOutputTypeCountInvitationsSentArgs
   invitationsReceived?: boolean | UserCountOutputTypeCountInvitationsReceivedArgs
+  passwordResetTokens?: boolean | UserCountOutputTypeCountPasswordResetTokensArgs
 }
 
 /**
@@ -977,6 +1100,13 @@ export type UserCountOutputTypeCountInvitationsReceivedArgs<ExtArgs extends runt
   where?: Prisma.InvitationAuditLogWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPasswordResetTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PasswordResetTokenWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -991,6 +1121,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   plants?: boolean | Prisma.User$plantsArgs<ExtArgs>
   invitationsSent?: boolean | Prisma.User$invitationsSentArgs<ExtArgs>
   invitationsReceived?: boolean | Prisma.User$invitationsReceivedArgs<ExtArgs>
+  passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1029,6 +1160,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   plants?: boolean | Prisma.User$plantsArgs<ExtArgs>
   invitationsSent?: boolean | Prisma.User$invitationsSentArgs<ExtArgs>
   invitationsReceived?: boolean | Prisma.User$invitationsReceivedArgs<ExtArgs>
+  passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1043,6 +1175,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     plants: Prisma.$PlantPayload<ExtArgs>[]
     invitationsSent: Prisma.$InvitationAuditLogPayload<ExtArgs>[]
     invitationsReceived: Prisma.$InvitationAuditLogPayload<ExtArgs>[]
+    passwordResetTokens: Prisma.$PasswordResetTokenPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1451,6 +1584,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   plants<T extends Prisma.User$plantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$plantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invitationsSent<T extends Prisma.User$invitationsSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$invitationsSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvitationAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invitationsReceived<T extends Prisma.User$invitationsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$invitationsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvitationAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  passwordResetTokens<T extends Prisma.User$passwordResetTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passwordResetTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordResetTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2015,6 +2149,30 @@ export type User$invitationsReceivedArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.InvitationAuditLogScalarFieldEnum | Prisma.InvitationAuditLogScalarFieldEnum[]
+}
+
+/**
+ * User.passwordResetTokens
+ */
+export type User$passwordResetTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PasswordResetToken
+   */
+  select?: Prisma.PasswordResetTokenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PasswordResetToken
+   */
+  omit?: Prisma.PasswordResetTokenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PasswordResetTokenInclude<ExtArgs> | null
+  where?: Prisma.PasswordResetTokenWhereInput
+  orderBy?: Prisma.PasswordResetTokenOrderByWithRelationInput | Prisma.PasswordResetTokenOrderByWithRelationInput[]
+  cursor?: Prisma.PasswordResetTokenWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PasswordResetTokenScalarFieldEnum | Prisma.PasswordResetTokenScalarFieldEnum[]
 }
 
 /**

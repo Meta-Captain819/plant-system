@@ -17,6 +17,7 @@ export function DashboardNavbar() {
     { href: '/dashboard/categories', label: 'Categories' },
     { href: '/dashboard/serial-prefixes', label: 'Serial Prefixes' },
     ...(session?.user?.role === 'ADMIN' ? [{ href: '/dashboard/invitations', label: 'Invitations' }] : []),
+    ...(session?.user?.role === 'ADMIN' ? [{ href: '/dashboard/users', label: 'Users' }] : []),
   ];
 
   return (
@@ -61,12 +62,15 @@ export function DashboardNavbar() {
               Public Site
             </Link>
             <div className="h-6 w-px bg-zinc-300 dark:bg-zinc-700" />
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-zinc-700 dark:text-zinc-300">{session?.user?.email}</span>
+            <Link
+              href="/dashboard/profile"
+              className="flex items-center gap-2 text-sm text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100"
+            >
+              <span>{session?.user?.email}</span>
               <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">
                 {session?.user?.role}
               </span>
-            </div>
+            </Link>
             <button
               onClick={() => signOut({ callbackUrl: '/login' })}
               className="rounded-md bg-zinc-100 px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
@@ -120,6 +124,13 @@ export function DashboardNavbar() {
                 className="block px-3 py-2 text-base text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
               >
                 Public Site
+              </Link>
+              <Link
+                href="/dashboard/profile"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block px-3 py-2 text-base text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+              >
+                My Profile
               </Link>
               <div className="mt-3 flex items-center justify-between px-3">
                 <div className="flex items-center gap-2">

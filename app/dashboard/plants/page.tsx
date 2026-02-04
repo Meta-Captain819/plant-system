@@ -93,10 +93,93 @@ export default async function PlantsPage(props: { searchParams: SearchParams }) 
             </p>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-800/50">
+          <>
+            {/* Mobile Card Layout */}
+            <div className="block md:hidden space-y-4">
+              {plants.map((plant) => {
+                const canEdit = isAdmin(user.role);
+                return (
+                  <div key={plant.id} className="rounded-lg border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+                    <div className="flex gap-4">
+                      {plant.media[0] ? (
+                        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-md relative">
+                          <Image
+                            src={plant.media[0].cloudinaryUrl}
+                            alt={plant.species}
+                            fill
+                            sizes="64px"
+                            className="object-cover"
+                          />
+                        </div>
+                      ) : (
+                        <div className="h-16 w-16 shrink-0 rounded-md bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center">
+                          <svg className="h-8 w-8 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                          </svg>
+                        </div>
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50 truncate">
+                              {plant.species}
+                            </h3>
+                            <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                              Plant ID: {plant.plantId}
+                            </p>
+                          </div>
+                          <div className="flex gap-2 ml-2">
+                            <Link
+                              href={`/dashboard/plants/${plant.id}`}
+                              className="rounded-md bg-zinc-100 px-3 py-1.5 text-sm font-medium text-zinc-900 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-50 dark:hover:bg-zinc-700"
+                            >
+                              View
+                            </Link>
+                            {canEdit && (
+                              <>
+                                <Link
+                                  href={`/dashboard/plants/${plant.id}/edit`}
+                                  className="rounded-md bg-zinc-100 px-3 py-1.5 text-sm font-medium text-zinc-900 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-50 dark:hover:bg-zinc-700"
+                                >
+                                  Edit
+                                </Link>
+                                <DeletePlantButton plantId={plant.id} />
+                              </>
+                            )}
+                          </div>
+                        </div>
+                        <div className="mt-2 grid grid-cols-2 gap-4 text-sm">
+                          <div>
+                            <span className="font-medium text-emerald-700 dark:text-emerald-400">Zone:</span> {plant.zoneNumber}
+                          </div>
+                          <div>
+                            <span className="font-medium text-emerald-700 dark:text-emerald-400">Pit:</span> {plant.pitNumber}
+                          </div>
+                          <div>
+                            <span className="font-medium">Site:</span> {plant.site.name}
+                          </div>
+                          <div>
+                            <span className="font-medium">Category:</span> {plant.category.name}
+                          </div>
+                          <div>
+                            <span className="font-medium">Health:</span> {plant.healthScore}/10
+                          </div>
+                          <div>
+                            <span className="font-medium">Risk:</span> {plant.riskRating}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Table Layout */}
+            <div className="hidden md:block overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-800/50">
                   <tr>
                     <th className="px-4 py-3 text-left text-sm font-medium text-zinc-600 dark:text-zinc-400">
                       Image
@@ -229,6 +312,7 @@ export default async function PlantsPage(props: { searchParams: SearchParams }) 
               </table>
             </div>
           </div>
+          </>
         )}
       </div>
     </div>

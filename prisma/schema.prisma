@@ -28,8 +28,24 @@ model User {
 
   invitationsSent     InvitationAuditLog[] @relation("InvitationInvitedBy")
   invitationsReceived InvitationAuditLog[] @relation("InvitationInvitedUser")
+  passwordResetTokens PasswordResetToken[]
 
   @@index([email])
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([userId])
+  @@index([expiresAt])
 }
 
 model InvitationAuditLog {
