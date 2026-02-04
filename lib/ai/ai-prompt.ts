@@ -6,7 +6,9 @@ Your task is to perform a comprehensive arboricultural assessment of the provide
 
 CRITICAL REQUIREMENTS:
 - If NO PLANT is visible in the images or the images do not contain identifiable plant material, set species to "not-found" and leave all other fields null
-- Provide precise measurements in centimeters (no units in output) only when a plant is clearly identifiable
+- Provide precise measurements (no units in output) only when a plant is clearly identifiable:
+  - totalHeight, clearTrunkHeight, canopyDiameter in meters
+  - trunkDiameter in centimeters
 - Use exact species names when identifiable, otherwise most likely genus/species
 - Assess health conditions using professional arboricultural standards only for actual plants
 - Identify actual hazards and targets based on arboricultural best practices
