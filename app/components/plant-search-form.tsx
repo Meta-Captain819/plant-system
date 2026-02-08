@@ -4,7 +4,7 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 
 export default function PlantSearchForm() {
-  const [plantId, setPlantId] = useState('');
+  const [searchValue, setSearchValue] = useState('');
   const [error, setError] = useState('');
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
@@ -13,15 +13,15 @@ export default function PlantSearchForm() {
     e.preventDefault();
     setError('');
 
-    const trimmedId = plantId.trim();
+    const trimmedValue = searchValue.trim();
 
-    if (!trimmedId) {
-      setError('Please enter a Plant ID');
+    if (!trimmedValue) {
+      setError('Please enter a search value');
       return;
     }
 
     startTransition(() => {
-      router.push(`/plants/${trimmedId}`);
+      router.push(`/plants/${trimmedValue}`);
     });
   };
 
@@ -29,17 +29,17 @@ export default function PlantSearchForm() {
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
         <label
-          htmlFor="plantId"
+          htmlFor="searchValue"
           className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
         >
-          Plant ID
+          Plant ID or Serial Number
         </label>
         <input
           type="text"
-          id="plantId"
-          value={plantId}
-          onChange={(e) => setPlantId(e.target.value)}
-          placeholder="e.g., TREE-2024-001"
+          id="searchValue"
+          value={searchValue}
+          onChange={(e) => setSearchValue(e.target.value)}
+          placeholder="e.g., TREE-2024-001 or OLD-001"
           className="mt-2 block w-full rounded-lg border border-zinc-300 bg-white px-4 py-3 text-zinc-900 placeholder-zinc-400 shadow-sm transition-all focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-50 dark:placeholder-zinc-500 dark:focus:border-emerald-400"
           disabled={isPending}
         />

@@ -6,9 +6,10 @@ import { useState, useTransition } from 'react';
 type PlantFiltersProps = {
   sites: Array<{ id: string; name: string }>;
   categories: Array<{ id: string; name: string }>;
+  serialPrefixes: Array<{ id: string; prefix: string; description?: string | null }>;
 };
 
-export function PlantFilters({ sites, categories }: PlantFiltersProps) {
+export function PlantFilters({ sites, categories, serialPrefixes }: PlantFiltersProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
@@ -16,14 +17,14 @@ export function PlantFilters({ sites, categories }: PlantFiltersProps) {
   const [search, setSearch] = useState(searchParams.get('search') || '');
   const [site, setSite] = useState(searchParams.get('site') || '');
   const [category, setCategory] = useState(searchParams.get('category') || '');
-  const [vigor, setVigor] = useState(searchParams.get('vigor') || '');
+  const [serialPrefix, setSerialPrefix] = useState(searchParams.get('serialPrefix') || '');
 
   const handleFilter = () => {
     const params = new URLSearchParams();
     if (search) params.set('search', search);
     if (site) params.set('site', site);
     if (category) params.set('category', category);
-    if (vigor) params.set('vigor', vigor);
+    if (serialPrefix) params.set('serialPrefix', serialPrefix);
 
     startTransition(() => {
       router.push(`/dashboard/plants?${params.toString()}`);
@@ -34,7 +35,7 @@ export function PlantFilters({ sites, categories }: PlantFiltersProps) {
     setSearch('');
     setSite('');
     setCategory('');
-    setVigor('');
+    setSerialPrefix('');
     startTransition(() => {
       router.push('/dashboard/plants');
     });
@@ -94,21 +95,21 @@ export function PlantFilters({ sites, categories }: PlantFiltersProps) {
           </select>
         </div>
         <div>
-          <label htmlFor="vigor" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
-            Vigor
+          <label htmlFor="serialPrefix" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+            Serial Prefix
           </label>
           <select
-            id="vigor"
-            value={vigor}
-            onChange={(e) => setVigor(e.target.value)}
+            id="serialPrefix"
+            value={serialPrefix}
+            onChange={(e) => setSerialPrefix(e.target.value)}
             className="w-full rounded-md border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-800"
           >
-            <option value="">All vigor levels</option>
-            <option value="Excellent">Excellent</option>
-            <option value="Good">Good</option>
-            <option value="Fair">Fair</option>
-            <option value="Poor">Poor</option>
-            <option value="Declining">Declining</option>
+            <option value="">All serial prefixes</option>
+            {serialPrefixes.map((prefix) => (
+              <option key={prefix.id} value={prefix.id}>
+                {prefix.prefix}
+              </option>
+            ))}
           </select>
         </div>
       </div>

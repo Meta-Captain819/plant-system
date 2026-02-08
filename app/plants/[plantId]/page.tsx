@@ -15,8 +15,15 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { plantId } = await params;
 
-  const plant = await prisma.plant.findUnique({
-    where: { plantId },
+  // Search across plantId, oldSerialNumber, and newSerialNumber
+  const plant = await prisma.plant.findFirst({
+    where: {
+      OR: [
+        { plantId },
+        { oldSerialNumber: plantId },
+        { newSerialNumber: plantId },
+      ],
+    },
     select: {
       species: true,
       healthScore: true,
@@ -40,8 +47,15 @@ export default async function PublicPlantPage({ params }: Props) {
   const { plantId } = await params;
   const session = await getServerSession(authOptions);
 
-  const plant = await prisma.plant.findUnique({
-    where: { plantId },
+  // Search across plantId, oldSerialNumber, and newSerialNumber
+  const plant = await prisma.plant.findFirst({
+    where: {
+      OR: [
+        { plantId },
+        { oldSerialNumber: plantId },
+        { newSerialNumber: plantId },
+      ],
+    },
     include: {
       site: { select: { name: true } },
       category: { select: { name: true } },

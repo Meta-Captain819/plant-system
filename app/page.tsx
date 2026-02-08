@@ -53,7 +53,7 @@ export default function Home() {
             <p className="mx-auto max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
               Access comprehensive plant profiles with detailed health
               assessments, inspection records, and GPS-tracked locations.
-              Search by unique Plant ID for instant access to professional
+              Search by Plant ID or Serial Number for instant access to professional
               arborist documentation.
             </p>
           </div>
@@ -65,7 +65,7 @@ export default function Home() {
                   Find a Plant
                 </h2>
                 <p className="mt-1 text-sm text-emerald-50">
-                  Enter the exact Plant ID to access the full profile
+                  Enter Plant ID or Serial Number
                 </p>
               </div>
               <div className="p-6">
