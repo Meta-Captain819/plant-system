@@ -4,6 +4,7 @@ import { requireAuth, isAdmin } from '@/lib/rbac';
 import { DeletePlantButton } from '../../components/delete-button';
 import { PlantFilters } from '../../components/plant-filters';
 import { Pagination } from '../../components/pagination';
+import { ExportPlantsButton } from '../../components/export-plants-button';
 import { Suspense } from 'react';
 import Image from 'next/image';
 import type { Prisma } from '@/generated/prisma/client';
@@ -46,12 +47,15 @@ export default async function PlantsPage(props: { searchParams: SearchParams }) 
           <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-50">
             Plants
           </h1>
-          <Link
-            href="/dashboard/plants/new"
-            className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
-          >
-            Register Plant
-          </Link>
+          <div className="flex items-center gap-3">
+            {isAdmin(user.role) && <ExportPlantsButton />}
+            <Link
+              href="/dashboard/plants/new"
+              className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
+            >
+              Register Plant
+            </Link>
+          </div>
         </div>
 
         <div className="mb-6">
