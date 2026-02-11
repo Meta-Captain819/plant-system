@@ -2,9 +2,9 @@ import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { isAdmin } from '@/lib/rbac';
-import { fetchAllPlantsForExport, buildPlantExcelBuffer } from '@/lib/export';
+import { fetchPlantsForExport, buildPlantExcelBuffer } from '@/lib/export';
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
     const session = await getServerSession(authOptions);
 
@@ -26,11 +26,30 @@ export async function GET() {
       );
     }
 
-    console.log(
-      `[plants/export] Export initiated by admin ${session.user.email} (${session.user.id})`,
-    );
+    const { searchParams } = new URL(request.url);
+    const search = searchParams.get('search') || undefined;
+    const siteId = searchParams.get('siteId') || undefined;
+    const categoryId = searchParams.get('categoryId') || undefined;
+    const serialPrefixId = searchParams.get('serialPrefixId') || undefined;
+    const plantIdsParam = searchParams.get('plantIds');
+    const plantIds = plantIdsParam ? plantIdsParam.split(',').filter(Boolean) : undefined;
 
-    const rows = await fetchAllPlantsForExport();
+    if (plantIds && plantIds.length > 1000) {
+      return NextResponse.json(
+        { error: 'Cannot export more than 1000 plants at once' },
+        { status: 400 },
+      );
+    }
+
+    
+
+    const rows = await fetchPlantsForExport({
+      search,
+      siteId,
+      categoryId,
+      serialPrefixId,
+      plantIds,
+    });
 
     if (rows.length === 0) {
       return NextResponse.json(
@@ -42,11 +61,12 @@ export async function GET() {
     const buffer = await buildPlantExcelBuffer(rows);
 
     const timestamp = new Date().toISOString().slice(0, 10);
-    const filename = `plants-export-${timestamp}.xlsx`;
-
-    console.log(
-      `[plants/export] Successfully generated export: ${rows.length} plants, ${(buffer.byteLength / 1024).toFixed(2)} KB`,
-    );
+    const filterSuffix = plantIds
+      ? 'selected'
+      : search || siteId || categoryId || serialPrefixId
+      ? 'filtered'
+      : 'all';
+    const filename = `plants-export-${filterSuffix}-${timestamp}.xlsx`;
 
     const uint8 = new Uint8Array(buffer);
 

@@ -4,7 +4,9 @@ import { requireAuth, isAdmin } from '@/lib/rbac';
 import { DeletePlantButton } from '../../components/delete-button';
 import { PlantFilters } from '../../components/plant-filters';
 import { Pagination } from '../../components/pagination';
-import { ExportPlantsButton } from '../../components/export-plants-button';
+import { PlantSelectionProvider } from '../../components/plant-selection-context';
+import { PlantsPageHeader } from '../../components/plants-page-header';
+import { PlantListItem, PlantListCheckbox, SelectAllCheckbox } from '../../components/plant-list-item';
 import { Suspense } from 'react';
 import Image from 'next/image';
 import type { Prisma } from '@/generated/prisma/client';
@@ -41,47 +43,47 @@ export default async function PlantsPage(props: { searchParams: SearchParams }) 
   ]);
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-black">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6 flex items-center justify-between">
-          <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-50">
-            Plants
-          </h1>
-          <div className="flex items-center gap-3">
-            {isAdmin(user.role) && <ExportPlantsButton />}
-            <Link
-              href="/dashboard/plants/new"
-              className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
-            >
-              Register Plant
-            </Link>
-          </div>
-        </div>
+    <PlantSelectionProvider>
+      <div className="min-h-screen bg-zinc-50 dark:bg-black">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          <PlantsPageHeader isAdmin={isAdmin(user.role)} />
 
-        <div className="mb-6">
-          <PlantFilters sites={sites} categories={categories} serialPrefixes={serialPrefixes} />
-        </div>
-
-        <Suspense
-          key={`${search}-${siteId}-${categoryId}-${serialPrefixId}-${currentPage}`}
-          fallback={
-            <div className="space-y-4">
-              <div className="h-64 animate-pulse rounded-lg bg-zinc-200 dark:bg-zinc-800" />
-              <div className="h-64 animate-pulse rounded-lg bg-zinc-200 dark:bg-zinc-800" />
+          <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link
+                href="/dashboard/plants/new"
+                className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 text-center sm:text-left"
+              >
+                Register Plant
+              </Link>
             </div>
-          }
-        >
-          <PlantsList
-            search={search}
-            siteId={siteId}
-            categoryId={categoryId}
-            serialPrefixId={serialPrefixId}
-            currentPage={currentPage}
-            user={user}
-          />
-        </Suspense>
+          </div>
+
+          <div className="mb-6">
+            <PlantFilters sites={sites} categories={categories} serialPrefixes={serialPrefixes} />
+          </div>
+
+          <Suspense
+            key={`${search}-${siteId}-${categoryId}-${serialPrefixId}-${currentPage}`}
+            fallback={
+              <div className="space-y-4">
+                <div className="h-64 animate-pulse rounded-lg bg-zinc-200 dark:bg-zinc-800" />
+                <div className="h-64 animate-pulse rounded-lg bg-zinc-200 dark:bg-zinc-800" />
+              </div>
+            }
+          >
+            <PlantsList
+              search={search}
+              siteId={siteId}
+              categoryId={categoryId}
+              serialPrefixId={serialPrefixId}
+              currentPage={currentPage}
+              user={user}
+            />
+          </Suspense>
+        </div>
       </div>
-    </div>
+    </PlantSelectionProvider>
   );
 }
 
@@ -159,86 +161,40 @@ async function PlantsList({
   return (
     <>
       {/* Mobile Card Layout - Small screens */}
-      <div className="block md:hidden space-y-4">
-        {plants.map((plant) => {
-          const canEdit = isAdmin(user.role as 'ADMIN' | 'EDITOR' | 'VIEWER');
-          return (
-            <div key={plant.id} className="rounded-lg border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-              <div className="flex gap-4">
-                {plant.media[0] ? (
-                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-md relative">
-                    <Image
-                      src={plant.media[0].cloudinaryUrl}
-                      alt={plant.species}
-                      fill
-                      sizes="64px"
-                      className="object-cover"
-                    />
-                  </div>
-                ) : (
-                  <div className="h-16 w-16 shrink-0 rounded-md bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center">
-                    <svg className="h-8 w-8 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                )}
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50 truncate">
-                        {plant.species}
-                      </h3>
-                      <p className="text-sm text-zinc-600 dark:text-zinc-400 font-mono">
-                        {plant.plantId}
-                      </p>
-                      <div className="mt-1 flex items-center gap-4 text-sm">
-                        <span className="font-semibold text-emerald-700 dark:text-emerald-400">
-                          Zone {plant.zoneNumber}, Pit {plant.pitNumber}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="flex gap-1 ml-2 flex-shrink-0">
-                      <Link
-                        href={`/dashboard/plants/${plant.id}`}
-                        className="rounded-md bg-zinc-100 px-2 py-1 text-xs font-medium text-zinc-900 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-50 dark:hover:bg-zinc-700"
-                      >
-                        View
-                      </Link>
-                      {canEdit && (
-                        <>
-                          <Link
-                            href={`/dashboard/plants/${plant.id}/edit`}
-                            className="rounded-md bg-zinc-100 px-2 py-1 text-xs font-medium text-zinc-900 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-50 dark:hover:bg-zinc-700"
-                          >
-                            Edit
-                          </Link>
-                          <DeletePlantButton plantId={plant.id} />
-                        </>
-                      )}
-                    </div>
-                  </div>
-                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-                    <div>
-                      <span className="font-medium">Site:</span> <span className="text-zinc-600 dark:text-zinc-400">{plant.site.name}</span>
-                    </div>
-                    <div>
-                      <span className="font-medium">Category:</span> <span className="text-zinc-600 dark:text-zinc-400">{plant.category.name}</span>
-                    </div>
-                    <div>
-                      <span className="font-medium">Health:</span> <span className="text-zinc-600 dark:text-zinc-400">{plant.healthScore}/5</span>
-                    </div>
-                    <div>
-                      <span className="font-medium">Old Serial:</span> <span className="text-zinc-600 dark:text-zinc-400">{plant.oldSerialNumber || 'N/A'}</span>
-                    </div>
-                    <div className="col-span-2">
-                      <span className="font-medium">New Serial:</span> <span className="text-zinc-600 dark:text-zinc-400">{plant.newSerialNumber || 'N/A'}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+      <div className="block md:hidden">
+        {plants.length > 0 && (
+          <div className="mb-4 flex items-center gap-3 rounded-lg border border-zinc-200 bg-white p-3 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <SelectAllCheckbox plantIds={plants.map((p) => p.id)} />
+            <span className="text-sm font-medium text-zinc-900 dark:text-zinc-50">
+              Select All
+            </span>
+          </div>
+        )}
+        <div className="space-y-4">
+          {plants.map((plant) => {
+            const canEdit = isAdmin(user.role as 'ADMIN' | 'EDITOR' | 'VIEWER');
+            return (
+              <PlantListItem
+                key={plant.id}
+                plant={{
+                  id: plant.id,
+                  plantId: plant.plantId,
+                  species: plant.species,
+                  zoneNumber: plant.zoneNumber,
+                  pitNumber: plant.pitNumber,
+                  oldSerialNumber: plant.oldSerialNumber,
+                  newSerialNumber: plant.newSerialNumber,
+                  healthScore: plant.healthScore,
+                  site: plant.site,
+                  category: plant.category,
+                  media: plant.media,
+                }}
+                canEdit={canEdit}
+                layout="mobile"
+              />
+            );
+          })}
+        </div>
       </div>
 
       {/* Tablet Table Layout - Medium screens */}
@@ -247,6 +203,9 @@ async function PlantsList({
           <table className="w-full min-w-[700px]">
             <thead className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-800/50">
               <tr>
+                <th className="px-3 py-2 text-left">
+                  <SelectAllCheckbox plantIds={plants.map((p) => p.id)} />
+                </th>
                 <th className="px-3 py-2 text-left text-xs font-medium text-zinc-600 dark:text-zinc-400">
                   Image
                 </th>
@@ -280,6 +239,9 @@ async function PlantsList({
                 return (
                   <tr key={plant.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
                     <td className="px-3 py-2">
+                      <PlantListCheckbox plantId={plant.id} />
+                    </td>
+                    <td className="px-3 py-2">
                       {plant.media[0] ? (
                         <div className="h-10 w-10 overflow-hidden rounded-md relative">
                           <Image
@@ -302,7 +264,7 @@ async function PlantsList({
                               strokeLinecap="round"
                               strokeLinejoin="round"
                               strokeWidth={2}
-                              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-216l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
                             />
                           </svg>
                         </div>
@@ -361,6 +323,9 @@ async function PlantsList({
           <table className="w-full min-w-[800px]">
             <thead className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-800/50">
               <tr>
+                <th className="px-4 py-3 text-left">
+                  <SelectAllCheckbox plantIds={plants.map((p) => p.id)} />
+                </th>
                 <th className="px-4 py-3 text-left text-sm font-medium text-zinc-600 dark:text-zinc-400">
                   Image
                 </th>
@@ -402,6 +367,9 @@ async function PlantsList({
 
                 return (
                   <tr key={plant.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
+                    <td className="px-4 py-3">
+                      <PlantListCheckbox plantId={plant.id} />
+                    </td>
                     <td className="px-4 py-3">
                       {plant.media[0] ? (
                         <div className="h-12 w-12 overflow-hidden rounded-md relative">

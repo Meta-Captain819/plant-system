@@ -131,10 +131,6 @@ export async function buildPlantExcelBuffer(
     const buffer = await workbook.xlsx.writeBuffer();
     const duration = Date.now() - startTime;
 
-    console.log(
-      `[excel] Generated workbook: ${rows.length} rows, ${(buffer.byteLength / 1024).toFixed(2)} KB (${duration}ms)`,
-    );
-
     return Buffer.from(buffer);
   } catch (error) {
     console.error('[excel] Failed to build Excel workbook:', error);

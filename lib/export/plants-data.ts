@@ -1,5 +1,6 @@
 import 'server-only';
 import { prisma } from '@/lib/prisma';
+import type { Prisma } from '@/generated/prisma/client';
 import type { PlantExportRow } from './excel';
 
 const BATCH_SIZE = 500;
@@ -72,20 +73,71 @@ function toExportRow(plant: RawPlant): PlantExportRow {
 }
 
 export async function fetchAllPlantsForExport(): Promise<PlantExportRow[]> {
+  return fetchPlantsForExport({});
+}
+
+export async function getPlantExportCount(): Promise<number> {
+  return prisma.plant.count();
+}
+
+export interface PlantExportFilters {
+  search?: string;
+  siteId?: string;
+  categoryId?: string;
+  serialPrefixId?: string;
+  plantIds?: string[];
+}
+
+function buildWhereClause(filters: PlantExportFilters): Prisma.PlantWhereInput {
+  const where: Prisma.PlantWhereInput = {};
+
+  if (filters.plantIds && filters.plantIds.length > 0) {
+    where.id = { in: filters.plantIds };
+    return where;
+  }
+
+  if (filters.search) {
+    where.OR = [
+      { plantId: { contains: filters.search, mode: 'insensitive' } },
+      { species: { contains: filters.search, mode: 'insensitive' } },
+      { oldSerialNumber: { contains: filters.search, mode: 'insensitive' } },
+      { newSerialNumber: { contains: filters.search, mode: 'insensitive' } },
+    ];
+  }
+
+  if (filters.siteId) {
+    where.siteId = filters.siteId;
+  }
+
+  if (filters.categoryId) {
+    where.categoryId = filters.categoryId;
+  }
+
+  if (filters.serialPrefixId) {
+    where.serialPrefixId = filters.serialPrefixId;
+  }
+
+  return where;
+}
+
+export async function fetchPlantsForExport(
+  filters: PlantExportFilters = {},
+): Promise<PlantExportRow[]> {
   const startTime = Date.now();
   const rows: PlantExportRow[] = [];
+  const where = buildWhereClause(filters);
+
   let cursor: string | undefined;
   let batchCount = 0;
 
   try {
     while (true) {
       const batch = await prisma.plant.findMany({
+        where,
         select: PLANT_EXPORT_SELECT,
         orderBy: { createdAt: 'asc' },
         take: BATCH_SIZE,
-        ...(cursor
-          ? { skip: 1, cursor: { id: cursor } }
-          : {}),
+        ...(cursor ? { skip: 1, cursor: { id: cursor } } : {}),
       });
 
       if (batch.length === 0) break;
@@ -101,17 +153,15 @@ export async function fetchAllPlantsForExport(): Promise<PlantExportRow[]> {
     }
 
     const duration = Date.now() - startTime;
-    console.log(
-      `[plants-data] Fetched ${rows.length} plants in ${batchCount} batches (${duration}ms)`,
-    );
+    const filterDesc = filters.plantIds
+      ? `${filters.plantIds.length} selected plants`
+      : Object.keys(filters).length > 0
+      ? 'filtered plants'
+      : 'all plants';
 
     return rows;
   } catch (error) {
     console.error('[plants-data] Failed to fetch plants for export:', error);
     throw new Error('Failed to fetch plant data from database');
   }
-}
-
-export async function getPlantExportCount(): Promise<number> {
-  return prisma.plant.count();
 }
