@@ -5,7 +5,7 @@ import type { Site, Category, SerialPrefix } from '@/generated/prisma/client';
 
 type AIFieldName = 'species' | 'totalHeight' | 'clearTrunkHeight' | 'trunkDiameter' | 'canopyDiameter' |
   'healthScore' | 'vigor' | 'crownCondition' | 'pestDisease' | 'mechanicalDamage' |
-  'waterStress' | 'soilCondition' | 'riskRating' | 'hazards' | 'targets' | 'recommendedActions';
+  'waterStress' | 'soilCondition' | 'riskRating' | 'hazards' | 'targets' | 'recommendedActions' | 'status';
 
 type Props = {
   sites: Site[];
@@ -115,9 +115,24 @@ export function PlantFormFields({
           </div>
 
           <div>
-            <label htmlFor="oldSerialNumber" className={labelClass}>Old Serial Number</label>
-            <input type="text" id="oldSerialNumber" name="oldSerialNumber" placeholder="e.g., OLD-12345 (optional)" className={inputClass} />
-            <FieldError errors={fieldErrors} field="oldSerialNumber" />
+            <label htmlFor="verificationNumber" className={labelClass}>Verification Number</label>
+            <input type="text" id="verificationNumber" name="verificationNumber" placeholder="e.g., VN-12345 (optional)" className={inputClass} />
+            <FieldError errors={fieldErrors} field="verificationNumber" />
+          </div>
+
+          <div className="relative">
+            <label htmlFor="status" className={labelClass}>
+              Status<AIBadge show={isAIPopulated('status')} />
+            </label>
+            <select id="status" name="status" onFocus={() => clearAIIndicator('status')} className={getAIFieldClasses(isAIPopulated('status'), selectClass + ' pr-9')}>
+              <option value="">Select status (optional)</option>
+              <option value="Trenched">Trenched</option>
+              <option value="Insite">Insite</option>
+              <option value="Missing">Missing</option>
+              <option value="Transplanted">Transplanted</option>
+            </select>
+            <AIFieldIndicator show={isAIPopulated('status')} />
+            <FieldError errors={fieldErrors} field="status" />
           </div>
         </div>
       </section>

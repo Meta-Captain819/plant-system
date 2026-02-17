@@ -21,7 +21,7 @@ type Props = {
 const AI_FIELD_NAMES: Array<keyof AIResponse> = [
   'species', 'totalHeight', 'clearTrunkHeight', 'trunkDiameter', 'canopyDiameter',
   'healthScore', 'vigor', 'crownCondition', 'pestDisease', 'mechanicalDamage',
-  'waterStress', 'soilCondition', 'riskRating', 'hazards', 'targets', 'recommendedActions',
+  'waterStress', 'soilCondition', 'riskRating', 'hazards', 'targets', 'recommendedActions', 'status',
 ];
 
 export function PlantFormWithImages({ sites, categories, serialPrefixes }: Props) {

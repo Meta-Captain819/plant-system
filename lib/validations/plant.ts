@@ -6,7 +6,8 @@ export const plantSchema = z.object({
   pitNumber: z.string().min(1, 'Pit Number is required'),
   serialPrefixId: z.string().optional(),
   customSerialNumber: z.string().optional(),
-  oldSerialNumber: z.string().optional(),
+  verificationNumber: z.string().optional(),
+  status: z.enum(['Trenched', 'Insite', 'Missing', 'Transplanted']).optional(),
   siteId: z.string().min(1, 'Site is required'),
   categoryId: z.string().min(1, 'Category is required'),
   gps: z

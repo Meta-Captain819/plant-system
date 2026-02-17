@@ -51,7 +51,8 @@ export type PlantMinAggregateOutputType = {
   zoneNumber: string | null
   pitNumber: string | null
   newSerialNumber: string | null
-  oldSerialNumber: string | null
+  verificationNumber: string | null
+  status: string | null
   gps: string | null
   totalHeight: number | null
   clearTrunkHeight: number | null
@@ -86,7 +87,8 @@ export type PlantMaxAggregateOutputType = {
   zoneNumber: string | null
   pitNumber: string | null
   newSerialNumber: string | null
-  oldSerialNumber: string | null
+  verificationNumber: string | null
+  status: string | null
   gps: string | null
   totalHeight: number | null
   clearTrunkHeight: number | null
@@ -121,7 +123,8 @@ export type PlantCountAggregateOutputType = {
   zoneNumber: number
   pitNumber: number
   newSerialNumber: number
-  oldSerialNumber: number
+  verificationNumber: number
+  status: number
   gps: number
   totalHeight: number
   clearTrunkHeight: number
@@ -174,7 +177,8 @@ export type PlantMinAggregateInputType = {
   zoneNumber?: true
   pitNumber?: true
   newSerialNumber?: true
-  oldSerialNumber?: true
+  verificationNumber?: true
+  status?: true
   gps?: true
   totalHeight?: true
   clearTrunkHeight?: true
@@ -209,7 +213,8 @@ export type PlantMaxAggregateInputType = {
   zoneNumber?: true
   pitNumber?: true
   newSerialNumber?: true
-  oldSerialNumber?: true
+  verificationNumber?: true
+  status?: true
   gps?: true
   totalHeight?: true
   clearTrunkHeight?: true
@@ -244,7 +249,8 @@ export type PlantCountAggregateInputType = {
   zoneNumber?: true
   pitNumber?: true
   newSerialNumber?: true
-  oldSerialNumber?: true
+  verificationNumber?: true
+  status?: true
   gps?: true
   totalHeight?: true
   clearTrunkHeight?: true
@@ -366,7 +372,8 @@ export type PlantGroupByOutputType = {
   zoneNumber: string
   pitNumber: string
   newSerialNumber: string | null
-  oldSerialNumber: string | null
+  verificationNumber: string | null
+  status: string | null
   gps: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -424,7 +431,8 @@ export type PlantWhereInput = {
   zoneNumber?: Prisma.StringFilter<"Plant"> | string
   pitNumber?: Prisma.StringFilter<"Plant"> | string
   newSerialNumber?: Prisma.StringNullableFilter<"Plant"> | string | null
-  oldSerialNumber?: Prisma.StringNullableFilter<"Plant"> | string | null
+  verificationNumber?: Prisma.StringNullableFilter<"Plant"> | string | null
+  status?: Prisma.StringNullableFilter<"Plant"> | string | null
   gps?: Prisma.StringNullableFilter<"Plant"> | string | null
   totalHeight?: Prisma.FloatFilter<"Plant"> | number
   clearTrunkHeight?: Prisma.FloatFilter<"Plant"> | number
@@ -464,7 +472,8 @@ export type PlantOrderByWithRelationInput = {
   zoneNumber?: Prisma.SortOrder
   pitNumber?: Prisma.SortOrder
   newSerialNumber?: Prisma.SortOrderInput | Prisma.SortOrder
-  oldSerialNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  verificationNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrderInput | Prisma.SortOrder
   gps?: Prisma.SortOrderInput | Prisma.SortOrder
   totalHeight?: Prisma.SortOrder
   clearTrunkHeight?: Prisma.SortOrder
@@ -507,7 +516,8 @@ export type PlantWhereUniqueInput = Prisma.AtLeast<{
   zoneNumber?: Prisma.StringFilter<"Plant"> | string
   pitNumber?: Prisma.StringFilter<"Plant"> | string
   newSerialNumber?: Prisma.StringNullableFilter<"Plant"> | string | null
-  oldSerialNumber?: Prisma.StringNullableFilter<"Plant"> | string | null
+  verificationNumber?: Prisma.StringNullableFilter<"Plant"> | string | null
+  status?: Prisma.StringNullableFilter<"Plant"> | string | null
   gps?: Prisma.StringNullableFilter<"Plant"> | string | null
   totalHeight?: Prisma.FloatFilter<"Plant"> | number
   clearTrunkHeight?: Prisma.FloatFilter<"Plant"> | number
@@ -547,7 +557,8 @@ export type PlantOrderByWithAggregationInput = {
   zoneNumber?: Prisma.SortOrder
   pitNumber?: Prisma.SortOrder
   newSerialNumber?: Prisma.SortOrderInput | Prisma.SortOrder
-  oldSerialNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  verificationNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrderInput | Prisma.SortOrder
   gps?: Prisma.SortOrderInput | Prisma.SortOrder
   totalHeight?: Prisma.SortOrder
   clearTrunkHeight?: Prisma.SortOrder
@@ -590,7 +601,8 @@ export type PlantScalarWhereWithAggregatesInput = {
   zoneNumber?: Prisma.StringWithAggregatesFilter<"Plant"> | string
   pitNumber?: Prisma.StringWithAggregatesFilter<"Plant"> | string
   newSerialNumber?: Prisma.StringNullableWithAggregatesFilter<"Plant"> | string | null
-  oldSerialNumber?: Prisma.StringNullableWithAggregatesFilter<"Plant"> | string | null
+  verificationNumber?: Prisma.StringNullableWithAggregatesFilter<"Plant"> | string | null
+  status?: Prisma.StringNullableWithAggregatesFilter<"Plant"> | string | null
   gps?: Prisma.StringNullableWithAggregatesFilter<"Plant"> | string | null
   totalHeight?: Prisma.FloatWithAggregatesFilter<"Plant"> | number
   clearTrunkHeight?: Prisma.FloatWithAggregatesFilter<"Plant"> | number
@@ -625,7 +637,8 @@ export type PlantCreateInput = {
   zoneNumber?: string
   pitNumber?: string
   newSerialNumber?: string | null
-  oldSerialNumber?: string | null
+  verificationNumber?: string | null
+  status?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -661,7 +674,8 @@ export type PlantUncheckedCreateInput = {
   zoneNumber?: string
   pitNumber?: string
   newSerialNumber?: string | null
-  oldSerialNumber?: string | null
+  verificationNumber?: string | null
+  status?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -697,7 +711,8 @@ export type PlantUpdateInput = {
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
   newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -733,7 +748,8 @@ export type PlantUncheckedUpdateInput = {
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
   newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -769,7 +785,8 @@ export type PlantCreateManyInput = {
   zoneNumber?: string
   pitNumber?: string
   newSerialNumber?: string | null
-  oldSerialNumber?: string | null
+  verificationNumber?: string | null
+  status?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -804,7 +821,8 @@ export type PlantUpdateManyMutationInput = {
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
   newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -835,7 +853,8 @@ export type PlantUncheckedUpdateManyInput = {
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
   newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -880,7 +899,8 @@ export type PlantCountOrderByAggregateInput = {
   zoneNumber?: Prisma.SortOrder
   pitNumber?: Prisma.SortOrder
   newSerialNumber?: Prisma.SortOrder
-  oldSerialNumber?: Prisma.SortOrder
+  verificationNumber?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   gps?: Prisma.SortOrder
   totalHeight?: Prisma.SortOrder
   clearTrunkHeight?: Prisma.SortOrder
@@ -923,7 +943,8 @@ export type PlantMaxOrderByAggregateInput = {
   zoneNumber?: Prisma.SortOrder
   pitNumber?: Prisma.SortOrder
   newSerialNumber?: Prisma.SortOrder
-  oldSerialNumber?: Prisma.SortOrder
+  verificationNumber?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   gps?: Prisma.SortOrder
   totalHeight?: Prisma.SortOrder
   clearTrunkHeight?: Prisma.SortOrder
@@ -958,7 +979,8 @@ export type PlantMinOrderByAggregateInput = {
   zoneNumber?: Prisma.SortOrder
   pitNumber?: Prisma.SortOrder
   newSerialNumber?: Prisma.SortOrder
-  oldSerialNumber?: Prisma.SortOrder
+  verificationNumber?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   gps?: Prisma.SortOrder
   totalHeight?: Prisma.SortOrder
   clearTrunkHeight?: Prisma.SortOrder
@@ -1196,7 +1218,8 @@ export type PlantCreateWithoutCreatedByInput = {
   zoneNumber?: string
   pitNumber?: string
   newSerialNumber?: string | null
-  oldSerialNumber?: string | null
+  verificationNumber?: string | null
+  status?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1231,7 +1254,8 @@ export type PlantUncheckedCreateWithoutCreatedByInput = {
   zoneNumber?: string
   pitNumber?: string
   newSerialNumber?: string | null
-  oldSerialNumber?: string | null
+  verificationNumber?: string | null
+  status?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1295,7 +1319,8 @@ export type PlantScalarWhereInput = {
   zoneNumber?: Prisma.StringFilter<"Plant"> | string
   pitNumber?: Prisma.StringFilter<"Plant"> | string
   newSerialNumber?: Prisma.StringNullableFilter<"Plant"> | string | null
-  oldSerialNumber?: Prisma.StringNullableFilter<"Plant"> | string | null
+  verificationNumber?: Prisma.StringNullableFilter<"Plant"> | string | null
+  status?: Prisma.StringNullableFilter<"Plant"> | string | null
   gps?: Prisma.StringNullableFilter<"Plant"> | string | null
   totalHeight?: Prisma.FloatFilter<"Plant"> | number
   clearTrunkHeight?: Prisma.FloatFilter<"Plant"> | number
@@ -1330,7 +1355,8 @@ export type PlantCreateWithoutSiteInput = {
   zoneNumber?: string
   pitNumber?: string
   newSerialNumber?: string | null
-  oldSerialNumber?: string | null
+  verificationNumber?: string | null
+  status?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1365,7 +1391,8 @@ export type PlantUncheckedCreateWithoutSiteInput = {
   zoneNumber?: string
   pitNumber?: string
   newSerialNumber?: string | null
-  oldSerialNumber?: string | null
+  verificationNumber?: string | null
+  status?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1426,7 +1453,8 @@ export type PlantCreateWithoutCategoryInput = {
   zoneNumber?: string
   pitNumber?: string
   newSerialNumber?: string | null
-  oldSerialNumber?: string | null
+  verificationNumber?: string | null
+  status?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1461,7 +1489,8 @@ export type PlantUncheckedCreateWithoutCategoryInput = {
   zoneNumber?: string
   pitNumber?: string
   newSerialNumber?: string | null
-  oldSerialNumber?: string | null
+  verificationNumber?: string | null
+  status?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1522,7 +1551,8 @@ export type PlantCreateWithoutSerialPrefixInput = {
   zoneNumber?: string
   pitNumber?: string
   newSerialNumber?: string | null
-  oldSerialNumber?: string | null
+  verificationNumber?: string | null
+  status?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1557,7 +1587,8 @@ export type PlantUncheckedCreateWithoutSerialPrefixInput = {
   zoneNumber?: string
   pitNumber?: string
   newSerialNumber?: string | null
-  oldSerialNumber?: string | null
+  verificationNumber?: string | null
+  status?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1618,7 +1649,8 @@ export type PlantCreateWithoutMediaInput = {
   zoneNumber?: string
   pitNumber?: string
   newSerialNumber?: string | null
-  oldSerialNumber?: string | null
+  verificationNumber?: string | null
+  status?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1653,7 +1685,8 @@ export type PlantUncheckedCreateWithoutMediaInput = {
   zoneNumber?: string
   pitNumber?: string
   newSerialNumber?: string | null
-  oldSerialNumber?: string | null
+  verificationNumber?: string | null
+  status?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1704,7 +1737,8 @@ export type PlantUpdateWithoutMediaInput = {
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
   newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1739,7 +1773,8 @@ export type PlantUncheckedUpdateWithoutMediaInput = {
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
   newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1774,7 +1809,8 @@ export type PlantCreateManyCreatedByInput = {
   zoneNumber?: string
   pitNumber?: string
   newSerialNumber?: string | null
-  oldSerialNumber?: string | null
+  verificationNumber?: string | null
+  status?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1808,7 +1844,8 @@ export type PlantUpdateWithoutCreatedByInput = {
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
   newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1843,7 +1880,8 @@ export type PlantUncheckedUpdateWithoutCreatedByInput = {
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
   newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1878,7 +1916,8 @@ export type PlantUncheckedUpdateManyWithoutCreatedByInput = {
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
   newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1912,7 +1951,8 @@ export type PlantCreateManySiteInput = {
   zoneNumber?: string
   pitNumber?: string
   newSerialNumber?: string | null
-  oldSerialNumber?: string | null
+  verificationNumber?: string | null
+  status?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -1946,7 +1986,8 @@ export type PlantUpdateWithoutSiteInput = {
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
   newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1981,7 +2022,8 @@ export type PlantUncheckedUpdateWithoutSiteInput = {
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
   newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -2016,7 +2058,8 @@ export type PlantUncheckedUpdateManyWithoutSiteInput = {
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
   newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -2050,7 +2093,8 @@ export type PlantCreateManyCategoryInput = {
   zoneNumber?: string
   pitNumber?: string
   newSerialNumber?: string | null
-  oldSerialNumber?: string | null
+  verificationNumber?: string | null
+  status?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -2084,7 +2128,8 @@ export type PlantUpdateWithoutCategoryInput = {
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
   newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -2119,7 +2164,8 @@ export type PlantUncheckedUpdateWithoutCategoryInput = {
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
   newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -2154,7 +2200,8 @@ export type PlantUncheckedUpdateManyWithoutCategoryInput = {
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
   newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -2188,7 +2235,8 @@ export type PlantCreateManySerialPrefixInput = {
   zoneNumber?: string
   pitNumber?: string
   newSerialNumber?: string | null
-  oldSerialNumber?: string | null
+  verificationNumber?: string | null
+  status?: string | null
   gps?: string | null
   totalHeight: number
   clearTrunkHeight: number
@@ -2222,7 +2270,8 @@ export type PlantUpdateWithoutSerialPrefixInput = {
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
   newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -2257,7 +2306,8 @@ export type PlantUncheckedUpdateWithoutSerialPrefixInput = {
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
   newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -2292,7 +2342,8 @@ export type PlantUncheckedUpdateManyWithoutSerialPrefixInput = {
   zoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   pitNumber?: Prisma.StringFieldUpdateOperationsInput | string
   newSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  oldSerialNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gps?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalHeight?: Prisma.FloatFieldUpdateOperationsInput | number
   clearTrunkHeight?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -2357,7 +2408,8 @@ export type PlantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   zoneNumber?: boolean
   pitNumber?: boolean
   newSerialNumber?: boolean
-  oldSerialNumber?: boolean
+  verificationNumber?: boolean
+  status?: boolean
   gps?: boolean
   totalHeight?: boolean
   clearTrunkHeight?: boolean
@@ -2398,7 +2450,8 @@ export type PlantSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   zoneNumber?: boolean
   pitNumber?: boolean
   newSerialNumber?: boolean
-  oldSerialNumber?: boolean
+  verificationNumber?: boolean
+  status?: boolean
   gps?: boolean
   totalHeight?: boolean
   clearTrunkHeight?: boolean
@@ -2437,7 +2490,8 @@ export type PlantSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   zoneNumber?: boolean
   pitNumber?: boolean
   newSerialNumber?: boolean
-  oldSerialNumber?: boolean
+  verificationNumber?: boolean
+  status?: boolean
   gps?: boolean
   totalHeight?: boolean
   clearTrunkHeight?: boolean
@@ -2476,7 +2530,8 @@ export type PlantSelectScalar = {
   zoneNumber?: boolean
   pitNumber?: boolean
   newSerialNumber?: boolean
-  oldSerialNumber?: boolean
+  verificationNumber?: boolean
+  status?: boolean
   gps?: boolean
   totalHeight?: boolean
   clearTrunkHeight?: boolean
@@ -2502,7 +2557,7 @@ export type PlantSelectScalar = {
   createdByUserId?: boolean
 }
 
-export type PlantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "plantId" | "createdAt" | "updatedAt" | "species" | "zoneNumber" | "pitNumber" | "newSerialNumber" | "oldSerialNumber" | "gps" | "totalHeight" | "clearTrunkHeight" | "trunkDiameter" | "canopyDiameter" | "healthScore" | "vigor" | "crownCondition" | "pestDisease" | "mechanicalDamage" | "waterStress" | "soilCondition" | "riskRating" | "hazards" | "targets" | "immediateAction" | "recommendedActions" | "lastInspection" | "nextInspectionDue" | "siteId" | "categoryId" | "serialPrefixId" | "createdByUserId", ExtArgs["result"]["plant"]>
+export type PlantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "plantId" | "createdAt" | "updatedAt" | "species" | "zoneNumber" | "pitNumber" | "newSerialNumber" | "verificationNumber" | "status" | "gps" | "totalHeight" | "clearTrunkHeight" | "trunkDiameter" | "canopyDiameter" | "healthScore" | "vigor" | "crownCondition" | "pestDisease" | "mechanicalDamage" | "waterStress" | "soilCondition" | "riskRating" | "hazards" | "targets" | "immediateAction" | "recommendedActions" | "lastInspection" | "nextInspectionDue" | "siteId" | "categoryId" | "serialPrefixId" | "createdByUserId", ExtArgs["result"]["plant"]>
 export type PlantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   site?: boolean | Prisma.SiteDefaultArgs<ExtArgs>
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
@@ -2542,7 +2597,8 @@ export type $PlantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     zoneNumber: string
     pitNumber: string
     newSerialNumber: string | null
-    oldSerialNumber: string | null
+    verificationNumber: string | null
+    status: string | null
     gps: string | null
     totalHeight: number
     clearTrunkHeight: number
@@ -3002,7 +3058,8 @@ export interface PlantFieldRefs {
   readonly zoneNumber: Prisma.FieldRef<"Plant", 'String'>
   readonly pitNumber: Prisma.FieldRef<"Plant", 'String'>
   readonly newSerialNumber: Prisma.FieldRef<"Plant", 'String'>
-  readonly oldSerialNumber: Prisma.FieldRef<"Plant", 'String'>
+  readonly verificationNumber: Prisma.FieldRef<"Plant", 'String'>
+  readonly status: Prisma.FieldRef<"Plant", 'String'>
   readonly gps: Prisma.FieldRef<"Plant", 'String'>
   readonly totalHeight: Prisma.FieldRef<"Plant", 'Float'>
   readonly clearTrunkHeight: Prisma.FieldRef<"Plant", 'Float'>

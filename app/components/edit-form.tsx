@@ -220,22 +220,48 @@ export function EditPlantForm({ plant, sites, categories, serialPrefixes }: Prop
 
           <div>
             <label
-              htmlFor="oldSerialNumber"
+              htmlFor="verificationNumber"
               className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
             >
-              Old Serial Number
+              Verification Number
             </label>
             <input
               type="text"
-              id="oldSerialNumber"
-              name="oldSerialNumber"
-              defaultValue={plant.oldSerialNumber || ''}
-              placeholder="e.g., OLD-12345 (optional)"
+              id="verificationNumber"
+              name="verificationNumber"
+              defaultValue={plant.verificationNumber || ''}
+              placeholder="e.g., VN-12345 (optional)"
               className="mt-1 block w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-zinc-900 placeholder-zinc-400 focus:border-zinc-500 focus:outline-none focus:ring-1 focus:ring-zinc-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-50 dark:placeholder-zinc-500"
             />
-            {state?.errors?.oldSerialNumber && (
+            {state?.errors?.verificationNumber && (
               <p className="mt-1 text-sm text-red-600 dark:text-red-400">
-                {state.errors.oldSerialNumber[0]}
+                {state.errors.verificationNumber[0]}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="status"
+              className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
+            >
+              Status
+            </label>
+            <select
+              id="status"
+              name="status"
+              defaultValue={plant.status || ''}
+              className="mt-1 block w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-zinc-900 focus:border-zinc-500 focus:outline-none focus:ring-1 focus:ring-zinc-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-50"
+            >
+              <option value="">Select status (optional)</option>
+              <option value="Trenched">Trenched</option>
+              <option value="Insite">Insite</option>
+              <option value="Missing">Missing</option>
+              <option value="Transplanted">Transplanted</option>
+            </select>
+            {state?.errors?.status && (
+              <p className="mt-1 text-sm text-red-600 dark:text-red-400">
+                {state.errors.status[0]}
               </p>
             )}
           </div>

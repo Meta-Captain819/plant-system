@@ -120,9 +120,10 @@ model Plant {
   species          String
   zoneNumber       String   @default("N/A")
   pitNumber        String   @default("N/A")
-  newSerialNumber  String?
-  oldSerialNumber  String?
-  gps              String?
+  newSerialNumber    String?
+  verificationNumber String?
+  status             String?
+  gps                String?
   totalHeight      Float
   clearTrunkHeight Float
   trunkDiameter    Float

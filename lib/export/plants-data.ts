@@ -12,7 +12,8 @@ const PLANT_EXPORT_SELECT = {
   zoneNumber: true,
   pitNumber: true,
   newSerialNumber: true,
-  oldSerialNumber: true,
+  verificationNumber: true,
+  status: true,
   gps: true,
   totalHeight: true,
   clearTrunkHeight: true,
@@ -49,7 +50,8 @@ function toExportRow(plant: RawPlant): PlantExportRow {
     zoneNumber: plant.zoneNumber,
     pitNumber: plant.pitNumber,
     newSerialNumber: plant.newSerialNumber,
-    oldSerialNumber: plant.oldSerialNumber,
+    verificationNumber: plant.verificationNumber,
+    status: plant.status,
     gps: plant.gps,
     totalHeight: plant.totalHeight,
     clearTrunkHeight: plant.clearTrunkHeight,
@@ -100,7 +102,7 @@ function buildWhereClause(filters: PlantExportFilters): Prisma.PlantWhereInput {
     where.OR = [
       { plantId: { contains: filters.search, mode: 'insensitive' } },
       { species: { contains: filters.search, mode: 'insensitive' } },
-      { oldSerialNumber: { contains: filters.search, mode: 'insensitive' } },
+      { verificationNumber: { contains: filters.search, mode: 'insensitive' } },
       { newSerialNumber: { contains: filters.search, mode: 'insensitive' } },
     ];
   }

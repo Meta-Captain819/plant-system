@@ -12,7 +12,7 @@ interface PlantListItemProps {
     species: string;
     zoneNumber: string;
     pitNumber: string;
-    oldSerialNumber: string | null;
+    verificationNumber: string | null;
     newSerialNumber: string | null;
     healthScore: number;
     site: { name: string };
@@ -102,7 +102,7 @@ export function PlantListItem({ plant, canEdit, layout }: PlantListItemProps) {
                 <span className="font-medium">Health:</span> <span className="text-zinc-600 dark:text-zinc-400">{plant.healthScore}/5</span>
               </div>
               <div>
-                <span className="font-medium">Old Serial:</span> <span className="text-zinc-600 dark:text-zinc-400">{plant.oldSerialNumber || 'N/A'}</span>
+                <span className="font-medium">Verification No:</span> <span className="text-zinc-600 dark:text-zinc-400">{plant.verificationNumber || 'N/A'}</span>
               </div>
               <div className="col-span-2">
                 <span className="font-medium">New Serial:</span> <span className="text-zinc-600 dark:text-zinc-400">{plant.newSerialNumber || 'N/A'}</span>

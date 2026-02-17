@@ -2,8 +2,9 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
-import { requireAuth, canModifyResource } from '@/lib/rbac';
+import { requireAuth, canModifyResource, canBulkEdit } from '@/lib/rbac';
 import { plantSchema } from '@/lib/validations/plant';
 import type { PlantFormState } from '@/types/plants';
 
@@ -36,11 +37,14 @@ export async function createPlant(
 
   const rawData = {
     species: formData.get('species'),
+    zoneNumber: formData.get('zoneNumber'),
+    pitNumber: formData.get('pitNumber'),
     siteId: formData.get('siteId'),
     categoryId: formData.get('categoryId'),
     serialPrefixId: formData.get('serialPrefixId') || undefined,
     customSerialNumber: formData.get('customSerialNumber') || undefined,
-    oldSerialNumber: formData.get('oldSerialNumber') || undefined,
+    verificationNumber: formData.get('verificationNumber') || undefined,
+    status: formData.get('status') || undefined,
     gps: formData.get('gps'),
     totalHeight: formData.get('totalHeight'),
     clearTrunkHeight: formData.get('clearTrunkHeight'),
@@ -131,7 +135,8 @@ export async function createPlant(
         zoneNumber: parsed.data.zoneNumber,
         pitNumber: parsed.data.pitNumber,
         newSerialNumber,
-        oldSerialNumber: parsed.data.oldSerialNumber?.trim() || null,
+        verificationNumber: parsed.data.verificationNumber?.trim() || null,
+        status: parsed.data.status || null,
         serialPrefixId,
         siteId: parsed.data.siteId,
         categoryId: parsed.data.categoryId,
@@ -180,7 +185,8 @@ export async function updatePlant(
     pitNumber: formData.get('pitNumber'),
     serialPrefixId: formData.get('serialPrefixId') || undefined,
     customSerialNumber: formData.get('customSerialNumber') || undefined,
-    oldSerialNumber: formData.get('oldSerialNumber') || undefined,
+    verificationNumber: formData.get('verificationNumber') || undefined,
+    status: formData.get('status') || undefined,
     siteId: formData.get('siteId'),
     categoryId: formData.get('categoryId'),
     gps: formData.get('gps'),
@@ -293,7 +299,8 @@ export async function updatePlant(
         zoneNumber: parsed.data.zoneNumber,
         pitNumber: parsed.data.pitNumber,
         newSerialNumber: newSerialNumberToUpdate,
-        oldSerialNumber: parsed.data.oldSerialNumber?.trim() || null,
+        verificationNumber: parsed.data.verificationNumber?.trim() || null,
+        status: parsed.data.status || null,
         serialPrefixId: serialPrefixIdToUpdate,
         siteId: parsed.data.siteId,
         categoryId: parsed.data.categoryId,
@@ -371,5 +378,83 @@ export async function deletePlant(plantId: string): Promise<{ error?: string }> 
   } catch (error) {
     console.error('Delete plant error:', error);
     return { error: 'Failed to delete plant' };
+  }
+}
+
+// ── Bulk Edit ────────────────────────────────────────────────────────────
+
+/** Per-field Zod validators for bulk update (reuses plantSchema enums). */
+const bulkFieldValidators: Record<string, z.ZodType> = {
+  species: z.string().min(2, 'Species must be at least 2 characters'),
+  zoneNumber: z.string().min(1, 'Zone Number is required'),
+  pitNumber: z.string().min(1, 'Pit Number is required'),
+  verificationNumber: z.string().optional(),
+  status: z.enum(['Trenched', 'Insite', 'Missing', 'Transplanted']),
+  siteId: z.string().min(1, 'Site is required'),
+  categoryId: z.string().min(1, 'Category is required'),
+  gps: z.string().optional(),
+  totalHeight: z.coerce.number().min(0, 'Must be positive'),
+  clearTrunkHeight: z.coerce.number().min(0, 'Must be positive'),
+  trunkDiameter: z.coerce.number().min(0, 'Must be positive'),
+  canopyDiameter: z.coerce.number().min(0, 'Must be positive'),
+  healthScore: z.coerce.number().int().min(1).max(5, 'Must be 1-5'),
+  vigor: z.enum(['Low', 'Medium', 'High']),
+  crownCondition: z.enum(['Poor', 'Fair', 'Good', 'Excellent']),
+  pestDisease: z.enum(['None', 'Suspected', 'Confirmed']),
+  mechanicalDamage: z.enum(['None', 'Minor', 'Moderate', 'Severe']),
+  waterStress: z.enum(['None', 'Mild', 'Moderate', 'Severe']),
+  soilCondition: z.enum(['Good', 'Compacted', 'Poor', 'Waterlogged']),
+  riskRating: z.enum(['None', 'Low', 'Medium', 'High', 'Critical']),
+  hazards: z.string().min(1, 'Required'),
+  targets: z.string().min(1, 'Required'),
+  immediateAction: z.coerce.boolean(),
+  recommendedActions: z.string().min(1, 'Required'),
+  lastInspection: z.coerce.date(),
+  nextInspectionDue: z.coerce.date(),
+};
+
+export type BulkUpdateResult = {
+  success: boolean;
+  updated: number;
+  error?: string;
+};
+
+export async function bulkUpdatePlants(
+  plantIds: string[],
+  field: string,
+  value: string,
+): Promise<BulkUpdateResult> {
+  const user = await requireAuth();
+
+  if (!canBulkEdit(user.role)) {
+    return { success: false, updated: 0, error: 'You do not have permission to bulk edit plants' };
+  }
+
+  if (!plantIds.length) {
+    return { success: false, updated: 0, error: 'No plants selected' };
+  }
+
+  const validator = bulkFieldValidators[field];
+  if (!validator) {
+    return { success: false, updated: 0, error: `Field "${field}" is not editable` };
+  }
+
+  const parsed = validator.safeParse(value);
+  if (!parsed.success) {
+    const msg = parsed.error.issues.map((i) => i.message).join(', ');
+    return { success: false, updated: 0, error: msg };
+  }
+
+  try {
+    const result = await prisma.plant.updateMany({
+      where: { id: { in: plantIds } },
+      data: { [field]: parsed.data },
+    });
+
+    revalidatePath('/dashboard/plants');
+    return { success: true, updated: result.count };
+  } catch (error) {
+    console.error('Bulk update error:', error);
+    return { success: false, updated: 0, error: 'Failed to update plants' };
   }
 }

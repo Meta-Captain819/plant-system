@@ -163,10 +163,16 @@ export async function GET(
               <Text style={styles.value}>{plant.newSerialNumber}</Text>
             </View>
           )}
-          {plant.oldSerialNumber && (
+          {plant.verificationNumber && (
             <View style={styles.row}>
-              <Text style={styles.label}>Old Serial Number:</Text>
-              <Text style={styles.value}>{plant.oldSerialNumber}</Text>
+              <Text style={styles.label}>Verification Number:</Text>
+              <Text style={styles.value}>{plant.verificationNumber}</Text>
+            </View>
+          )}
+          {plant.status && (
+            <View style={styles.row}>
+              <Text style={styles.label}>Status:</Text>
+              <Text style={styles.value}>{plant.status}</Text>
             </View>
           )}
           <View style={styles.row}>

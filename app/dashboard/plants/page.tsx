@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
-import { requireAuth, isAdmin } from '@/lib/rbac';
+import { requireAuth, isAdmin, canBulkEdit } from '@/lib/rbac';
 import { DeletePlantButton } from '../../components/delete-button';
 import { PlantFilters } from '../../components/plant-filters';
 import { Pagination } from '../../components/pagination';
@@ -46,7 +46,12 @@ export default async function PlantsPage(props: { searchParams: SearchParams }) 
     <PlantSelectionProvider>
       <div className="min-h-screen bg-zinc-50 dark:bg-black">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <PlantsPageHeader isAdmin={isAdmin(user.role)} />
+          <PlantsPageHeader
+            isAdmin={isAdmin(user.role)}
+            canBulkEdit={canBulkEdit(user.role)}
+            sites={sites}
+            categories={categories}
+          />
 
           <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -108,7 +113,7 @@ async function PlantsList({
     where.OR = [
       { plantId: { contains: search, mode: 'insensitive' } },
       { species: { contains: search, mode: 'insensitive' } },
-      { oldSerialNumber: { contains: search, mode: 'insensitive' } },
+      { verificationNumber: { contains: search, mode: 'insensitive' } },
       { newSerialNumber: { contains: search, mode: 'insensitive' } },
     ];
   }
@@ -182,7 +187,7 @@ async function PlantsList({
                   species: plant.species,
                   zoneNumber: plant.zoneNumber,
                   pitNumber: plant.pitNumber,
-                  oldSerialNumber: plant.oldSerialNumber,
+                  verificationNumber: plant.verificationNumber,
                   newSerialNumber: plant.newSerialNumber,
                   healthScore: plant.healthScore,
                   site: plant.site,
@@ -222,7 +227,7 @@ async function PlantsList({
                   Site
                 </th>
                 <th className="px-3 py-2 text-left text-xs font-medium text-zinc-600 dark:text-zinc-400">
-                  Old Serial
+                  Verification No.
                 </th>
                 <th className="px-3 py-2 text-left text-xs font-medium text-zinc-600 dark:text-zinc-400">
                   New Serial
@@ -283,7 +288,7 @@ async function PlantsList({
                       {plant.site.name}
                     </td>
                     <td className="px-3 py-2 text-xs text-zinc-600 dark:text-zinc-400 max-w-[100px] truncate">
-                      {plant.oldSerialNumber || 'N/A'}
+                      {plant.verificationNumber || 'N/A'}
                     </td>
                     <td className="px-3 py-2 text-xs text-zinc-600 dark:text-zinc-400 max-w-[100px] truncate">
                       {plant.newSerialNumber || 'N/A'}
@@ -351,7 +356,7 @@ async function PlantsList({
                   Health
                 </th>
                 <th className="px-4 py-3 text-left text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                  Old Serial No.
+                  Verification No.
                 </th>
                 <th className="px-4 py-3 text-left text-sm font-medium text-zinc-600 dark:text-zinc-400">
                   New Serial No.
@@ -421,7 +426,7 @@ async function PlantsList({
                       {plant.healthScore}/5
                     </td>
                     <td className="px-4 py-3 text-sm text-zinc-600 dark:text-zinc-400">
-                      {plant.oldSerialNumber || 'N/A'}
+                      {plant.verificationNumber || 'N/A'}
                     </td>
                     <td className="px-4 py-3 text-sm text-zinc-600 dark:text-zinc-400">
                       {plant.newSerialNumber || 'N/A'}

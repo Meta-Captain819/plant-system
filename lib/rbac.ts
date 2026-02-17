@@ -41,3 +41,7 @@ export function canModifyResource(userRole: Role, resourceOwnerId: string, userI
   // Only admins can modify resources, editors cannot modify anything
   return isAdmin(userRole);
 }
+
+export function canBulkEdit(userRole: Role): boolean {
+  return isAdmin(userRole) || isEditor(userRole);
+}

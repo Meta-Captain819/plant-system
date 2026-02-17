@@ -9,6 +9,7 @@ const mechanicalDamageEnum = z.enum(['None', 'Minor', 'Moderate', 'Severe']).nul
 const waterStressEnum = z.enum(['None', 'Mild', 'Moderate', 'Severe']).nullable();
 const soilConditionEnum = z.enum(['Good', 'Compacted', 'Poor', 'Waterlogged']).nullable();
 const riskRatingEnum = z.enum(['None', 'Low', 'Medium', 'High', 'Critical']).nullable();
+const plantStatusEnum = z.enum(['Trenched', 'Insite', 'Missing', 'Transplanted']).nullable();
 
 const positiveNumberOrNull = z.number().min(0).nullable();
 
@@ -41,6 +42,9 @@ export const aiResponseSchema = z.object({
   hazards: z.string().nullable(),
   targets: z.string().nullable(),
   recommendedActions: z.string().nullable(),
+  
+  // Plant status
+  status: plantStatusEnum,
 }).strict(); 
 
 

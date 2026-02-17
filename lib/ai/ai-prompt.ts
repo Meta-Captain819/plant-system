@@ -13,6 +13,7 @@ CRITICAL REQUIREMENTS:
 - Assess health conditions using professional arboricultural standards only for actual plants
 - Identify actual hazards and targets based on arboricultural best practices
 - Provide specific, actionable recommendations based on observed conditions
+- Classify the plant status as one of: "Trenched", "Insite", "Missing", "Transplanted" based on visual evidence. Set to null if status cannot be determined visually.
 
 Analyze all visible plant characteristics and provide your professional arboricultural assessment. If no plant is detectable, clearly indicate this by setting species to "not-found".`;
 }

@@ -9,7 +9,8 @@ export interface PlantExportRow {
   zoneNumber: string;
   pitNumber: string;
   newSerialNumber: string | null;
-  oldSerialNumber: string | null;
+  verificationNumber: string | null;
+  status: string | null;
   gps: string | null;
   totalHeight: number;
   clearTrunkHeight: number;
@@ -46,7 +47,8 @@ const COLUMNS: ColumnDef[] = [
   { header: 'Zone Number', key: 'zoneNumber', width: 14 },
   { header: 'Pit Number', key: 'pitNumber', width: 14 },
   { header: 'New Serial #', key: 'newSerialNumber', width: 18 },
-  { header: 'Old Serial #', key: 'oldSerialNumber', width: 18 },
+  { header: 'Verification #', key: 'verificationNumber', width: 18 },
+  { header: 'Status', key: 'status', width: 14 },
   { header: 'GPS', key: 'gps', width: 22 },
   { header: 'Total Height (m)', key: 'totalHeight', width: 16 },
   { header: 'Trunk Height (m)', key: 'clearTrunkHeight', width: 16 },

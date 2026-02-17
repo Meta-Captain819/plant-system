@@ -178,13 +178,23 @@ export default async function PlantDetailPage({ params }: Props) {
                     </dd>
                   </div>
                 )}
-                {plant.oldSerialNumber && (
+                {plant.verificationNumber && (
                   <div>
                     <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
-                      Old Serial Number
+                      Verification Number
                     </dt>
                     <dd className="mt-1 font-mono text-zinc-900 dark:text-zinc-50">
-                      {plant.oldSerialNumber}
+                      {plant.verificationNumber}
+                    </dd>
+                  </div>
+                )}
+                {plant.status && (
+                  <div>
+                    <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                      Status
+                    </dt>
+                    <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                      {plant.status}
                     </dd>
                   </div>
                 )}

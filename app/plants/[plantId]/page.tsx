@@ -15,12 +15,12 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { plantId } = await params;
 
-  // Search across plantId, oldSerialNumber, and newSerialNumber
+  // Search across plantId, verificationNumber, and newSerialNumber
   const plant = await prisma.plant.findFirst({
     where: {
       OR: [
         { plantId },
-        { oldSerialNumber: plantId },
+        { verificationNumber: plantId },
         { newSerialNumber: plantId },
       ],
     },
@@ -47,12 +47,12 @@ export default async function PublicPlantPage({ params }: Props) {
   const { plantId } = await params;
   const session = await getServerSession(authOptions);
 
-  // Search across plantId, oldSerialNumber, and newSerialNumber
+  // Search across plantId, verificationNumber, and newSerialNumber
   const plant = await prisma.plant.findFirst({
     where: {
       OR: [
         { plantId },
-        { oldSerialNumber: plantId },
+        { verificationNumber: plantId },
         { newSerialNumber: plantId },
       ],
     },
@@ -197,13 +197,23 @@ export default async function PublicPlantPage({ params }: Props) {
                     </dd>
                   </div>
                 )}
-                {plant.oldSerialNumber && (
+                {plant.verificationNumber && (
                   <div>
                     <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
-                      Old Serial Number
+                      Verification Number
                     </dt>
                     <dd className="mt-1 font-mono text-zinc-900 dark:text-zinc-50">
-                      {plant.oldSerialNumber}
+                      {plant.verificationNumber}
+                    </dd>
+                  </div>
+                )}
+                {plant.status && (
+                  <div>
+                    <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                      Status
+                    </dt>
+                    <dd className="mt-1 text-zinc-900 dark:text-zinc-50">
+                      {plant.status}
                     </dd>
                   </div>
                 )}
