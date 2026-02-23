@@ -64,8 +64,8 @@ export async function GET(
   const footerSvg = `
     <svg width="${qrSize}" height="${footerHeight}" xmlns="http://www.w3.org/2000/svg">
       <rect width="100%" height="100%" fill="white" />
-      <text x="20" y="36" fill="#18181b" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace">V: ${escapedVerificationNumber}</text>
-      <text x="20" y="72" fill="#18181b" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace">NS: ${escapedNewSerialNumber}</text>
+      <text x="20" y="36" fill="#18181b" font-size="26" font-family="monospace">V: ${escapedVerificationNumber}</text>
+      <text x="20" y="72" fill="#18181b" font-size="26" font-family="monospace">NS: ${escapedNewSerialNumber}</text>
     </svg>
   `;
 
