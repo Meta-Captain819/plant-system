@@ -1,8 +1,9 @@
 import { notFound } from 'next/navigation';
+import { headers } from 'next/headers';
 import { prisma } from '@/lib/prisma';
 import { requireAuth, isAdmin } from '@/lib/rbac';
-import Image from 'next/image';
 import { ImageGallery } from '@/app/components/image-gallery';
+import { DownloadableQR } from '@/app/components/downloadable-qr';
 import Link from 'next/link';
 
 type Props = {
@@ -31,18 +32,22 @@ export default async function PlantDetailPage({ params }: Props) {
 
   const canEdit = isAdmin(user.role);
 
+  const headersList = await headers();
+  const host = headersList.get('host') || 'localhost:3000';
+  const protocol = headersList.get('x-forwarded-proto') || 'http';
+  const plantUrl = `${protocol}://${host}/plants/${plant.plantId}`;
+
   return (
     <div className="relative min-h-screen bg-linear-to-br from-emerald-50 via-white to-teal-50 py-12 dark:from-zinc-950 dark:via-black dark:to-emerald-950">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* QR Code in Top Right Corner */}
-        <div className="absolute right-4 top-4 rounded-xl border-2 border-emerald-200 bg-white p-3 shadow-lg dark:border-emerald-900 dark:bg-zinc-900 sm:right-8 sm:top-8">
-          <div className="h-20 w-20 relative sm:h-32 sm:w-32">
-            <Image src={`/api/plants/${plant.plantId}/qr`} alt={`QR code for ${plant.plantId}`} fill sizes="(max-width: 640px) 80px, 128px" className="object-contain" />
-          </div>
-          <div className="mt-2 space-y-0.5 text-[10px] leading-tight text-zinc-700 dark:text-zinc-300 sm:text-xs">
-            <p className="font-mono">V: {plant.verificationNumber || 'N/A'}</p>
-            <p className="font-mono">NS: {plant.newSerialNumber || 'N/A'}</p>
-          </div>
+        <div className="absolute right-4 top-4 sm:right-8 sm:top-8">
+          <DownloadableQR
+            plantUrl={plantUrl}
+            plantId={plant.plantId}
+            verificationNumber={plant.verificationNumber}
+            newSerialNumber={plant.newSerialNumber}
+          />
         </div>
 
         {/* Header */}
@@ -60,7 +65,7 @@ export default async function PlantDetailPage({ params }: Props) {
               </span>
             )}
           </div>
-          <h1 className="mb-2 font-mono text-5xl font-bold text-zinc-900 dark:text-zinc-50">
+          <h1 className="mb-2 font-mono text-4xl font-bold text-zinc-900 dark:text-zinc-50">
             {plant.plantId}
           </h1>
           <p className="text-2xl font-medium text-emerald-700 dark:text-emerald-400">
@@ -78,16 +83,7 @@ export default async function PlantDetailPage({ params }: Props) {
                 Edit Plant
               </Link>
             )}
-            <a
-              href={`/api/plants/${plant.plantId}/qr`}
-              download={`plant-${plant.plantId}-qr.png`}
-              className="inline-flex items-center gap-2 rounded-lg border-2 border-emerald-600 bg-white px-4 py-2 text-sm font-medium text-emerald-600 hover:bg-emerald-50 dark:border-emerald-700 dark:bg-zinc-900 dark:text-emerald-400 dark:hover:bg-zinc-800"
-            >
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              Download QR
-            </a>
+
             <a
               href={`/api/plants/${plant.plantId}/pdf`}
               className="inline-flex items-center gap-2 rounded-lg border-2 border-emerald-600 bg-white px-4 py-2 text-sm font-medium text-emerald-600 hover:bg-emerald-50 dark:border-emerald-700 dark:bg-zinc-900 dark:text-emerald-400 dark:hover:bg-zinc-800"
