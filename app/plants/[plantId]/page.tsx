@@ -81,6 +81,10 @@ export default async function PublicPlantPage({ params }: Props) {
           <div className="h-20 w-20 sm:h-32 sm:w-32 relative">
             <Image src={`/api/plants/${plant.plantId}/qr`} alt={`QR code for ${plant.plantId}`} fill sizes="(max-width: 640px) 80px, 128px" className="object-contain" />
           </div>
+          <div className="mt-2 space-y-0.5 text-[10px] leading-tight text-zinc-700 dark:text-zinc-300 sm:text-xs">
+            <p className="font-mono">V: {plant.verificationNumber || 'N/A'}</p>
+            <p className="font-mono">NS: {plant.newSerialNumber || 'N/A'}</p>
+          </div>
         </div>
 
         {/* Header */}
