@@ -3,6 +3,8 @@ import { prisma } from '@/lib/prisma';
 import QRCode from 'qrcode';
 import { checkRateLimit } from '@/lib/ratelimit';
 import sharp from 'sharp';
+import { Jimp, loadFont } from 'jimp';
+import { SANS_32_BLACK } from 'jimp/fonts';
 
 export const revalidate = 86400;
 
@@ -38,21 +40,11 @@ export async function GET(
   const plantUrl = `${baseUrl}/plants/${plantId}`;
   const verificationNumber = plant.verificationNumber || 'N/A';
   const newSerialNumber = plant.newSerialNumber || 'N/A';
-  const escapedVerificationNumber = verificationNumber
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
-  const escapedNewSerialNumber = newSerialNumber
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
 
   const qrSize = 512;
-  const footerHeight = 92;
+  const footerHeight = 100;
+  const padding = 20;
+  const lineHeight = 44;
 
   const qrCodeBuffer = await QRCode.toBuffer(plantUrl, {
     type: 'png',
@@ -61,13 +53,14 @@ export async function GET(
     errorCorrectionLevel: 'M',
   });
 
-  const footerSvg = `
-    <svg width="${qrSize}" height="${footerHeight}" xmlns="http://www.w3.org/2000/svg">
-      <rect width="100%" height="100%" fill="white" />
-      <text x="20" y="36" fill="#18181b" font-size="26" font-family="monospace">V: ${escapedVerificationNumber}</text>
-      <text x="20" y="72" fill="#18181b" font-size="26" font-family="monospace">NS: ${escapedNewSerialNumber}</text>
-    </svg>
-  `;
+  // Jimp uses bitmap fonts bundled inside its own JS — no system font dependency.
+  // This is reliable across all serverless/container environments.
+  const font = await loadFont(SANS_32_BLACK);
+  const footer = new Jimp({ width: qrSize, height: footerHeight, color: 0xffffffff });
+  footer.print({ font, x: padding, y: 10, text: `V:  ${verificationNumber}` });
+  footer.print({ font, x: padding, y: 10 + lineHeight, text: `NS: ${newSerialNumber}` });
+
+  const footerBuffer = await footer.getBuffer('image/png');
 
   const composedBuffer = await sharp({
     create: {
@@ -79,7 +72,7 @@ export async function GET(
   })
     .composite([
       { input: qrCodeBuffer, left: 0, top: 0 },
-      { input: Buffer.from(footerSvg), left: 0, top: qrSize },
+      { input: footerBuffer, left: 0, top: qrSize },
     ])
     .png()
     .toBuffer();
