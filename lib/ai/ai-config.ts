@@ -3,7 +3,7 @@ import { GoogleGenAI } from '@google/genai';
 
 export const AI_FEATURE_ENABLED = process.env.AI_FEATURE_ENABLED === 'true';
 
-export const GEMINI_MODEL = 'gemini-2.5-flash' as const;
+export const GEMINI_MODEL = 'gemini-3.1-flash-lite' as const;
 
 export const AI_REQUEST_TIMEOUT_MS = 60000; 
 
